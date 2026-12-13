@@ -1,4 +1,4 @@
-import { terminalColorMode } from "../../src/terminal/format.mjs";
+import terminalColorMode from "../../src/terminal/format.mjs";
 
 test("selects terminal color modes", () => {
   expect(terminalColorMode("always", { isTTY: false })).toBe(true);

@@ -1,4 +1,4 @@
-export function successPageCounts({ scopes, enabled, zones, dns }) {
+export default function successPageCounts({ scopes, enabled, zones, dns }) {
   return {
     scopeCount: String(scopes.length),
     enabledCount: String(enabled.length),

@@ -1,4 +1,4 @@
-import { cloudflareStatus, formatCloudflareError } from "../src/errors.mjs";
+import cloudflareStatus, { formatCloudflareError } from "../src/errors.mjs";
 
 test("finds status values across Cloudflare error shapes", () => {
   expect(cloudflareStatus({ status: 403 })).toBe(403);

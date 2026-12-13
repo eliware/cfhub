@@ -1,14 +1,18 @@
 import os from "node:os";
 import * as fs from "node:fs";
-import { deleteCredential, readCredential, writeCredential } from "./identity/store.mjs";
+import readCredential, { deleteCredential, writeCredential } from "./identity/store.mjs";
 import { refreshOAuth } from "./oauth/api.mjs";
 import { activeProfile } from "./profile/store.mjs";
-import { resolveCredentialLifecycle } from "./profile/credential-lifecycle.mjs";
-import { applyProfileEnvironment } from "./profile/environment.mjs";
+import resolveCredentialLifecycle from "./profile/credential-lifecycle.mjs";
+import applyProfileEnvironment from "./profile/environment.mjs";
 
-export { activeProfile, profilesPath, readProfiles, writeProfiles } from "./profile/store.mjs";
-
-export async function applyActiveProfile(
+export {
+  activeProfile,
+  default as profilesPath,
+  readProfiles,
+  writeProfiles,
+} from "./profile/store.mjs";
+export default async function applyActiveProfile(
   env = process.env,
   homeDir = os.homedir(),
   fsImpl = fs,

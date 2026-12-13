@@ -1,6 +1,5 @@
 const maxTokenBytes = 4096;
-
-export async function readHiddenStreamInput(input, output) {
+export default async function readHiddenStreamInput(input, output) {
   const chunks = [];
   let length = 0;
   try {

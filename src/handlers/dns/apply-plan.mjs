@@ -1,4 +1,4 @@
-export async function applyDnsPlan(cf, plan) {
+export default async function applyDnsPlan(cf, plan) {
   for (const record of plan.add)
     await (typeof cf.post === "function"
       ? cf.post(`/zones/${plan.zoneId}/dns_records`, { body: record })

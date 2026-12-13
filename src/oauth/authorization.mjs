@@ -2,8 +2,7 @@ import crypto from "node:crypto";
 
 const AUTH_URL = "https://dash.cloudflare.com/oauth2/auth";
 const base64url = (value) => value.toString("base64url");
-
-export function createOAuthAuthorization({ clientId, redirectUri }) {
+export default function createOAuthAuthorization({ clientId, redirectUri }) {
   const verifier = base64url(crypto.randomBytes(32));
   const challenge = base64url(crypto.createHash("sha256").update(verifier).digest());
   const state = base64url(crypto.randomBytes(24));

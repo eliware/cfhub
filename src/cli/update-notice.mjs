@@ -1,6 +1,5 @@
-import { updateNotice } from "../update/notice.mjs";
-
-export async function showUpdateNotice({
+import updateNotice from "../update/notice.mjs";
+export default async function showUpdateNotice({
   updateCheck,
   currentVersion,
   homeDir,

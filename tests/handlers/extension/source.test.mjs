@@ -1,6 +1,6 @@
 import { jest } from "@jest/globals";
 import path from "node:path";
-import { loadExtensionSource } from "../../../src/handlers/extension/source.mjs";
+import loadExtensionSource from "../../../src/handlers/extension/source.mjs";
 
 const validManifest = { name: "demo", version: "1.0.0", commands: {} };
 

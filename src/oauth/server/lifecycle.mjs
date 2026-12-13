@@ -1,6 +1,5 @@
 import { startOAuthServer } from "../server.mjs";
-
-export async function startOAuthServerLifecycle({
+export default async function startOAuthServerLifecycle({
   ports,
   serverFactory,
   bindHost,

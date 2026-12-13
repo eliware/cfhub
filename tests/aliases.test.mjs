@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { readAliases, writeAliases } from "../src/aliases.mjs";
+import readAliases, { writeAliases } from "../src/aliases.mjs";
 import { createMemoryFs } from "../test-fixtures/unit/memory-fs.mjs";
 import { mockNodeFs } from "../test-fixtures/unit/mock-node-fs.mjs";
 
@@ -41,7 +41,9 @@ test("alias reads rethrow filesystem errors", () => {
 test("alias helpers use the default filesystem adapter", async () => {
   await jest.resetModules();
   const fsImpl = mockNodeFs(jest);
-  const { readAliases, writeAliases } = await import("../src/aliases.mjs");
+  const aliasModule = await import("../src/aliases.mjs");
+  const readAliases = aliasModule.default;
+  const { writeAliases } = aliasModule;
   expect(readAliases("/mock-home")).toEqual({});
   writeAliases({ shortcut: "zones list" }, "/mock-home");
   expect(fsImpl.existsSync).toHaveBeenCalled();

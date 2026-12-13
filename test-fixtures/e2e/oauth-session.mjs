@@ -1,8 +1,8 @@
 import { mkdir } from "node:fs/promises";
 import { resolve } from "node:path";
 import puppeteer from "puppeteer";
-import { findBrowser } from "../../src/browser.mjs";
-import { loginOAuth } from "../../src/oauth.mjs";
+import findBrowser from "../../src/browser.mjs";
+import loginOAuth from "../../src/oauth.mjs";
 
 export const outputDir = resolve(process.env.CFHUB_SCREENSHOT_DIR ?? "artifacts/oauth-screenshots");
 const fetchImpl = async () => ({

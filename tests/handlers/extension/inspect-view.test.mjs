@@ -1,7 +1,6 @@
 import { jest } from "@jest/globals";
-import {
+import outputExtensionList, {
   outputExtensionInfo,
-  outputExtensionList,
 } from "../../../src/handlers/extension/inspect-view.mjs";
 
 const manifest = { name: "hello", version: "1.0.0", commands: {} };

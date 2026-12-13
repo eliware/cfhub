@@ -1,7 +1,6 @@
 import { getZoneId, getId } from "./identifiers.mjs";
-import { requireValue } from "./argument-validation.mjs";
-
-export async function handleHealth({
+import requireValue from "./argument-validation.mjs";
+export default async function handleHealth({
   cf,
   action,
   opts,

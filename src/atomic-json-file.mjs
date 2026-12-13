@@ -1,4 +1,4 @@
-export function replaceJsonFile(filePath, value, fsImpl, mode = 0o600) {
+export default function replaceJsonFile(filePath, value, fsImpl, mode = 0o600) {
   if (typeof fsImpl.renameSync !== "function") {
     fsImpl.writeFileSync(filePath, `${JSON.stringify(value, null, 2)}\n`, { mode });
     if (typeof fsImpl.chmodSync === "function") fsImpl.chmodSync(filePath, mode);

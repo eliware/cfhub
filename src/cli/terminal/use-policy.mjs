@@ -1,4 +1,4 @@
-export function requiresTerminalOutput({ pager, opts, settings }) {
+export default function requiresTerminalOutput({ pager, opts, settings }) {
   return Boolean(
     pager ||
     opts.color !== undefined ||

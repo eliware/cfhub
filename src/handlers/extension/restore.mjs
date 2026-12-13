@@ -1,4 +1,9 @@
-export function restorePreviousExtension({ backupDestination, destination, fsImpl, installError }) {
+export default function restorePreviousExtension({
+  backupDestination,
+  destination,
+  fsImpl,
+  installError,
+}) {
   try {
     fsImpl.renameSync(backupDestination, destination);
   } catch (restoreError) {

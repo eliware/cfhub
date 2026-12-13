@@ -1,4 +1,4 @@
-import { authActionRoute } from "../../../src/handlers/auth/action-route.mjs";
+import authActionRoute from "../../../src/handlers/auth/action-route.mjs";
 
 test.each([
   ["login", "login"],

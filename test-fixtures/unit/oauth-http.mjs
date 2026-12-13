@@ -1,5 +1,5 @@
 import http from "node:http";
-import { loginOAuth } from "../../src/oauth.mjs";
+import loginOAuth from "../../src/oauth.mjs";
 
 export async function startOAuthTestLogin({ fetchImpl, open, setTimeoutImpl, options = {} }) {
   const printed = [];

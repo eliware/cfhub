@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { handleSsl } from "../../src/handlers/ssl.mjs";
+import handleSsl from "../../src/handlers/ssl.mjs";
 
 const base = () => ({
   cf: {

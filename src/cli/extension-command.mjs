@@ -1,7 +1,6 @@
-import { handleExtension } from "../handlers/extension.mjs";
-import { toJsonOutput } from "../output/printers.mjs";
-
-export function runExtensionCommand({ action, opts, printer, fsImpl, homeDir }) {
+import handleExtension from "../handlers/extension.mjs";
+import toJsonOutput from "../output/printers.mjs";
+export default function runExtensionCommand({ action, opts, printer, fsImpl, homeDir }) {
   return handleExtension({
     action,
     opts,

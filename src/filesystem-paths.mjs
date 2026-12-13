@@ -1,9 +1,5 @@
-import path from "node:path";
-
-export function ensurePrivateDirectory(directory, fsImpl) {
+export default function ensurePrivateDirectory(directory, fsImpl) {
   fsImpl.mkdirSync(directory, { recursive: true, mode: 0o700 });
 }
 
-export function parentDirectory(filePath) {
-  return path.dirname(filePath);
-}
+export { default as parentDirectory } from "./filesystem-paths/parent.mjs";

@@ -1,5 +1,5 @@
 import { commandNamesFor, resourceNames } from "../../../../src/suggestions.mjs";
-import { actionCommandHelp } from "../../../../src/help/action/command/command.mjs";
+import actionCommandHelp from "../../../../src/help/action/command/command.mjs";
 
 const commandActions = resourceNames.flatMap((resource) =>
   commandNamesFor(resource).map((action) => [resource, action]),

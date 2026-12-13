@@ -1,7 +1,7 @@
 import process from "node:process";
 import readline from "node:readline/promises";
 
-export async function promptLine(message, input = process.stdin, output = process.stderr) {
+export default async function promptLine(message, input = process.stdin, output = process.stderr) {
   const rl = readline.createInterface({ input, output });
   try {
     return (await rl.question(message)).trim();
@@ -10,4 +10,4 @@ export async function promptLine(message, input = process.stdin, output = proces
   }
 }
 
-export const defaultPromptAccountId = () => promptLine("Cloudflare account ID: ");
+export { default as defaultPromptAccountId } from "./prompts/account-id.mjs";

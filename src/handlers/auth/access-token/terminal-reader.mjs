@@ -1,5 +1,5 @@
-import { createHiddenInputEditor } from "./input-editor.mjs";
-export function readHiddenTerminalInput(input, output, interrupt) {
+import createHiddenInputEditor from "./input-editor.mjs";
+export default function readHiddenTerminalInput(input, output, interrupt) {
   return new Promise((resolve, reject) => {
     const editor = createHiddenInputEditor();
     const finish = () => {

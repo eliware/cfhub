@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { handleZones } from "../../src/handlers/zones.mjs";
+import handleZones from "../../src/handlers/zones.mjs";
 import { context } from "../zones-context.mjs";
 
 export async function fixtureCase1() {

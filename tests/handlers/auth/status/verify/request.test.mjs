@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { requestTokenVerification } from "../../../../../src/handlers/auth/status/verify/request.mjs";
+import requestTokenVerification from "../../../../../src/handlers/auth/status/verify/request.mjs";
 
 test("requests account token verification", async () => {
   const cf = { get: jest.fn().mockResolvedValue({ result: { status: "active" } }) };

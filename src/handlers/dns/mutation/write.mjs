@@ -1,6 +1,5 @@
-import { requireValue } from "../../argument-validation.mjs";
-
-export async function writeDnsRecord({
+import requireValue from "../../argument-validation.mjs";
+export default async function writeDnsRecord({
   action,
   zoneId,
   id,

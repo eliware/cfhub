@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { restorePreviousExtension } from "../../../src/handlers/extension/restore.mjs";
+import restorePreviousExtension from "../../../src/handlers/extension/restore.mjs";
 
 test("restores the previous extension from its backup path", () => {
   const fsImpl = { renameSync: jest.fn() };

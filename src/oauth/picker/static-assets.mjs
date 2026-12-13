@@ -1,7 +1,6 @@
-import { sendAsset } from "../asset/response.mjs";
-import { loadOAuthPickerAsset } from "./asset/loader.mjs";
-
-export function serveOAuthPickerStaticAsset({ request, response, url, scopePicker }) {
+import sendAsset from "../asset/response.mjs";
+import loadOAuthPickerAsset from "./asset/loader.mjs";
+export default function serveOAuthPickerStaticAsset({ request, response, url, scopePicker }) {
   if (!scopePicker || request.method !== "GET") return false;
   const asset = loadOAuthPickerAsset(url.pathname);
   if (!asset) return false;

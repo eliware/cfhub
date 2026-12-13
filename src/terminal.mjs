@@ -1,11 +1,10 @@
 import { spawn } from "node:child_process";
-import { flushTerminalPager } from "./terminal/pager.mjs";
+import flushTerminalPager from "./terminal/pager.mjs";
 import { styleTerminalText } from "./terminal/text.mjs";
-export { fitTerminal, styleTerminalText } from "./terminal/text.mjs";
-export { terminalColorMode } from "./terminal/format.mjs";
-export { terminalWidth } from "./terminal/width.mjs";
-
-export function createTerminalOutput({
+export { default as fitTerminal, styleTerminalText } from "./terminal/text.mjs";
+export { default as terminalColorMode } from "./terminal/format.mjs";
+export { default as terminalWidth } from "./terminal/width.mjs";
+export default function createTerminalOutput({
   printer = console,
   json = false,
   color = false,

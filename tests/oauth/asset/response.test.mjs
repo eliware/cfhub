@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { sendAsset } from "../../../src/oauth/asset/response.mjs";
+import sendAsset from "../../../src/oauth/asset/response.mjs";
 
 test("sends plain assets with cache headers", () => {
   const plain = { writeHead: jest.fn(), end: jest.fn() };

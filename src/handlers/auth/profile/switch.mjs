@@ -1,4 +1,12 @@
-export function switchAuthProfile({ opts, data, write, profileHome, profileFs, printer, fail }) {
+export default function switchAuthProfile({
+  opts,
+  data,
+  write,
+  profileHome,
+  profileFs,
+  printer,
+  fail,
+}) {
   const name = opts?.profile;
   if (!name || !data.profiles[name]) {
     fail(`Unknown profile: ${name || "(missing --profile)"}`);

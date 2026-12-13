@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { collectZonesInBatches } from "../../../src/handlers/inventory/collect-zones.mjs";
+import collectZonesInBatches from "../../../src/handlers/inventory/collect-zones.mjs";
 
 test("limits concurrent zones and keeps inventory order", async () => {
   const zones = Array.from({ length: 6 }, (_, index) => ({

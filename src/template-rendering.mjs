@@ -1,6 +1,5 @@
-import { selectJson } from "./json-selection.mjs";
-
-export function renderTemplate(value, template) {
+import selectJson from "./json-selection.mjs";
+export default function renderTemplate(value, template) {
   return template.replace(/\{\{\s*([^}]+?)\s*\}\}/g, (_, expression) => {
     const selected = selectJson(
       value,

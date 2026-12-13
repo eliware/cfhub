@@ -1,15 +1,14 @@
-import { dispatchCommand } from "./cli/dispatch.mjs";
-import { parseArgs } from "./args.mjs";
-import { loadBody } from "./cli/body-loader.mjs";
-import { resolveCommand } from "./cli/resolve/command.mjs";
-import { createCommandContext } from "./cli/command/context.mjs";
-import { runExtensionCommand } from "./cli/extension-command.mjs";
-import { handleLocalCommand } from "./cli/local-commands.mjs";
-import { authorizeCommand } from "./cli/authorization.mjs";
-import { createOutputContext } from "./cli/output-context.mjs";
-import { createCliDependencies } from "./cli/dependencies.mjs";
-
-export async function run(options = {}) {
+import dispatchCommand from "./cli/dispatch.mjs";
+import parseArgs from "./args.mjs";
+import loadBody from "./cli/body-loader.mjs";
+import resolveCommand from "./cli/resolve/command.mjs";
+import createCommandContext from "./cli/command/context.mjs";
+import runExtensionCommand from "./cli/extension-command.mjs";
+import handleLocalCommand from "./cli/local-commands.mjs";
+import authorizeCommand from "./cli/authorization.mjs";
+import createOutputContext from "./cli/output-context.mjs";
+import createCliDependencies from "./cli/dependencies.mjs";
+export default async function run(options = {}) {
   const {
     argv,
     env,

@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { serveOAuthPickerSubmitRoute } from "../../../src/oauth/picker/submit-route.mjs";
+import serveOAuthPickerSubmitRoute from "../../../src/oauth/picker/submit-route.mjs";
 test("filters requested scopes and redirects to authorization", async () => {
   const request = {
     method: "POST",

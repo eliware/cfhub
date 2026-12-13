@@ -1,6 +1,6 @@
 import { jest } from "@jest/globals";
-import { loginOAuth } from "../../src/oauth.mjs";
-import { createOAuthAuthorization } from "../../src/oauth/authorization.mjs";
+import loginOAuth from "../../src/oauth.mjs";
+import createOAuthAuthorization from "../../src/oauth/authorization.mjs";
 import {
   getOAuthResponse,
   makeOAuthCallbackUrl,

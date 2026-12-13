@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { handleLocalCommand } from "../../src/cli/local-commands.mjs";
+import handleLocalCommand from "../../src/cli/local-commands.mjs";
 
 const context = (args, opts = {}, printer = { log: jest.fn(), error: jest.fn() }) => ({
   args,

@@ -1,19 +1,17 @@
 {
   "name": "@eliware/cfhub",
-  "version": "15.1.0",
+  "version": "19.0.0",
   "type": "module",
-  "description": "Cloudflare administration and automation CLI with GitHub CLI-style commands, profiles, safe writes, and direct API access.",
+  "description": "Command-line tool for managing Cloudflare resources with profiles, OAuth, and guarded writes.",
   "keywords": [
-    "cloudflare",
     "cli",
-    "api-client",
-    "oauth",
+    "cloudflare",
     "dns",
-    "workers",
-    "r2",
+    "oauth",
     "pages",
-    "security",
-    "automation"
+    "r2",
+    "resource-management",
+    "workers"
   ],
   "private": false,
   "publishConfig": {
@@ -58,26 +56,26 @@
     "test:e2e:lighthouse": "node test-fixtures/e2e/oauth-picker.lighthouse.mjs",
     "test:e2e:web": "npm run test:e2e:screenshots && npm run test:e2e:lighthouse",
     "puppeteer": "puppeteer browsers install chrome",
-    "lighthouse": "lighthouse http://127.0.0.1:1120 --only-categories=performance,best-practices,seo,accessibility --output=json --output-path=artifacts/lighthouse.json --chrome-flags=--headless"
+    "lighthouse": "lighthouse http://127.0.0.1:2040 --only-categories=performance,best-practices,seo,accessibility --output=json --output-path=artifacts/lighthouse.json --chrome-flags=--headless"
   },
   "engines": {
     "node": ">=26"
   },
   "dependencies": {
-    "@eliware/common": "^15.0.1",
-    "cloudflare": "^7.1.0",
-    "fastify": "^5.12.8",
-    "lighthouse": "^13.6.0",
-    "puppeteer": "^25.16.0"
+    "@eliware/common": "^19.0.0",
+    "cloudflare": "^7.5.0",
+    "fastify": "^5.12.9",
+    "lighthouse": "^13.8.0",
+    "puppeteer": "^26.1.0"
   },
   "devDependencies": {
-    "@eliware/test": "^15.1.0",
-    "chrome-launcher": "^1.2.1",
-    "css-loader": "^7.1.4",
+    "@eliware/test": "^19.0.0",
+    "chrome-launcher": "^1.2.3",
+    "css-loader": "^7.1.5",
     "css-minimizer-webpack-plugin": "^8.0.0",
     "mini-css-extract-plugin": "^2.10.2",
-    "webpack": "^5.112.2",
-    "webpack-cli": "^7.3.1"
+    "webpack": "^5.113.0",
+    "webpack-cli": "^7.3.3"
   },
   "jest": {
     "testEnvironment": "node",
@@ -126,7 +124,7 @@
     "url": "https://github.com/eliware/cfhub/issues"
   },
   "eliware": {
-    "id": "E-1120",
+    "id": "E-2040",
     "apply": [
       "general",
       "application",

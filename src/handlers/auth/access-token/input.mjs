@@ -1,6 +1,5 @@
 import { API_TOKEN_TUTORIAL } from "../../../help/auth/token-tutorial.mjs";
-
-export async function readLoginToken({ opts, readToken, promptToken, printer, fail }) {
+export default async function readLoginToken({ opts, readToken, promptToken, printer, fail }) {
   const interactive = !opts?.["token-stdin"];
   const suppliedToken = opts?.["token-stdin"]
     ? await readToken()

@@ -3,12 +3,14 @@ import { jest } from "@jest/globals";
 const writeDnsRecord = jest.fn();
 const deleteDnsRecord = jest.fn();
 jest.unstable_mockModule("../../../src/handlers/dns/mutation/write.mjs", () => ({
+  default: writeDnsRecord,
   writeDnsRecord,
 }));
 jest.unstable_mockModule("../../../src/handlers/dns/mutation/delete.mjs", () => ({
+  default: deleteDnsRecord,
   deleteDnsRecord,
 }));
-const { handleDnsRecords } = await import("../../../src/handlers/dns/records.mjs");
+const handleDnsRecords = (await import("../../../src/handlers/dns/records.mjs")).default;
 
 const context = (overrides = {}) => ({
   cf: { dns: { records: {} } },

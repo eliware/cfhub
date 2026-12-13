@@ -1,8 +1,7 @@
 import { jest } from "@jest/globals";
 import path from "node:path";
-import {
+import extensionRoot, {
   discoverExtensions,
-  extensionRoot,
   loadExtensionCommand,
   readExtensionManifest,
   validateExtensionManifest,

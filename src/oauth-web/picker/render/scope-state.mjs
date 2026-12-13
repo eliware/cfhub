@@ -1,4 +1,4 @@
-export function renderPickerScopeState({ boxes, state }) {
+export default function renderPickerScopeState({ boxes, state }) {
   boxes.forEach((box) => {
     box.checked = state.selected.has(box.value);
     box.disabled = state.required.has(box.value);

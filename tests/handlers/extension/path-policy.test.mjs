@@ -1,7 +1,7 @@
 import path from "node:path";
 import { jest } from "@jest/globals";
-import { installExtension } from "../../../src/handlers/extension/install.mjs";
-import { extensionPathsOverlap } from "../../../src/handlers/extension/path-policy.mjs";
+import installExtension from "../../../src/handlers/extension/install.mjs";
+import extensionPathsOverlap from "../../../src/handlers/extension/path-policy.mjs";
 
 test("detects equal, nested, and separate extension paths", () => {
   expect(extensionPathsOverlap("C:/extensions/demo", "C:/extensions/demo")).toBe(true);

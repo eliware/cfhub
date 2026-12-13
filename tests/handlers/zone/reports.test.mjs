@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { handleZoneReport } from "../../../src/handlers/zone/reports.mjs";
+import handleZoneReport from "../../../src/handlers/zone/reports.mjs";
 
 const context = (overrides = {}) => ({
   cf: { get: jest.fn().mockResolvedValue({ result: [] }) },

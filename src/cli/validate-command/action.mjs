@@ -1,6 +1,5 @@
 import { commandNamesFor, suggestCommand } from "../../suggestions.mjs";
-
-export function validateCommandAction({ resource, action, printer, exit }) {
+export default function validateCommandAction({ resource, action, printer, exit }) {
   if (
     resource === "api" ||
     !action ||

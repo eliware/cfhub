@@ -2,7 +2,7 @@
 
 ## @eliware/cfhub [![npm](https://img.shields.io/npm/v/@eliware/cfhub)](https://www.npmjs.com/package/@eliware/cfhub) [![License](https://img.shields.io/github/license/eliware/cfhub)](https://github.com/eliware/cfhub/blob/main/LICENSE) [![CI](https://github.com/eliware/cfhub/actions/workflows/ci.yaml/badge.svg)](https://github.com/eliware/cfhub/actions/workflows/ci.yaml)
 
-Cloudflare administration and automation CLI with GitHub CLI-style commands, profiles, safe writes, and direct API access.
+Command-line tool for managing Cloudflare resources with profiles, OAuth, and guarded writes.
 
 ## Table of Contents
 
@@ -15,7 +15,6 @@ Cloudflare administration and automation CLI with GitHub CLI-style commands, pro
 - [Troubleshooting](#troubleshooting)
 - [Security](#security)
 - [Configuration](#configuration)
-- [Operations](#operations)
 - [Commands](#commands)
 - [Exit codes](#exit-codes)
 - [Routes](#routes)
@@ -96,10 +95,6 @@ Keep API tokens, OAuth credentials, and local configuration files private. cfhub
 
 Read [Profiles and settings](docs/configuration.md) for environment values, profiles, and storage paths.
 
-## Operations
-
-Run `cfhub auth status` to view login status. Read [Profiles and settings](docs/configuration.md) to control daily update checks.
-
 ## Commands
 
 Run `cfhub --help` to list commands. Run `cfhub <resource> --help` for actions. Read [the command reference](docs/commands.md) for command groups and global options.
@@ -128,7 +123,7 @@ The picker uses bundled files from `src/oauth-web/` and these images from `publi
 
 ## Development server
 
-Run `npm run start:web` to start the OAuth picker preview on `127.0.0.1:1120`. Read [Web preview](docs/web-preview.md) for browser workflows.
+Run `npm run start:web` to start the OAuth picker preview on `127.0.0.1:2040`. Read [Web preview](docs/web-preview.md) for browser workflows.
 
 ## Build
 

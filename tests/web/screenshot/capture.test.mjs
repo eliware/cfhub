@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { captureScreenshot } from "../../../src/web/screenshot/capture.mjs";
+import captureScreenshot from "../../../src/web/screenshot/capture.mjs";
 
 test("captures the configured page and closes the browser", async () => {
   const page = { goto: jest.fn(), screenshot: jest.fn() };

@@ -1,4 +1,4 @@
-import { bindPickerSessionEvents } from "../../../src/oauth-web/picker/session-events.mjs";
+import bindPickerSessionEvents from "../../../src/oauth-web/picker/session-events.mjs";
 
 const control = () => ({
   addEventListener(event, handler) {

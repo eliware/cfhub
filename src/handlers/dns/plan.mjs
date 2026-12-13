@@ -6,8 +6,7 @@ const recordKey = (record) =>
     ttl: record.ttl,
     proxied: record.proxied,
   });
-
-export function buildDnsPlan(zoneId, desired, current) {
+export default function buildDnsPlan(zoneId, desired, current) {
   const desiredCounts = new Map();
   for (const record of desired) {
     const key = recordKey(record);

@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { printHelp } from "../src/help.mjs";
+import printHelp from "../src/help.mjs";
 
 test("prints general help", () => {
   const spy = jest.spyOn(console, "log").mockImplementation(() => {});

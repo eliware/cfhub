@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { serveOAuthPickerStaticAsset } from "../../../src/oauth/picker/static-assets.mjs";
+import serveOAuthPickerStaticAsset from "../../../src/oauth/picker/static-assets.mjs";
 
 test("serves text and image assets only for enabled GET requests", () => {
   const response = { writeHead: jest.fn(), end: jest.fn() };

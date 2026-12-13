@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { validateCommandResource } from "../../../src/cli/validate-command/resource.mjs";
+import validateCommandResource from "../../../src/cli/validate-command/resource.mjs";
 
 test("accepts known resources and installed extension resources", () => {
   const printer = { error: jest.fn() };

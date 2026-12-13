@@ -1,4 +1,4 @@
-import { renderFailurePage } from "../../../src/oauth/failure/render.mjs";
+import renderFailurePage from "../../../src/oauth/failure/render.mjs";
 
 test("renders escaped failure details and page assets", () => {
   const page = renderFailurePage({ title: "Bad <state>", detail: "Use & try again" });

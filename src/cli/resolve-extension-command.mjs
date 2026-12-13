@@ -1,7 +1,6 @@
 import { loadExtensionCommand } from "../extensions.mjs";
-import { toJsonOutput as printJson } from "../output/printers.mjs";
-
-export async function resolveExtensionCommand({
+import printJson from "../output/printers.mjs";
+export default async function resolveExtensionCommand({
   extensionManifest,
   resource,
   action,

@@ -1,7 +1,6 @@
 import { jest } from "@jest/globals";
-import {
+import readFromPreferredBackend, {
   deleteFromBackends,
-  readFromPreferredBackend,
   writeToPreferredBackend,
 } from "../../src/identity/backend.mjs";
 

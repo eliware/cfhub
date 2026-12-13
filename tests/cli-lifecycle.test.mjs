@@ -1,6 +1,6 @@
 import { EventEmitter } from "node:events";
 import { jest } from "@jest/globals";
-import { runCliLifecycle } from "../src/cli-lifecycle.mjs";
+import runCliLifecycle from "../src/cli-lifecycle.mjs";
 
 function createProcess() {
   return Object.assign(new EventEmitter(), {

@@ -2,7 +2,7 @@ import { jest } from "@jest/globals";
 
 const defaultCloudflare = jest.fn().mockImplementation((options) => ({ options }));
 jest.unstable_mockModule("cloudflare", () => ({ Cloudflare: defaultCloudflare }));
-const { createCloudflareClient } = await import("../src/cloudflare.mjs");
+const createCloudflareClient = (await import("../src/cloudflare.mjs")).default;
 
 test("createCloudflareClient supports API-token dependency injection", () => {
   const ctor = jest.fn().mockImplementation((cfg) => ({ cfg }));

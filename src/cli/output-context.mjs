@@ -1,10 +1,9 @@
-import { createTerminalOutput } from "../terminal.mjs";
-import { terminalOptions } from "./terminal/options.mjs";
-import { dashboardUrl } from "./dashboard-url.mjs";
-import { scheduleUpdateNotice } from "./update-notice/context.mjs";
-import { readSettings } from "../settings.mjs";
-
-export function createOutputContext({
+import createTerminalOutput from "../terminal.mjs";
+import terminalOptions from "./terminal/options.mjs";
+import dashboardUrl from "./dashboard-url.mjs";
+import scheduleUpdateNotice from "./update-notice/context.mjs";
+import readSettings from "../settings.mjs";
+export default function createOutputContext({
   opts,
   printer,
   homeDir,

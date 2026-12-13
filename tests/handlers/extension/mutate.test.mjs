@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { mutateExtension } from "../../../src/handlers/extension/mutate.mjs";
+import mutateExtension from "../../../src/handlers/extension/mutate.mjs";
 
 test("extension mutation requires force before removal", () => {
   const fsImpl = { rmSync: jest.fn() };

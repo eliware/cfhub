@@ -1,4 +1,4 @@
-import { terminalWidth } from "../../src/terminal/width.mjs";
+import terminalWidth from "../../src/terminal/width.mjs";
 
 test("accepts valid terminal widths and uses the fallback for invalid values", () => {
   expect(terminalWidth()).toBe(120);

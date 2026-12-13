@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { createPickerModuleTier } from "../../../../src/oauth-web/picker/module/tier-groups.mjs";
+import createPickerModuleTier from "../../../../src/oauth-web/picker/module/tier-groups.mjs";
 
 test("creates a tier with its controls and module list", () => {
   const list = {};

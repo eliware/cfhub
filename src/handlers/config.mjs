@@ -1,7 +1,6 @@
-import { readSettings, writeSettings } from "../settings.mjs";
-import { printResourceHelp } from "../help/resources.mjs";
-
-export function handleConfigCommand({ args, opts, printer, homeDir, fsImpl }) {
+import readSettings, { writeSettings } from "../settings.mjs";
+import printResourceHelp from "../help/resources.mjs";
+export default function handleConfigCommand({ args, opts, printer, homeDir, fsImpl }) {
   const settings = readSettings(homeDir, fsImpl);
   const action = args[1];
   const key = args[2];

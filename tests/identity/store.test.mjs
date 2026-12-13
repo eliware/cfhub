@@ -1,8 +1,7 @@
 import { jest } from "@jest/globals";
-import {
+import readCredential, {
   credentialsPath,
   deleteCredential,
-  readCredential,
   writeCredential,
 } from "../../src/identity/store.mjs";
 import { createMemoryFs } from "../../test-fixtures/unit/memory-fs.mjs";

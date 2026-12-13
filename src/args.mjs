@@ -1,6 +1,5 @@
-import { normalizeOptionValue, readOptionValue } from "./args/option-value.mjs";
-
-export function parseArgs(argv) {
+import readOptionValue, { normalizeOptionValue } from "./args/option-value.mjs";
+export default function parseArgs(argv) {
   const args = [];
   const opts = {};
   for (let i = 0; i < argv.length; i++) {

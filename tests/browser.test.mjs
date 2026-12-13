@@ -1,4 +1,4 @@
-import { findBrowser } from "../src/browser.mjs";
+import findBrowser from "../src/browser.mjs";
 
 const found = (wanted) => async (path) => path === wanted;
 

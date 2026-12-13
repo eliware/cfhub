@@ -1,4 +1,4 @@
-import { normalizeOptionValue, readOptionValue } from "../../src/args/option-value.mjs";
+import readOptionValue, { normalizeOptionValue } from "../../src/args/option-value.mjs";
 
 test("reads a following token as an option value", () => {
   expect(readOptionValue("value")).toEqual({ value: "value", consumesNext: true });

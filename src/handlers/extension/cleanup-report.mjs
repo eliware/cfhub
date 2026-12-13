@@ -1,4 +1,4 @@
-export function extensionCleanupReport(backupRoot, backupDestination, cleanupErrors) {
+export default function extensionCleanupReport(backupRoot, backupDestination, cleanupErrors) {
   if (cleanupErrors.length)
     return {
       backupDestination,

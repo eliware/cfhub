@@ -1,4 +1,4 @@
-export function resolveAuthStatusContext(context) {
+export default function resolveAuthStatusContext(context) {
   const env = context.env || process.env;
   return {
     ...context,

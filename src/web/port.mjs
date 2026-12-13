@@ -1,1 +1,1 @@
-export const DEFAULT_WEB_PORT = 1120;
+export const DEFAULT_WEB_PORT = 2040;

@@ -1,6 +1,6 @@
 import { jest } from "@jest/globals";
 import path from "node:path";
-import { replaceExtension } from "../../../src/handlers/extension/upgrade-transaction.mjs";
+import replaceExtension from "../../../src/handlers/extension/upgrade-transaction.mjs";
 
 test("replaces an installed extension and cleans temporary directories", () => {
   let tempNumber = 0;

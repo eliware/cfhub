@@ -1,4 +1,4 @@
-import { requiresTerminalOutput } from "../../../src/cli/terminal/use-policy.mjs";
+import requiresTerminalOutput from "../../../src/cli/terminal/use-policy.mjs";
 
 test.each([
   [{ pager: "less", opts: {}, settings: {} }, true],

@@ -18,8 +18,7 @@ function createItemsPath(accountId, listId, pageSize, cursor) {
   if (cursor) params.set("cursor", cursor);
   return params.size ? `${path}?${params}` : path;
 }
-
-export async function readListItems({ cf, accountId, listId, opts, fail }) {
+export default async function readListItems({ cf, accountId, listId, opts, fail }) {
   const pageSize = resolvePageSize(opts["per-page"], opts.paginate, fail);
   if (pageSize === null) return [];
   if (typeof cf.get !== "function") {

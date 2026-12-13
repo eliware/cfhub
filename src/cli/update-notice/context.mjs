@@ -1,7 +1,6 @@
 import { VERSION } from "../../version.mjs";
-import { showUpdateNotice } from "../update-notice.mjs";
-
-export function scheduleUpdateNotice({
+import showUpdateNotice from "../update-notice.mjs";
+export default function scheduleUpdateNotice({
   outputJson,
   opts,
   settings,

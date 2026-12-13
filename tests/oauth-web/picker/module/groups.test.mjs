@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { renderPickerModuleGroups } from "../../../../src/oauth-web/picker/module/groups.mjs";
+import renderPickerModuleGroups from "../../../../src/oauth-web/picker/module/groups.mjs";
 
 test("renders modules in basic and advanced tiers", () => {
   const elements = [];
@@ -31,6 +31,7 @@ test("renders modules in basic and advanced tiers", () => {
       { id: "zones", tier: "basic", name: "Zones", description: "Manage zones" },
       { id: "extra", tier: "advanced", name: "Extra", description: "More" },
     ],
+
     { append },
   );
   expect(append).toHaveBeenCalledTimes(2);

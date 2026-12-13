@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { log, printTextList, toJsonOutput } from "../../src/output/printers.mjs";
+import toJsonOutput, { log, printTextList } from "../../src/output/printers.mjs";
 
 test("prints JSON and formatted list items through the injected printer", () => {
   const printer = jest.fn();

@@ -30,7 +30,7 @@ const moduleByResource = {
 const writeActions = new Set(["apply", "create", "delete", "purge", "revoke", "set", "update"]);
 const modules = new Map(catalog.modules.map((module) => [module.id, module]));
 
-export function requiredScopes(resource, action, { dryRun = false } = {}) {
+export default function requiredScopes(resource, action, { dryRun = false } = {}) {
   const module = modules.get(moduleByResource[resource]);
   if (!module || resource === "api" || resource === "auth") return [];
   if (resource === "cache" && action === "purge") return ["cache.purge"];
@@ -41,9 +41,4 @@ export function requiredScopes(resource, action, { dryRun = false } = {}) {
   return selected.length ? selected : module.scopes;
 }
 
-export function missingScopes(resource, action, granted, options) {
-  const required = requiredScopes(resource, action, options);
-  if (!required.length || !granted) return [];
-  const available = new Set(granted);
-  return required.filter((scope) => !available.has(scope));
-}
+export { default as missingScopes } from "./scopes/missing.mjs";

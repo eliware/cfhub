@@ -1,7 +1,6 @@
-import { resolveAccountTokenId } from "./id.mjs";
-import { createAccountTokenStatus } from "./view.mjs";
-
-export async function showAccountTokenStatus({
+import resolveAccountTokenId from "./id.mjs";
+import createAccountTokenStatus from "./view.mjs";
+export default async function showAccountTokenStatus({
   statusProfile,
   opts,
   data,

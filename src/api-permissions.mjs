@@ -1,4 +1,4 @@
-import { requiredScopes } from "./scopes.mjs";
+import requiredScopes from "./scopes.mjs";
 
 const aliases = new Map([
   ["zone", "Zone"],
@@ -74,7 +74,7 @@ function permissionName(scope) {
   return `${label} ${mode === "write" ? "Write" : "Read"}`;
 }
 
-export function requiredApiPermissions(resource, action, options) {
+export default function requiredApiPermissions(resource, action, options) {
   if (resource === "api") {
     const scope = apiRequestScope(action, options?.method || "GET", options?.dryRun);
     return scope ? [permissionName(scope)] : [];
@@ -82,11 +82,4 @@ export function requiredApiPermissions(resource, action, options) {
   return requiredScopes(resource, action, options).map(permissionName);
 }
 
-export function missingApiPermissions(resource, action, granted, options) {
-  if (!granted) return [];
-  const required = requiredApiPermissions(resource, action, options);
-  if (resource === "api" && !required.length)
-    return ["Cannot verify this API path and method against known permissions"];
-  const available = new Set(granted.map((permission) => permission.toLowerCase()));
-  return required.filter((permission) => !available.has(permission.toLowerCase()));
-}
+export { default as missingApiPermissions } from "./api-permissions/missing.mjs";

@@ -1,4 +1,4 @@
-import { requireAnyValue, requireValue } from "../../src/handlers/argument-validation.mjs";
+import requireValue, { requireAnyValue } from "../../src/handlers/argument-validation.mjs";
 
 test("requires one value and returns the valid value", () => {
   const fail = (message) => {

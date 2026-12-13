@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { createListItems } from "../../../../src/handlers/list/items/write.mjs";
+import createListItems from "../../../../src/handlers/list/items/write.mjs";
 
 const base = (overrides = {}) => ({
   cf: { post: jest.fn().mockResolvedValue({ ok: true }) },

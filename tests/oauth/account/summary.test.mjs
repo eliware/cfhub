@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { loadOAuthAccountSummary } from "../../../src/oauth/account/summary.mjs";
+import loadOAuthAccountSummary from "../../../src/oauth/account/summary.mjs";
 
 test("loads account and summary for the OAuth success page", async () => {
   const fetchImpl = jest

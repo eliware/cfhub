@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { renderPickerGroups } from "../../../src/oauth-web/picker/groups.mjs";
+import renderPickerGroups from "../../../src/oauth-web/picker/groups.mjs";
 
 test("picker group renderer creates module tiers and scope categories", () => {
   const checkboxes = [{ value: "zone.read" }, { value: "zone.write" }];
@@ -35,6 +35,7 @@ test("picker group renderer creates module tiers and scope categories", () => {
       { id: "core", tier: "basic", name: "Core", description: "Core access" },
       { id: "extra", tier: "advanced", name: "Extra", description: "Extra access" },
     ],
+
     categories: {
       zones: [{ name: "Zone", scopes: [{ scope: "zone.read", label: "Read" }] }],
       dns: [{ name: "DNS", scopes: [{ scope: "zone.write", label: "Write" }] }],

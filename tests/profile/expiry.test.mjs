@@ -1,6 +1,6 @@
 import { jest } from "@jest/globals";
 import { readProfiles } from "../../src/profile/store.mjs";
-import { removeExpiredProfile } from "../../src/profile/expiry.mjs";
+import removeExpiredProfile from "../../src/profile/expiry.mjs";
 
 test("expiry cleanup deletes credentials and removes the active profile", async () => {
   const fsImpl = {

@@ -8,7 +8,6 @@ const positionalArgs = {
     upgrade: "--path <directory>",
   },
 };
-
-export function positional(resource, action) {
+export default function positional(resource, action) {
   return positionalArgs[resource]?.[action] || "";
 }

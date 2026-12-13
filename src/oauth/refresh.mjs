@@ -1,8 +1,7 @@
 import { DEFAULT_OAUTH_CLIENT_ID } from "./tokens.mjs";
 
 const TOKEN_URL = "https://dash.cloudflare.com/oauth2/token";
-
-export async function refreshOAuth({
+export default async function refreshOAuth({
   refreshToken,
   clientId = DEFAULT_OAUTH_CLIENT_ID,
   fetchImpl = fetch,

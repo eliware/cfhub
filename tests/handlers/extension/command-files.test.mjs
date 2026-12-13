@@ -1,5 +1,5 @@
 import path from "node:path";
-import { hasExtensionCommandFiles } from "../../../src/handlers/extension/command-files.mjs";
+import hasExtensionCommandFiles from "../../../src/handlers/extension/command-files.mjs";
 
 const entry = ({ symbolicLink = false, file = false } = {}) => ({
   isSymbolicLink: () => symbolicLink,

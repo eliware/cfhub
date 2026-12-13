@@ -1,4 +1,4 @@
-import { renderPickerScopeFeature } from "../../../../src/oauth-web/picker/scope/feature.mjs";
+import renderPickerScopeFeature from "../../../../src/oauth-web/picker/scope/feature.mjs";
 
 test("renders scope variants for one picker feature", () => {
   expect(

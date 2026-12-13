@@ -1,20 +1,11 @@
 import os from "node:os";
 import * as fs from "node:fs";
-import {
-  deleteFromBackends,
-  readFromPreferredBackend,
-  writeToPreferredBackend,
-} from "./backend.mjs";
-import { deleteCredentialFile, readCredentialFile, writeCredentialFile } from "./files.mjs";
-import {
-  deleteKeychainCredential,
-  loadKeychain,
-  readKeychainCredential,
-  writeKeychainCredential,
-} from "./keychain.mjs";
+import readFromPreferredBackend from "./backend.mjs";
+import readCredentialFile from "./files.mjs";
+import loadKeychain, { readKeychainCredential } from "./keychain.mjs";
 export { credentialsPath } from "./files.mjs";
 
-export async function readCredential(
+export default async function readCredential(
   profile,
   load = loadKeychain,
   fsImpl = fs,
@@ -26,27 +17,5 @@ export async function readCredential(
   );
 }
 
-export async function writeCredential(
-  profile,
-  value,
-  load = loadKeychain,
-  fsImpl = fs,
-  homeDir = os.homedir(),
-) {
-  return writeToPreferredBackend(
-    () => writeKeychainCredential(profile, value, load),
-    () => writeCredentialFile(profile, value, fsImpl, homeDir),
-  );
-}
-
-export async function deleteCredential(
-  profile,
-  load = loadKeychain,
-  fsImpl = fs,
-  homeDir = os.homedir(),
-) {
-  return deleteFromBackends(
-    () => deleteKeychainCredential(profile, load),
-    () => deleteCredentialFile(profile, fsImpl, homeDir),
-  );
-}
+export { default as writeCredential } from "./store/write.mjs";
+export { default as deleteCredential } from "./store/delete.mjs";

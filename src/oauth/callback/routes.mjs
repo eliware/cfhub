@@ -1,6 +1,5 @@
 import { callbackCodeError, callbackProviderError, callbackStateError } from "./response.mjs";
-
-export function routeOAuthCallback({ url, state, response }) {
+export default function routeOAuthCallback({ url, state, response }) {
   if (url.pathname !== "/oauth/callback") {
     response.writeHead(404);
     response.end();

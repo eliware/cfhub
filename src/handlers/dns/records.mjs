@@ -1,12 +1,11 @@
 import { getZoneId, getId } from "../identifiers.mjs";
-import { requireValue } from "../argument-validation.mjs";
-import { displayDnsRecords } from "./read.mjs";
-import { getDnsRecord } from "./record-get.mjs";
-import { handleDnsDiff } from "./diff.mjs";
-import { writeDnsRecord } from "./mutation/write.mjs";
-import { deleteDnsRecord } from "./mutation/delete.mjs";
-
-export async function handleDnsRecords({
+import requireValue from "../argument-validation.mjs";
+import displayDnsRecords from "./read.mjs";
+import getDnsRecord from "./record-get.mjs";
+import handleDnsDiff from "./diff.mjs";
+import writeDnsRecord from "./mutation/write.mjs";
+import deleteDnsRecord from "./mutation/delete.mjs";
+export default async function handleDnsRecords({
   cf,
   action,
   opts,

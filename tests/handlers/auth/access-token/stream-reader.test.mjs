@@ -1,6 +1,6 @@
 import { jest } from "@jest/globals";
 import { PassThrough } from "node:stream";
-import { readHiddenStreamInput } from "../../../../src/handlers/auth/access-token/stream-reader.mjs";
+import readHiddenStreamInput from "../../../../src/handlers/auth/access-token/stream-reader.mjs";
 
 test("reads and trims input from a non-terminal stream", async () => {
   const input = new PassThrough();

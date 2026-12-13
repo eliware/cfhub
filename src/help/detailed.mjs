@@ -1,9 +1,8 @@
-import { detailedExamples } from "./detailed-examples.mjs";
+import detailedExamples from "./detailed-examples.mjs";
 
 const colorModes = ["always", "never", "auto"].join("|");
 const settingFlag = "--setting";
-
-export function printDetailedHelp(printer = console) {
+export default function printDetailedHelp(printer = console) {
   printer.log(
     [
       "cfhub - Cloudflare admin utility.",

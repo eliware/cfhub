@@ -1,4 +1,4 @@
-export async function buildZoneAuditReport(cf, zoneId) {
+export default async function buildZoneAuditReport(cf, zoneId) {
   const [zone, ssl, dns] = await Promise.all([
     typeof cf.get === "function"
       ? cf.get(`/zones/${zoneId}`, undefined)

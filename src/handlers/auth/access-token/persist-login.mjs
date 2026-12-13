@@ -1,6 +1,5 @@
-import { saveTokenProfile } from "./profile-save.mjs";
-
-export async function persistApiTokenLogin({
+import saveTokenProfile from "./profile-save.mjs";
+export default async function persistApiTokenLogin({
   data,
   name,
   credential,

@@ -1,6 +1,5 @@
-import { requireValue } from "../argument-validation.mjs";
-
-export async function handleListsDelete({
+import requireValue from "../argument-validation.mjs";
+export default async function handleListsDelete({
   cf,
   accountId,
   id,

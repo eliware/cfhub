@@ -1,4 +1,4 @@
-export async function saveOAuthProfile({
+export default async function saveOAuthProfile({
   data,
   name,
   opts,

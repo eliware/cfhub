@@ -1,8 +1,7 @@
-import { createHandlerMap } from "./handlers.mjs";
+import createHandlerMap from "./handlers.mjs";
 import { formatCloudflareError } from "../errors.mjs";
-import { printHelp } from "../help.mjs";
-
-export async function dispatchCommand({
+import printHelp from "../help.mjs";
+export default async function dispatchCommand({
   resource,
   action,
   outputJson,

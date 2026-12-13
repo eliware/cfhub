@@ -1,4 +1,4 @@
-export async function collectZoneInventory(cf, zone) {
+export default async function collectZoneInventory(cf, zone) {
   const [records, ssl] = await Promise.all([
     typeof cf.get === "function"
       ? cf.get(`/zones/${zone.id}/dns_records`, undefined)

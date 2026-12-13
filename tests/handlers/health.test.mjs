@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { handleHealth } from "../../src/handlers/health.mjs";
+import handleHealth from "../../src/handlers/health.mjs";
 
 const base = () => ({
   cf: {

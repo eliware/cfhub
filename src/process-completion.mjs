@@ -1,4 +1,4 @@
-export function waitForProcess(child) {
+export default function waitForProcess(child) {
   return new Promise((resolve) => {
     const onError = (error) => {
       child.off("close", onClose);

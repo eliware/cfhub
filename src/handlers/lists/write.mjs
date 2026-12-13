@@ -1,6 +1,5 @@
-import { requireValue } from "../argument-validation.mjs";
-
-export async function handleListsWrite({
+import requireValue from "../argument-validation.mjs";
+export default async function handleListsWrite({
   action,
   cf,
   accountId,

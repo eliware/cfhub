@@ -1,4 +1,4 @@
-export function newerVersion(latest, current) {
+export default function newerVersion(latest, current) {
   const parse = (value) =>
     String(value)
       .split(".")

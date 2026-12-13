@@ -1,4 +1,4 @@
-import { renderTemplate } from "../src/template-rendering.mjs";
+import renderTemplate from "../src/template-rendering.mjs";
 
 test("renders selected values and empty text for null values", () => {
   expect(renderTemplate({ name: "example.com", count: 2 }, "{{.name}} ({{count}})")).toBe(

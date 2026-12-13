@@ -1,8 +1,7 @@
-import { pickerAsset } from "./selection.mjs";
-import { pickerAssetDefinition } from "./map.mjs";
-import { pickerAssetBuffer } from "./source-buffer.mjs";
-
-export function loadOAuthPickerAsset(pathname) {
+import pickerAsset from "./selection.mjs";
+import pickerAssetDefinition from "./map.mjs";
+import pickerAssetBuffer from "./source-buffer.mjs";
+export default function loadOAuthPickerAsset(pathname) {
   const definition = pickerAssetDefinition(pathname);
   if (!definition) return null;
   const content = definition.binary

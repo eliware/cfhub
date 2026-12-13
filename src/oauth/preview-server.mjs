@@ -1,10 +1,9 @@
-import { createOAuthAuthorization } from "./authorization.mjs";
+import createOAuthAuthorization from "./authorization.mjs";
 import { REQUIRED_OAUTH_SCOPES } from "./scope/required.mjs";
-import { serveOAuthPickerRoute } from "./picker/routes.mjs";
+import serveOAuthPickerRoute from "./picker/routes.mjs";
 import { DEFAULT_OAUTH_SCOPES } from "./scopes.mjs";
 import { DEFAULT_WEB_PORT } from "../web/port.mjs";
-
-export function registerOAuthPickerPreview(
+export default function registerOAuthPickerPreview(
   server,
   {
     host = "127.0.0.1",

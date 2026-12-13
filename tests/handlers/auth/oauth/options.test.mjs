@@ -1,4 +1,4 @@
-import { authOAuthOptions } from "../../../../src/handlers/auth/oauth/options.mjs";
+import authOAuthOptions from "../../../../src/handlers/auth/oauth/options.mjs";
 
 test("combines default, environment, and command scopes without duplicates", () => {
   const result = authOAuthOptions(

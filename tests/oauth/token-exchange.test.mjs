@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { exchangeOAuthToken } from "../../src/oauth/token-exchange.mjs";
+import exchangeOAuthToken from "../../src/oauth/token-exchange.mjs";
 
 test("exchanges an authorization code and returns tokens", async () => {
   const fetchImpl = jest

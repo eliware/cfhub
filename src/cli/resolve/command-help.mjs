@@ -1,7 +1,13 @@
-import { printCommandHelp } from "../../help/commands.mjs";
-import { printResourceHelp } from "../../help/resources.mjs";
-
-export function resolveCommandHelp({ args, opts, resource, action, extensionManifest, printer }) {
+import printCommandHelp from "../../help/commands.mjs";
+import printResourceHelp from "../../help/resources.mjs";
+export default function resolveCommandHelp({
+  args,
+  opts,
+  resource,
+  action,
+  extensionManifest,
+  printer,
+}) {
   if (opts.help) {
     return {
       done: true,

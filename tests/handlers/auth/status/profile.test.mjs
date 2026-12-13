@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { showAuthStatus } from "../../../../src/handlers/auth/status/profile.mjs";
+import showAuthStatus from "../../../../src/handlers/auth/status/profile.mjs";
 
 test("status stops when credentials are absent", async () => {
   const fail = jest.fn();

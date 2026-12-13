@@ -24,8 +24,8 @@ Use this table to set environment values:
 | `PAGER`                       | Pager is off. `--pager` uses the configured command, then `PAGER`, then `less`. | No.                                                                  | Select the pager command.                                 |
 | `NO_COLOR`                    | Unset                                                                           | No.                                                                  | Disable automatic color when this value is nonempty.      |
 | `WEB_HOST`                    | `127.0.0.1`                                                                     | No.                                                                  | Set the host for the web preview server.                  |
-| `WEB_PORT`                    | `1120`                                                                          | No.                                                                  | Set the port for the web preview server.                  |
-| `WEB_URL`                     | `http://127.0.0.1:1120/`                                                        | No.                                                                  | Set the page URL for screenshots.                         |
+| `WEB_PORT`                    | `2040`                                                                          | No.                                                                  | Set the port for the web preview server.                  |
+| `WEB_URL`                     | `http://127.0.0.1:2040/`                                                        | No.                                                                  | Set the page URL for screenshots.                         |
 | `SCREENSHOT_PATH`             | `artifacts/cfhub-oauth-picker.png`                                              | No.                                                                  | Set the screenshot output path.                           |
 | `CHROME_PATH`                 | Browser auto-discovery                                                          | No.                                                                  | Set a browser executable path for screenshots.            |
 
@@ -62,7 +62,7 @@ Run `cfhub config list` to list options. Run `cfhub config get <key>` to read on
 
 Set `CFHUB_NO_UPDATE_CHECK=1` to disable the update check for one process. Set `NO_COLOR` to any nonempty value to disable automatic color. The value `0` also disables automatic color.
 
-Run `npm run start:web` to start the web preview server. Set `WEB_HOST` and `WEB_PORT` to change its network address. The default port is `1120`.
+Run `npm run start:web` to start the web preview server. Set `WEB_HOST` and `WEB_PORT` to change its network address. The default port is `2040`.
 
 Run `npm run screenshots` to save a screenshot. Set `WEB_URL` to change the page URL. Set `SCREENSHOT_PATH` to change the output path. If `CHROME_PATH` is unset, cfhub searches for an installed browser. If `CHROME_PATH` is set, cfhub uses that browser executable. If that path does not exist, cfhub reports an error.
 

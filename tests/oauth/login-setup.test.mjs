@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { prepareOAuthLogin } from "../../src/oauth/login-setup.mjs";
+import prepareOAuthLogin from "../../src/oauth/login-setup.mjs";
 
 test("prepares picker authorization and browser launch", () => {
   const print = jest.fn();

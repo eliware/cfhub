@@ -2,9 +2,15 @@ import { jest } from "@jest/globals";
 
 const showLists = jest.fn();
 const showList = jest.fn();
-jest.unstable_mockModule("../../../src/handlers/lists/list-view.mjs", () => ({ showLists }));
-jest.unstable_mockModule("../../../src/handlers/lists/item-view.mjs", () => ({ showList }));
-const { handleListsRead } = await import("../../../src/handlers/lists/read.mjs");
+jest.unstable_mockModule("../../../src/handlers/lists/list-view.mjs", () => ({
+  default: showLists,
+  showLists,
+}));
+jest.unstable_mockModule("../../../src/handlers/lists/item-view.mjs", () => ({
+  default: showList,
+  showList,
+}));
+const handleListsRead = (await import("../../../src/handlers/lists/read.mjs")).default;
 
 beforeEach(() => {
   showLists.mockReset();

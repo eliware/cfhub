@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { bindPickerModuleEvents } from "../../../../src/oauth-web/picker/module/events.mjs";
+import bindPickerModuleEvents from "../../../../src/oauth-web/picker/module/events.mjs";
 
 const control = (dataset = {}) => ({
   dataset,

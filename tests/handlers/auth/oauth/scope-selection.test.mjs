@@ -1,4 +1,4 @@
-import { selectOAuthScopes } from "../../../../src/handlers/auth/oauth/scope-selection.mjs";
+import selectOAuthScopes from "../../../../src/handlers/auth/oauth/scope-selection.mjs";
 
 test("parses and deduplicates environment and requested scopes", () => {
   expect(

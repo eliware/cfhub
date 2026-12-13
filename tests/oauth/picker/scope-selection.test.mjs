@@ -1,4 +1,4 @@
-import { selectOAuthPickerScopes } from "../../../src/oauth/picker/scope-selection.mjs";
+import selectOAuthPickerScopes from "../../../src/oauth/picker/scope-selection.mjs";
 
 test("filters unknown scopes and keeps required scopes first", () => {
   const form = new URLSearchParams("scope=unknown&scope=zone.read&scope=zone.read");

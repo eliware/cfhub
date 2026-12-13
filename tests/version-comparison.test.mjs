@@ -1,4 +1,4 @@
-import { newerVersion } from "../src/version-comparison.mjs";
+import newerVersion from "../src/version-comparison.mjs";
 
 test("compares version parts in order", () => {
   expect(newerVersion("2.0.0", "1.9.9")).toBe(true);

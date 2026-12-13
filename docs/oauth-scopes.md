@@ -7,7 +7,7 @@ OAuth lets cfhub access Cloudflare through a browser login. Run `cfhub oauth log
 If you use your own OAuth client, add these callback addresses to it:
 
 ```text
-http://127.0.0.1:1120/oauth/callback
+http://127.0.0.1:2040/oauth/callback
 http://127.0.0.1:1121/oauth/callback
 http://127.0.0.1:1122/oauth/callback
 http://127.0.0.1:1123/oauth/callback

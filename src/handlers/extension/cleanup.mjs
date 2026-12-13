@@ -9,8 +9,7 @@ function removePath(path, fsImpl, installedSuccessfully, errors) {
   }
   fsImpl.rmSync(path, { recursive: true, force: true });
 }
-
-export function cleanupExtension({
+export default function cleanupExtension({
   stagingRoot,
   backupRoot,
   originalMoved,

@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { handleAuth } from "../../src/handlers/auth.mjs";
+import handleAuth from "../../src/handlers/auth.mjs";
 
 test("auth coordinator routes OAuth login", async () => {
   const data = { active: null, profiles: {} };

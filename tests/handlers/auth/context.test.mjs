@@ -7,9 +7,10 @@ const createAuthDependencies = jest.fn((overrides = {}) => ({
   ...overrides,
 }));
 jest.unstable_mockModule("../../../src/handlers/auth/dependencies.mjs", () => ({
+  default: createAuthDependencies,
   createAuthDependencies,
 }));
-const { createAuthContext } = await import("../../../src/handlers/auth/context.mjs");
+const createAuthContext = (await import("../../../src/handlers/auth/context.mjs")).default;
 
 test("applies default authentication context and reads profile data", () => {
   const context = createAuthContext();

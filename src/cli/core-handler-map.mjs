@@ -1,20 +1,19 @@
-import { handleZones } from "../handlers/zones.mjs";
-import { handleZoneSettings } from "../handlers/zone/settings.mjs";
-import { handleDnsRecords } from "../handlers/dns/records.mjs";
-import { handleRulesets } from "../handlers/rulesets.mjs";
-import { handleLists } from "../handlers/lists.mjs";
-import { handleListItems } from "../handlers/list/items.mjs";
-import { handleApi } from "../handlers/api.mjs";
-import { handleAuth } from "../handlers/auth.mjs";
-import { handleSsl } from "../handlers/ssl.mjs";
-import { handleCache } from "../handlers/cache.mjs";
-import { handleHealth } from "../handlers/health.mjs";
-import { handleAudit } from "../handlers/audit.mjs";
-import { handleInventory } from "../handlers/inventory.mjs";
-import { handleOriginCa } from "../handlers/origin-ca.mjs";
-import { handleExtension } from "../handlers/extension.mjs";
-
-export function createCoreHandlerMap(handlers = {}) {
+import handleZones from "../handlers/zones.mjs";
+import handleZoneSettings from "../handlers/zone/settings.mjs";
+import handleDnsRecords from "../handlers/dns/records.mjs";
+import handleRulesets from "../handlers/rulesets.mjs";
+import handleLists from "../handlers/lists.mjs";
+import handleListItems from "../handlers/list/items.mjs";
+import handleApi from "../handlers/api.mjs";
+import handleAuth from "../handlers/auth.mjs";
+import handleSsl from "../handlers/ssl.mjs";
+import handleCache from "../handlers/cache.mjs";
+import handleHealth from "../handlers/health.mjs";
+import handleAudit from "../handlers/audit.mjs";
+import handleInventory from "../handlers/inventory.mjs";
+import handleOriginCa from "../handlers/origin-ca.mjs";
+import handleExtension from "../handlers/extension.mjs";
+export default function createCoreHandlerMap(handlers = {}) {
   return {
     zones: handlers.zones || handleZones,
     "zone-settings": handlers.zoneSettings || handleZoneSettings,

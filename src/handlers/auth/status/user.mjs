@@ -1,4 +1,4 @@
-export async function showUserTokenStatus({
+export default async function showUserTokenStatus({
   resource,
   statusProfile,
   data,

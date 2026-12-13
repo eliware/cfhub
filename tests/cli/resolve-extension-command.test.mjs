@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { resolveExtensionCommand } from "../../src/cli/resolve-extension-command.mjs";
+import resolveExtensionCommand from "../../src/cli/resolve-extension-command.mjs";
 
 test("extension invocation builds its command context and output callbacks", async () => {
   const printer = { log: jest.fn(), error: jest.fn() };

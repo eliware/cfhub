@@ -1,4 +1,4 @@
-import { createCoreHandlerMap } from "../../src/cli/core-handler-map.mjs";
+import createCoreHandlerMap from "../../src/cli/core-handler-map.mjs";
 
 test("creates the core resource map and applies handler overrides", () => {
   expect(createCoreHandlerMap()).toHaveProperty("zones");

@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { selectAuthStatusIdentity } from "../../../../src/handlers/auth/status/selection.mjs";
+import selectAuthStatusIdentity from "../../../../src/handlers/auth/status/selection.mjs";
 
 test("selects account and user status identity from the token", () => {
   expect(

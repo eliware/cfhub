@@ -1,6 +1,5 @@
 import path from "node:path";
-
-export function hasNoExtensionSymlinks(source, fsImpl) {
+export default function hasNoExtensionSymlinks(source, fsImpl) {
   if (typeof fsImpl.lstatSync !== "function") return false;
   const inspect = (entryPath) => {
     try {

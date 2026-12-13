@@ -1,6 +1,11 @@
 const TOKEN_URL = "https://dash.cloudflare.com/oauth2/token";
-
-export async function exchangeOAuthToken({ clientId, code, redirectUri, verifier, fetchImpl }) {
+export default async function exchangeOAuthToken({
+  clientId,
+  code,
+  redirectUri,
+  verifier,
+  fetchImpl,
+}) {
   const response = await fetchImpl(TOKEN_URL, {
     method: "POST",
     headers: { "content-type": "application/x-www-form-urlencoded" },

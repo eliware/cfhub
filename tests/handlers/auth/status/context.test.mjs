@@ -1,4 +1,4 @@
-import { resolveAuthStatusContext } from "../../../../src/handlers/auth/status/context.mjs";
+import resolveAuthStatusContext from "../../../../src/handlers/auth/status/context.mjs";
 
 test("uses environment values when context keys are absent", () => {
   const values = {

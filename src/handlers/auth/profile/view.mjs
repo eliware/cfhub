@@ -1,6 +1,4 @@
-import { printTable } from "../../../output/table.mjs";
-
-export function projectAuthProfiles(data, resource) {
+export default function projectAuthProfiles(data, resource) {
   const profiles = Object.entries(data.profiles).map(([name, value]) => ({
     name,
     active: name === data.active,
@@ -11,13 +9,4 @@ export function projectAuthProfiles(data, resource) {
     : [{ name: "environment", active: true, authMethod: "not configured" }];
 }
 
-export function outputAuthProfiles({ data, resource, outputJson, toJsonOutput, printer }) {
-  const profiles = projectAuthProfiles(data, resource);
-  return outputJson
-    ? toJsonOutput(profiles)
-    : printTable(
-        ["ACTIVE", "NAME", "AUTH METHOD"],
-        profiles.map((profile) => [profile.active ? "*" : "", profile.name, profile.authMethod]),
-        printer.log,
-      );
-}
+export { default as outputAuthProfiles } from "./view/output.mjs";

@@ -1,7 +1,6 @@
 import { getZoneId } from "./identifiers.mjs";
-import { requireValue } from "./argument-validation.mjs";
-
-export async function handleCache({
+import requireValue from "./argument-validation.mjs";
+export default async function handleCache({
   cf,
   action,
   opts,

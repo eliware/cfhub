@@ -1,6 +1,5 @@
-import { requireValue } from "../../argument-validation.mjs";
-
-export async function deleteDnsRecord({
+import requireValue from "../../argument-validation.mjs";
+export default async function deleteDnsRecord({
   zoneId,
   id,
   opts,

@@ -1,4 +1,4 @@
-export function createAccountTokenStatus({ statusProfile, accountId, accounts }) {
+export default function createAccountTokenStatus({ statusProfile, accountId, accounts }) {
   return {
     authenticated: true,
     profile: statusProfile,

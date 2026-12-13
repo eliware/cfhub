@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { requireAuthStatusToken } from "../../../../src/handlers/auth/status/token-validation.mjs";
+import requireAuthStatusToken from "../../../../src/handlers/auth/status/token-validation.mjs";
 
 test("accepts and requires an authentication token", () => {
   expect(requireAuthStatusToken("token", jest.fn())).toBe(true);

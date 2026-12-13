@@ -1,4 +1,4 @@
-import { moduleTierActions } from "../../../../src/oauth-web/picker/module/actions.mjs";
+import moduleTierActions from "../../../../src/oauth-web/picker/module/actions.mjs";
 
 test("builds enable and disable controls for a module tier", () => {
   expect(moduleTierActions("basic")).toBe(

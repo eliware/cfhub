@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { exchangeOAuthCode } from "../../src/oauth/exchange.mjs";
+import exchangeOAuthCode from "../../src/oauth/exchange.mjs";
 import {
   getOAuthResponse,
   makeOAuthCallbackUrl,

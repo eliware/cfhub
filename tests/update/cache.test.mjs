@@ -1,4 +1,4 @@
-import { readUpdateCache, updateCachePath } from "../../src/update/cache.mjs";
+import updateCachePath, { readUpdateCache } from "../../src/update/cache.mjs";
 
 test("builds the cache path and reads valid cache data", () => {
   const path = updateCachePath("/tmp/cfhub-user");

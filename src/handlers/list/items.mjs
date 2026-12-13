@@ -1,11 +1,10 @@
-import { getAccountId, getId } from "../identifiers.mjs";
-import { requireValue } from "../argument-validation.mjs";
+import getAccountId, { getId } from "../identifiers.mjs";
+import requireValue from "../argument-validation.mjs";
 import { printTable } from "../../output/table.mjs";
-import { createListItems } from "./items/write.mjs";
-import { deleteListItems } from "./items/delete.mjs";
-import { readListItems } from "./items/read.mjs";
-
-export async function handleListItems({
+import createListItems from "./items/write.mjs";
+import deleteListItems from "./items/delete.mjs";
+import readListItems from "./items/read.mjs";
+export default async function handleListItems({
   cf,
   action,
   opts,

@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { persistApiTokenLogin } from "../../../../src/handlers/auth/access-token/persist-login.mjs";
+import persistApiTokenLogin from "../../../../src/handlers/auth/access-token/persist-login.mjs";
 
 const input = (overrides = {}) => ({
   data: { profiles: {} },

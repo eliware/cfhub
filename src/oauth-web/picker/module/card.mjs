@@ -1,4 +1,4 @@
-export function createPickerModuleCard(module, documentRef = document) {
+export default function createPickerModuleCard(module, documentRef = document) {
   const button = documentRef.createElement("button");
   button.type = "button";
   button.className = "module";

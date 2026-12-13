@@ -1,4 +1,4 @@
-import { tokenizeCommand } from "../src/alias-tokenizer.mjs";
+import tokenizeCommand from "../src/alias-tokenizer.mjs";
 
 test("tokenizes quoted, escaped, and spaced alias arguments", () => {
   expect(tokenizeCommand("dns list --name \"example.com\" --comment 'hello world'")).toEqual([

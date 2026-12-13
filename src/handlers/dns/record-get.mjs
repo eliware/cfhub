@@ -1,7 +1,14 @@
-import { requireValue } from "../argument-validation.mjs";
+import requireValue from "../argument-validation.mjs";
 import { displayDnsRecord } from "./read.mjs";
-
-export async function getDnsRecord({ cf, zoneId, id, outputJson, toJsonOutput, printer, fail }) {
+export default async function getDnsRecord({
+  cf,
+  zoneId,
+  id,
+  outputJson,
+  toJsonOutput,
+  printer,
+  fail,
+}) {
   requireValue(id, "Missing --id", fail);
   const result =
     typeof cf.get === "function"

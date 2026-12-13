@@ -1,6 +1,13 @@
-import { requireValue } from "../argument-validation.mjs";
-
-export async function showList({ cf, accountId, id, outputJson, toJsonOutput, printer, fail }) {
+import requireValue from "../argument-validation.mjs";
+export default async function showList({
+  cf,
+  accountId,
+  id,
+  outputJson,
+  toJsonOutput,
+  printer,
+  fail,
+}) {
   requireValue(id, "Missing --id", fail);
   const result =
     typeof cf.get === "function"

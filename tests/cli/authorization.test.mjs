@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { authorizeCommand } from "../../src/cli/authorization.mjs";
+import authorizeCommand from "../../src/cli/authorization.mjs";
 
 function options(overrides = {}) {
   return {

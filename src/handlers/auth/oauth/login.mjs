@@ -1,7 +1,6 @@
-import { saveOAuthProfile } from "./profile-save.mjs";
-import { authOAuthOptions } from "./options.mjs";
-
-export async function saveOAuthLogin({
+import saveOAuthProfile from "./profile-save.mjs";
+import authOAuthOptions from "./options.mjs";
+export default async function saveOAuthLogin({
   data,
   opts,
   name,

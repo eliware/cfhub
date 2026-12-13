@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { handleInventory } from "../../src/handlers/inventory.mjs";
+import handleInventory from "../../src/handlers/inventory.mjs";
 test("inventory export combines account zones, DNS, and SSL", async () => {
   const toJsonOutput = jest.fn();
   const ctx = {

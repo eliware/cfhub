@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { ensurePrivateDirectory, parentDirectory } from "../src/filesystem-paths.mjs";
+import ensurePrivateDirectory, { parentDirectory } from "../src/filesystem-paths.mjs";
 
 test("creates private directories and resolves parent paths", () => {
   const mkdirSync = jest.fn();

@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { initializePicker as exportedPicker } from "../../../src/oauth-web/oauth/picker.mjs";
+import exportedPicker from "../../../src/oauth-web/oauth/picker.mjs";
 test("picker initialization connects group, event, and render helpers", async () => {
   const state = {
     selected: new Set(["zone.read"]),
@@ -11,15 +11,19 @@ test("picker initialization connects group, event, and render helpers", async ()
   const bindEvents = jest.fn();
   const renderState = jest.fn();
   await jest.unstable_mockModule("../../../src/oauth-web/picker/groups.mjs", () => ({
+    default: renderGroups,
     renderPickerGroups: renderGroups,
   }));
   await jest.unstable_mockModule("../../../src/oauth-web/picker/events.mjs", () => ({
+    default: bindEvents,
     bindPickerEvents: bindEvents,
   }));
   await jest.unstable_mockModule("../../../src/oauth-web/picker/state.mjs", () => ({
+    default: () => state,
     createPickerState: () => state,
   }));
   await jest.unstable_mockModule("../../../src/oauth-web/picker/render.mjs", () => ({
+    default: renderState,
     renderPickerState: renderState,
   }));
   const quickSetup = {};
@@ -38,8 +42,9 @@ test("picker initialization connects group, event, and render helpers", async ()
     CFHUB_SCOPE_MODEL: { categories: {}, modules },
     matchMedia: () => ({ matches: true }),
   };
-  const { initializePicker } =
-    await import("../../../src/oauth-web/oauth/picker.mjs?test=picker-init");
+  const initializePicker = (
+    await import("../../../src/oauth-web/oauth/picker.mjs?test=picker-init")
+  ).default;
   initializePicker();
   expect(quickSetup.open).toBe(false);
   expect(renderGroups).toHaveBeenCalledTimes(1);

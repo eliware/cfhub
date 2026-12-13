@@ -40,7 +40,7 @@ Run focused tests first during development.
 Run one test file with `npm test -- tests/path/to/example.test.mjs`.
 Run multiple test files with `npm test -- tests/path/to/first.test.mjs tests/path/to/second.test.mjs`.
 Prevent repeated full-suite runs during development.
-Run the full `npm test` suite for final validation before a commit, milestone, or release.
+Run the full `npm test` suite for final validation before a commit.
 
 ## CLI
 
@@ -50,7 +50,3 @@ Document each command, argument, default, error, and exit code.
 ## Web
 
 Keep route, asset, build, and deployment guidance aligned with maintained code and workflows.
-
-## npm publication
-
-Follow Eliware Operations procedures for npm release authorization.

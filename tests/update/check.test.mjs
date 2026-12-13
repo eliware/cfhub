@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { checkForUpdate } from "../../src/update/check.mjs";
+import checkForUpdate from "../../src/update/check.mjs";
 function memoryFs(files = new Map()) {
   return {
     files,

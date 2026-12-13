@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { prepareScreenshotOutput } from "../../../src/web/screenshot/output.mjs";
+import prepareScreenshotOutput from "../../../src/web/screenshot/output.mjs";
 
 test("creates the output directory and returns an absolute path", async () => {
   const makeDirectory = jest.fn();

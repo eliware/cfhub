@@ -1,8 +1,7 @@
-import { terminalColorMode } from "../../terminal/format.mjs";
-import { terminalWidth } from "../../terminal/width.mjs";
-import { requiresTerminalOutput } from "./use-policy.mjs";
-
-export function terminalOptions({
+import terminalColorMode from "../../terminal/format.mjs";
+import terminalWidth from "../../terminal/width.mjs";
+import requiresTerminalOutput from "./use-policy.mjs";
+export default function terminalOptions({
   opts,
   settings,
   env = process.env,

@@ -1,4 +1,4 @@
-export async function selectOAuthServerPort({ ports, serverFactory, bindHost }) {
+export default async function selectOAuthServerPort({ ports, serverFactory, bindHost }) {
   let server;
   let port;
   for (const candidate of ports) {

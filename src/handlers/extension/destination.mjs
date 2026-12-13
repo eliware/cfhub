@@ -1,6 +1,5 @@
 import path from "node:path";
-
-export function extensionDestination(root, name) {
+export default function extensionDestination(root, name) {
   if (
     typeof name !== "string" ||
     !name ||

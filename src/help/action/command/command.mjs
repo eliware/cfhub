@@ -1,7 +1,7 @@
 import { commandNamesFor } from "../../../suggestions.mjs";
 import { actionVerbs, resourceLabels } from "./catalog.mjs";
-import { positional } from "./arguments.mjs";
-import { optionLines, requiredOptions } from "./options.mjs";
+import positional from "./arguments.mjs";
+import requiredOptions, { optionLines } from "./options.mjs";
 
 function describe(resource, action) {
   if (resource === "api") return "Make an authenticated request to Cloudflare.";
@@ -25,8 +25,7 @@ function argumentsFor(resource, action) {
     return `  <name>${action === "set" ? " <value>" : ""}              Configuration key${action === "set" ? " and value" : ""}.`;
   return "  Required resource identifiers appear as options in USAGE.";
 }
-
-export function actionCommandHelp(resource, action) {
+export default function actionCommandHelp(resource, action) {
   if (resource !== "api" && !commandNamesFor(resource).includes(action)) return null;
   return [
     describe(resource, action),

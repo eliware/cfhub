@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { outputTokenVerification } from "../../../../../src/handlers/auth/status/verify/output.mjs";
+import outputTokenVerification from "../../../../../src/handlers/auth/status/verify/output.mjs";
 
 test("outputs verification results as JSON or status text", () => {
   const result = { verified: true, status: "active" };

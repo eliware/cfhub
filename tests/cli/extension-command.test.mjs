@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { runExtensionCommand } from "../../src/cli/extension-command.mjs";
+import runExtensionCommand from "../../src/cli/extension-command.mjs";
 
 const context = (action, opts, printer = { log: jest.fn(), error: jest.fn() }) => ({
   action,

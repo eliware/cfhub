@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { renderPickerModuleState } from "../../../../src/oauth-web/picker/render/module-state.mjs";
+import renderPickerModuleState from "../../../../src/oauth-web/picker/render/module-state.mjs";
 
 test("renders module buttons, category counts, and the module total", () => {
   const moduleButton = {

@@ -1,4 +1,4 @@
-import { successPage } from "../../../src/oauth/success/page.mjs";
+import successPage from "../../../src/oauth/success/page.mjs";
 import moduleCatalog from "../../../data/cloudflare-oauth-modules.json" with { type: "json" };
 
 test("success page shows escaped account data, module status, and examples", () => {

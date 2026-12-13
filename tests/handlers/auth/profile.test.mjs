@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { handleAuthProfile } from "../../../src/handlers/auth/profile.mjs";
+import handleAuthProfile from "../../../src/handlers/auth/profile.mjs";
 
 test("auth profile helper lists and activates saved profiles", async () => {
   const data = { active: "work", profiles: { work: { authMethod: "oauth" } } };

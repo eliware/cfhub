@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { inspectExtension } from "../../../src/handlers/extension/inspect.mjs";
+import inspectExtension from "../../../src/handlers/extension/inspect.mjs";
 
 const fsImpl = {
   existsSync: () => true,

@@ -1,9 +1,8 @@
 import { VERSION } from "../../version.mjs";
-import { copyrightYear } from "../page-metadata.mjs";
-import { pickerAsset } from "../picker/asset/selection.mjs";
-import { escapeOAuthHtml } from "../html.mjs";
-
-export function renderFailurePage({ title, detail }) {
+import copyrightYear from "../page-metadata.mjs";
+import pickerAsset from "../picker/asset/selection.mjs";
+import escapeOAuthHtml from "../html.mjs";
+export default function renderFailurePage({ title, detail }) {
   const logoData = encodeURIComponent(pickerAsset("oauth-web/cf-logo.svg")).replace(/'/g, "%27");
   return pickerAsset("oauth-web/oauth-result.html")
     .replaceAll("__RESULT_TITLE__", escapeOAuthHtml(title))

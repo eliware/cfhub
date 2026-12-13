@@ -1,4 +1,4 @@
-import { successModuleCards } from "../../../src/oauth/success/modules.mjs";
+import successModuleCards from "../../../src/oauth/success/modules.mjs";
 
 test("module cards render enabled modules and disabled scope requirements", () => {
   const enabled = [{ name: "Zone <tools>" }];

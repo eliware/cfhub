@@ -1,6 +1,5 @@
-import { createAuthDependencies } from "./dependencies.mjs";
-
-export function createAuthContext(context = {}) {
+import createAuthDependencies from "./dependencies.mjs";
+export default function createAuthContext(context = {}) {
   const {
     resource = "oauth",
     cf,

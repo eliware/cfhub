@@ -1,6 +1,5 @@
-import { encodeAsset } from "./encoding.mjs";
-
-export function sendAsset(
+import encodeAsset from "./encoding.mjs";
+export default function sendAsset(
   request,
   response,
   body,

@@ -1,6 +1,6 @@
 import { jest } from "@jest/globals";
 import path from "node:path";
-import { upgradeExtension } from "../../../src/handlers/extension/upgrade.mjs";
+import upgradeExtension from "../../../src/handlers/extension/upgrade.mjs";
 
 function runUpgrade(options) {
   const source = options.opts?.path ? path.resolve(options.opts.path) : null;

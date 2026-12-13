@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { createPickerModuleCard } from "../../../../src/oauth-web/picker/module/card.mjs";
+import createPickerModuleCard from "../../../../src/oauth-web/picker/module/card.mjs";
 
 test("creates a module button and inserts catalog content as text", () => {
   const elements = [];

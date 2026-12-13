@@ -1,7 +1,6 @@
-import { readAliases, writeAliases } from "../aliases.mjs";
-import { printResourceHelp } from "../help/resources.mjs";
-
-export function handleAlias({ args, opts, printer, homeDir, fsImpl }) {
+import readAliases, { writeAliases } from "../aliases.mjs";
+import printResourceHelp from "../help/resources.mjs";
+export default function handleAlias({ args, opts, printer, homeDir, fsImpl }) {
   const stored = readAliases(homeDir, fsImpl);
   const action = args[1];
   const aliasName = args[2];

@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { showLists } from "../../../src/handlers/lists/list-view.mjs";
+import showLists from "../../../src/handlers/lists/list-view.mjs";
 
 const base = (overrides = {}) => ({
   cf: { get: jest.fn().mockResolvedValue({ result: [{ id: "list-1", name: "block" }] }) },

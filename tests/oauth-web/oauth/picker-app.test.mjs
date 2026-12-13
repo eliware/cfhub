@@ -4,6 +4,7 @@ test("starts the picker when loaded in a browser", async () => {
   const initializePicker = jest.fn();
   await jest.resetModules();
   await jest.unstable_mockModule("../../../src/oauth-web/oauth/picker.mjs", () => ({
+    default: initializePicker,
     initializePicker,
   }));
   globalThis.window = {};
@@ -19,6 +20,7 @@ test("does not start the picker outside a browser", async () => {
   const initializePicker = jest.fn();
   await jest.resetModules();
   await jest.unstable_mockModule("../../../src/oauth-web/oauth/picker.mjs", () => ({
+    default: initializePicker,
     initializePicker,
   }));
   delete globalThis.window;

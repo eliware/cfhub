@@ -1,9 +1,8 @@
-import { escapeOAuthHtml } from "../html.mjs";
+import escapeOAuthHtml from "../html.mjs";
 
 const readAction = "get";
 const settingOption = "--setting";
-
-export function successExamples(enabled, zones) {
+export default function successExamples(enabled, zones) {
   const zone = zones[0]?.id || "<zone_id>";
   return [
     enabled.some((module) => module.id === "zones") && "cfhub zones list",

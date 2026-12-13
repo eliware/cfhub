@@ -1,7 +1,6 @@
-import { extensionRoot } from "../../extensions.mjs";
-import { extensionDestination } from "./destination.mjs";
-
-export function removeExtension({ opts, printer, fail, fsImpl, homeDir }) {
+import extensionRoot from "../../extensions.mjs";
+import extensionDestination from "./destination.mjs";
+export default function removeExtension({ opts, printer, fail, fsImpl, homeDir }) {
   if (!opts.name) {
     fail("Missing --name");
     return;

@@ -1,4 +1,4 @@
-import { fitTerminal, styleTerminalText } from "../../src/terminal/text.mjs";
+import fitTerminal, { styleTerminalText } from "../../src/terminal/text.mjs";
 
 test("fits terminal lines and styles multiline headers", () => {
   expect(fitTerminal("short\nlonger", 5)).toBe("short\nlong…");

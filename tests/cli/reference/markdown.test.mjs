@@ -1,5 +1,5 @@
 import { COMMAND_GROUPS, GLOBAL_FLAGS } from "../../../src/cli/command/catalog.mjs";
-import { renderCommandReference } from "../../../src/cli/reference/markdown.mjs";
+import renderCommandReference from "../../../src/cli/reference/markdown.mjs";
 
 test("command reference renders every catalog command and description", () => {
   const reference = renderCommandReference();

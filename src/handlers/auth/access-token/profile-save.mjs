@@ -1,4 +1,4 @@
-export function saveTokenProfile({
+export default function saveTokenProfile({
   data,
   name,
   opts,

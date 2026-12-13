@@ -1,5 +1,5 @@
 import { COMMAND_NAMES, GLOBAL_FLAG_NAMES } from "../../../src/cli/command/catalog.mjs";
-import { renderShellCompletions } from "../../../src/cli/reference/completions.mjs";
+import renderShellCompletions from "../../../src/cli/reference/completions.mjs";
 
 test("shell completions use every catalog command and global flag", () => {
   const completions = renderShellCompletions();

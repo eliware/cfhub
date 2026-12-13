@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { switchAuthProfile } from "../../../../src/handlers/auth/profile/switch.mjs";
+import switchAuthProfile from "../../../../src/handlers/auth/profile/switch.mjs";
 
 test("switches the active profile and saves profile data", () => {
   const data = { active: "old", profiles: { next: {} } };

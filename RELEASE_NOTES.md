@@ -1,5 +1,16 @@
 # Release Notes
 
+## 19.0.0 — 2026-12-13
+
+### Changed
+
+- Updated package metadata to the approved description and keywords, and matched the README description.
+- Removed obsolete Operations guidance from the README and repository instructions.
+- Migrated implementation modules to one default export and added matching focused tests.
+- Updated package dependencies and development metadata for Eliware Test 19.
+- Aligned the repository ID and OAuth preview port with 2040 across code, tests, and documentation.
+- Kept `.env.example` files trackable while ignoring other environment files.
+
 ## 15.1.0 — 2026-11-05
 
 ### Added

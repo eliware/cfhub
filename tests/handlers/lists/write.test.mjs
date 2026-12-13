@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { handleListsWrite } from "../../../src/handlers/lists/write.mjs";
+import handleListsWrite from "../../../src/handlers/lists/write.mjs";
 
 const base = (overrides = {}) => ({
   action: "create",

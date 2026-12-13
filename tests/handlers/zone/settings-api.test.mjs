@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { getZoneSetting, setZoneSetting } from "../../../src/handlers/zone/settings-api.mjs";
+import getZoneSetting, { setZoneSetting } from "../../../src/handlers/zone/settings-api.mjs";
 
 test("uses direct API and typed SDK settings methods", async () => {
   const modern = { get: jest.fn(), patch: jest.fn() };

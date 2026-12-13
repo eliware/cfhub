@@ -1,5 +1,5 @@
 import { gunzipSync } from "node:zlib";
-import { encodeAsset } from "../../../src/oauth/asset/encoding.mjs";
+import encodeAsset from "../../../src/oauth/asset/encoding.mjs";
 
 test("keeps the payload plain when the request does not accept gzip", () => {
   const encoded = encodeAsset({ headers: {} }, "body");

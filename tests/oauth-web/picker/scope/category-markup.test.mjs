@@ -1,4 +1,4 @@
-import { renderPickerScopeCategory } from "../../../../src/oauth-web/picker/scope/category-markup.mjs";
+import renderPickerScopeCategory from "../../../../src/oauth-web/picker/scope/category-markup.mjs";
 
 test("renders category controls and escapes category names", () => {
   const markup = renderPickerScopeCategory('zone"<', [

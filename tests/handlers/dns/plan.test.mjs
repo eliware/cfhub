@@ -1,4 +1,4 @@
-import { buildDnsPlan } from "../../../src/handlers/dns/plan.mjs";
+import buildDnsPlan from "../../../src/handlers/dns/plan.mjs";
 
 test("DNS plan separates new, removed, and unchanged records", () => {
   const same = { type: "A", name: "www", content: "192.0.2.1", ttl: 1, proxied: false };

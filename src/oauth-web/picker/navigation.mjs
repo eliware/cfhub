@@ -1,6 +1,5 @@
-import { filterPickerCategories } from "./search.mjs";
-
-export function bindPickerNavigation() {
+import filterPickerCategories from "./search.mjs";
+export default function bindPickerNavigation() {
   document.querySelector("[data-expand]").addEventListener("click", () => {
     document.querySelectorAll(".category").forEach((category) => {
       category.open = true;

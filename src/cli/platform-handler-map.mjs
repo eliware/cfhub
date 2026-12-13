@@ -1,6 +1,5 @@
 import { simpleHandlers } from "./simple-handlers.mjs";
-
-export function createPlatformHandlerMap(handlers = {}) {
+export default function createPlatformHandlerMap(handlers = {}) {
   return {
     "load-balancer": handlers.loadBalancer || simpleHandlers.loadBalancer,
     tunnel: handlers.tunnel || simpleHandlers.tunnel,

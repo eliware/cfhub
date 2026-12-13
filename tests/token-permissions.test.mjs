@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { inspectApiToken } from "../src/token-permissions.mjs";
+import inspectApiToken from "../src/token-permissions.mjs";
 
 test("discovers user-token permissions from token details", async () => {
   const fetchImpl = jest

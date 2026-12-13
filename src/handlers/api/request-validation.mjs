@@ -1,6 +1,5 @@
 const METHODS = new Set(["GET", "POST", "PUT", "PATCH", "DELETE"]);
-
-export function validateApiRequest({ action, opts, body, fail }) {
+export default function validateApiRequest({ action, opts, body, fail }) {
   if (!action) {
     fail("cfhub api requires a path");
     return null;

@@ -1,6 +1,5 @@
-import { countPickerScopes } from "../scope/count.mjs";
-
-export function renderPickerModuleState({ categories, modules, state, moduleCount }) {
+import countPickerScopes from "../scope/count.mjs";
+export default function renderPickerModuleState({ categories, modules, state, moduleCount }) {
   document.querySelectorAll("[data-module]").forEach((button) => {
     button.classList.toggle("active", state.enabledModules.has(button.dataset.module));
     button.setAttribute("aria-pressed", String(state.enabledModules.has(button.dataset.module)));

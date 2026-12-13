@@ -1,6 +1,4 @@
-const SERVICE = "cfhub";
-
-export async function loadKeychain(importImpl = (name) => import(name)) {
+export default async function loadKeychain(importImpl = (name) => import(name)) {
   try {
     return (await importImpl("keytar")).default;
   } catch {
@@ -8,21 +6,6 @@ export async function loadKeychain(importImpl = (name) => import(name)) {
   }
 }
 
-export async function readKeychainCredential(profile, loadKeychainImpl) {
-  const store = await loadKeychainImpl();
-  if (!store) return null;
-  const value = await store.getPassword(SERVICE, profile);
-  return value ? JSON.parse(value) : null;
-}
-
-export async function writeKeychainCredential(profile, value, loadKeychainImpl) {
-  const store = await loadKeychainImpl();
-  if (!store) return false;
-  await store.setPassword(SERVICE, profile, JSON.stringify(value));
-  return true;
-}
-
-export async function deleteKeychainCredential(profile, loadKeychainImpl) {
-  const store = await loadKeychainImpl();
-  return store ? store.deletePassword(SERVICE, profile) : false;
-}
+export { default as readKeychainCredential } from "./keychain/read.mjs";
+export { default as writeKeychainCredential } from "./keychain/write.mjs";
+export { default as deleteKeychainCredential } from "./keychain/delete.mjs";

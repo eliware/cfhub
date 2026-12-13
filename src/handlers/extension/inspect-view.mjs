@@ -1,6 +1,6 @@
 import { printTable } from "../../output/table.mjs";
 
-export function outputExtensionList({ manifests, outputJson, toJsonOutput, printer }) {
+export default function outputExtensionList({ manifests, outputJson, toJsonOutput, printer }) {
   return outputJson
     ? toJsonOutput(manifests)
     : printTable(
@@ -10,10 +10,4 @@ export function outputExtensionList({ manifests, outputJson, toJsonOutput, print
       );
 }
 
-export function outputExtensionInfo({ manifest, outputJson, toJsonOutput, printer }) {
-  return outputJson
-    ? toJsonOutput(manifest)
-    : printer.log(
-        `${manifest.name} ${manifest.version}\n${manifest.description || "(no description)"}`,
-      );
-}
+export { default as outputExtensionInfo } from "./inspect-view/info.mjs";

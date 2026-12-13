@@ -1,4 +1,4 @@
-import { extensionCleanupReport } from "../../../src/handlers/extension/cleanup-report.mjs";
+import extensionCleanupReport from "../../../src/handlers/extension/cleanup-report.mjs";
 
 test("returns cleanup errors with the backup path", () => {
   const errors = [{ path: "stage", error: new Error("cleanup failed") }];

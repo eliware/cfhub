@@ -1,8 +1,7 @@
 import { DEFAULT_OAUTH_CLIENT_ID } from "../../../oauth/tokens.mjs";
 import { DEFAULT_OAUTH_SCOPES } from "../../../oauth/api.mjs";
-import { selectOAuthScopes } from "./scope-selection.mjs";
-
-export function authOAuthOptions(opts = {}, env = process.env) {
+import selectOAuthScopes from "./scope-selection.mjs";
+export default function authOAuthOptions(opts = {}, env = process.env) {
   const { scopes, pickerScopes } = selectOAuthScopes(opts, env, DEFAULT_OAUTH_SCOPES);
   return {
     clientId: env.CFHUB_OAUTH_CLIENT_ID || DEFAULT_OAUTH_CLIENT_ID,

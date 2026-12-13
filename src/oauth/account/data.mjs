@@ -1,6 +1,5 @@
-import { requestOAuthAccountData } from "./request.mjs";
-
-export async function loadOAuthAccountData({ enabled, accessToken, fetchImpl }) {
+import requestOAuthAccountData from "./request.mjs";
+export default async function loadOAuthAccountData({ enabled, accessToken, fetchImpl }) {
   const data = { zones: [], dns: [], errors: [] };
   const getAll = async (path, errors = data.errors) => {
     const results = [];

@@ -1,4 +1,4 @@
-export async function resolveTokenAccount({
+export default async function resolveTokenAccount({
   opts,
   interactive,
   token,

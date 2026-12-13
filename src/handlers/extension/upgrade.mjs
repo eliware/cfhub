@@ -1,10 +1,9 @@
-import { extensionRoot } from "../../extensions.mjs";
-import { extensionDestination } from "./destination.mjs";
-import { extensionPathsOverlap } from "./path-policy.mjs";
-import { loadExtensionSource } from "./source.mjs";
-import { replaceExtension } from "./upgrade-transaction.mjs";
-
-export function upgradeExtension({ opts, printer, fail, fsImpl, homeDir }) {
+import extensionRoot from "../../extensions.mjs";
+import extensionDestination from "./destination.mjs";
+import extensionPathsOverlap from "./path-policy.mjs";
+import loadExtensionSource from "./source.mjs";
+import replaceExtension from "./upgrade-transaction.mjs";
+export default function upgradeExtension({ opts, printer, fail, fsImpl, homeDir }) {
   const loaded = loadExtensionSource({ sourcePath: opts.path, fsImpl, fail });
   if (!loaded) return;
   const { source, manifest } = loaded;

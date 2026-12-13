@@ -1,7 +1,7 @@
 import { jest } from "@jest/globals";
 import { EventEmitter } from "node:events";
 import { PassThrough } from "node:stream";
-import { promptHidden } from "../../../../src/handlers/auth/access-token/prompt.mjs";
+import promptHidden from "../../../../src/handlers/auth/access-token/prompt.mjs";
 
 const outputWriter = () => ({ write: jest.fn() });
 

@@ -1,4 +1,4 @@
-import { createPickerModuleState } from "../../../../src/oauth-web/picker/module/state.mjs";
+import createPickerModuleState from "../../../../src/oauth-web/picker/module/state.mjs";
 
 test("module policy preserves shared and required scopes", () => {
   const modules = [
@@ -7,6 +7,7 @@ test("module policy preserves shared and required scopes", () => {
     { id: "three", tier: "advanced", scopes: ["shared", "three"] },
     { id: "orphan", tier: "advanced", scopes: ["orphan"] },
   ];
+
   const state = {
     required: new Set(["required"]),
     selected: new Set(["required"]),

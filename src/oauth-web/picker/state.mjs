@@ -1,6 +1,5 @@
-import { createPickerModuleState } from "./module/state.mjs";
-
-export function createPickerState(modules, requiredScopes) {
+import createPickerModuleState from "./module/state.mjs";
+export default function createPickerState(modules, requiredScopes) {
   const required = new Set(requiredScopes);
   const selected = new Set(requiredScopes);
   const enabledModules = new Set();

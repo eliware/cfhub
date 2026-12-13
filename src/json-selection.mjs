@@ -1,4 +1,4 @@
-export function selectJson(value, expression) {
+export default function selectJson(value, expression) {
   if (!expression || expression === ".") return value;
   const parts = expression.replace(/^\./, "").split(".").filter(Boolean);
   return parts.reduce((current, part) => {

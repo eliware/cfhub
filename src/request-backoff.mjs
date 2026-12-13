@@ -1,4 +1,4 @@
-export async function requestWithBackoff(
+export default async function requestWithBackoff(
   request,
   { retries = 3, delay = () => new Promise((resolve) => setTimeout(resolve, 100)) } = {},
 ) {

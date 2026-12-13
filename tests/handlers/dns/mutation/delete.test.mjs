@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { deleteDnsRecord } from "../../../../src/handlers/dns/mutation/delete.mjs";
+import deleteDnsRecord from "../../../../src/handlers/dns/mutation/delete.mjs";
 
 const context = (overrides = {}) => ({
   zoneId: "zone-1",

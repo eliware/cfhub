@@ -1,12 +1,11 @@
-import { removeExpiredProfile } from "./expiry.mjs";
+import removeExpiredProfile from "./expiry.mjs";
 
 const EXPIRY_BUFFER_MS = 60_000;
 
 function expiresSoon(credential, now) {
   return Boolean(credential?.expiresAt && credential.expiresAt <= now() + EXPIRY_BUFFER_MS);
 }
-
-export async function resolveCredentialLifecycle({
+export default async function resolveCredentialLifecycle({
   profileName,
   credential,
   homeDir,

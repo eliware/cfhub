@@ -1,12 +1,11 @@
-import { createOAuthServer } from "./oauth/server.mjs";
-import { startOAuthServerLifecycle } from "./oauth/server/lifecycle.mjs";
-import { openBrowser } from "./oauth/browser.mjs";
-import { exchangeOAuthCode } from "./oauth/exchange.mjs";
+import createOAuthServer from "./oauth/server.mjs";
+import startOAuthServerLifecycle from "./oauth/server/lifecycle.mjs";
+import openBrowser from "./oauth/browser.mjs";
+import exchangeOAuthCode from "./oauth/exchange.mjs";
 import { DEFAULT_OAUTH_SCOPES } from "./oauth/scopes.mjs";
-import { prepareOAuthLogin } from "./oauth/login-setup.mjs";
+import prepareOAuthLogin from "./oauth/login-setup.mjs";
 import { DEFAULT_OAUTH_PORTS } from "./oauth/api.mjs";
-
-export async function loginOAuth({
+export default async function loginOAuth({
   clientId,
   scopes = DEFAULT_OAUTH_SCOPES,
   scopePicker = false,

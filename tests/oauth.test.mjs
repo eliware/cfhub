@@ -1,6 +1,6 @@
 import { jest } from "@jest/globals";
 import { EventEmitter } from "node:events";
-import { loginOAuth } from "../src/oauth.mjs";
+import loginOAuth from "../src/oauth.mjs";
 import { verifyOAuthPickerIntegration } from "../test-fixtures/unit/oauth-picker-integration.mjs";
 import {
   getOAuthResponse,
@@ -66,7 +66,7 @@ test("OAuth login falls back when the first callback port is busy", async () => 
   const servers = [];
   const serverFactory = jest.fn(() => {
     const index = servers.length;
-    const port = servers.length ? 43210 : 1120;
+    const port = servers.length ? 43210 : 2040;
     const server = {
       listen: () =>
         index === 0
@@ -86,7 +86,7 @@ test("OAuth login falls back when the first callback port is busy", async () => 
   const { promise, authorization, closeServer } = await startOAuthTestLogin({
     open: jest.fn(),
     fetchImpl,
-    options: { ports: [1120, 0], serverFactory },
+    options: { ports: [2040, 0], serverFactory },
   });
   const callbackUrl = new URL(authorization.searchParams.get("redirect_uri"));
   expect(callbackUrl.port).toBe("43210");

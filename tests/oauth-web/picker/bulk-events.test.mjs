@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { bindPickerBulkEvents } from "../../../src/oauth-web/picker/bulk-events.mjs";
+import bindPickerBulkEvents from "../../../src/oauth-web/picker/bulk-events.mjs";
 
 const control = () => ({
   handlers: {},

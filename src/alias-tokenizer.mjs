@@ -1,4 +1,4 @@
-export function tokenizeCommand(command) {
+export default function tokenizeCommand(command) {
   const tokens = [];
   let token = "";
   let quote = null;

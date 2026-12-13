@@ -1,7 +1,6 @@
-import { collectPickerScopeBoxes } from "../../collect-picker-scope-boxes.mjs";
-import { renderPickerScopeCategory } from "./category-markup.mjs";
-
-export function renderPickerScopeGroups(categories, scopeGroups, boxes) {
+import collectPickerScopeBoxes from "../../collect-picker-scope-boxes.mjs";
+import renderPickerScopeCategory from "./category-markup.mjs";
+export default function renderPickerScopeGroups(categories, scopeGroups, boxes) {
   Object.entries(categories).forEach(([name, features]) => {
     const category = document.createElement("details");
     category.className = "category";

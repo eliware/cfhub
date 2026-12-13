@@ -1,7 +1,6 @@
-import { routeOAuthCallback } from "./callback/routes.mjs";
-import { serveOAuthPickerRoute } from "./picker/routes.mjs";
-
-export function createOAuthCallback({
+import routeOAuthCallback from "./callback/routes.mjs";
+import serveOAuthPickerRoute from "./picker/routes.mjs";
+export default function createOAuthCallback({
   server,
   redirectUri,
   state,

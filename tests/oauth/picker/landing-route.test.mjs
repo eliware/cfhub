@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { serveOAuthPickerLandingRoute } from "../../../src/oauth/picker/landing-route.mjs";
+import serveOAuthPickerLandingRoute from "../../../src/oauth/picker/landing-route.mjs";
 
 test("serves the picker landing page without cache", () => {
   const response = { writeHead: jest.fn(), end: jest.fn() };

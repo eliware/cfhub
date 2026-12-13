@@ -1,4 +1,4 @@
-import { renderOAuthTemplate } from "../../src/oauth/template.mjs";
+import renderOAuthTemplate from "../../src/oauth/template.mjs";
 
 test("replaces every OAuth template token with its value", () => {
   expect(

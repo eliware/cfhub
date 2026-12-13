@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { handleLists } from "../../src/handlers/lists.mjs";
+import handleLists from "../../src/handlers/lists.mjs";
 
 const context = (overrides = {}) => ({
   cf: {

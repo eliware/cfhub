@@ -1,6 +1,5 @@
 export const DEFAULT_OAUTH_CLIENT_ID = "f4fb39624f6674b6fb50d5a793a23389";
-
-export async function revokeOAuth({
+export default async function revokeOAuth({
   token,
   accessToken,
   clientId = DEFAULT_OAUTH_CLIENT_ID,

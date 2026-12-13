@@ -1,4 +1,4 @@
-export function terminalColorMode(
+export default function terminalColorMode(
   value,
   { isTTY = Boolean(process.stdout?.isTTY), noColor = Boolean(process.env.NO_COLOR) } = {},
 ) {

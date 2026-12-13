@@ -1,6 +1,5 @@
-import {
+import tokenVerificationEndpoint, {
   interpretTokenVerification,
-  tokenVerificationEndpoint,
 } from "../../../../../src/handlers/auth/status/verify/response.mjs";
 
 test("selects the verification endpoint for each token type", () => {

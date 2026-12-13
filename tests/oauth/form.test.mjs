@@ -1,4 +1,4 @@
-import { parseOAuthForm } from "../../src/oauth/form.mjs";
+import parseOAuthForm from "../../src/oauth/form.mjs";
 
 test("parses repeated form values", () => {
   expect(parseOAuthForm("scope=zone.read&scope=dns.read")).toEqual(

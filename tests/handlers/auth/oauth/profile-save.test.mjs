@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { saveOAuthProfile } from "../../../../src/handlers/auth/oauth/profile-save.mjs";
+import saveOAuthProfile from "../../../../src/handlers/auth/oauth/profile-save.mjs";
 
 const input = (overrides = {}) => ({
   data: { profiles: {} },

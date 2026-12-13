@@ -1,7 +1,6 @@
 const readAction = "get";
 const removeAction = "purge";
-
-export function securityResourceHelp(resource) {
+export default function securityResourceHelp(resource) {
   const map = {
     ssl: `ssl
   ${readAction}                  Read a zone SSL/TLS option.

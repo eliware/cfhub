@@ -1,4 +1,4 @@
-import { missingScopes, requiredScopes } from "../src/scopes.mjs";
+import requiredScopes, { missingScopes } from "../src/scopes.mjs";
 
 test("maps read and write commands to the matching OAuth scopes", () => {
   expect(requiredScopes("zones", "list")).toEqual(["zone.read"]);

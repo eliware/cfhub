@@ -1,9 +1,8 @@
 import path from "node:path";
-import { hasExtensionCommandFiles } from "./command-files.mjs";
-import { readExtensionManifest } from "./manifest-reader.mjs";
-import { hasNoExtensionSymlinks } from "./source-symlinks.mjs";
-
-export function loadExtensionSource({ sourcePath, fsImpl, fail }) {
+import hasExtensionCommandFiles from "./command-files.mjs";
+import readExtensionManifest from "./manifest-reader.mjs";
+import hasNoExtensionSymlinks from "./source-symlinks.mjs";
+export default function loadExtensionSource({ sourcePath, fsImpl, fail }) {
   if (!sourcePath) {
     fail("Missing --path to an extension directory");
     return null;

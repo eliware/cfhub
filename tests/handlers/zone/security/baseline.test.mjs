@@ -1,4 +1,4 @@
-import { buildZoneSecurityBaseline } from "../../../../src/handlers/zone/security/baseline.mjs";
+import buildZoneSecurityBaseline from "../../../../src/handlers/zone/security/baseline.mjs";
 
 test("selects baseline security settings and lists missing settings", () => {
   expect(

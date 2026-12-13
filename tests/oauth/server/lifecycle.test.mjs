@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { startOAuthServerLifecycle } from "../../../src/oauth/server/lifecycle.mjs";
+import startOAuthServerLifecycle from "../../../src/oauth/server/lifecycle.mjs";
 
 test("starts the callback server and delays shutdown until the browser receives its response", async () => {
   let closeServer;

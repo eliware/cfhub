@@ -1,4 +1,4 @@
-export function applyProfileEnvironment(values, env) {
+export default function applyProfileEnvironment(values, env) {
   for (const [key, value] of Object.entries({
     CLOUDFLARE_API_TOKEN: values.oauthAccessToken || values.apiToken,
     CLOUDFLARE_ACCOUNT_ID: values.accountId,

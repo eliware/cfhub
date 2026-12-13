@@ -1,9 +1,8 @@
-import { getAccountId, getZoneId, getId } from "./identifiers.mjs";
+import getAccountId, { getZoneId, getId } from "./identifiers.mjs";
 import { requireAnyValue } from "./argument-validation.mjs";
-import { readRulesets } from "./rulesets/read.mjs";
-import { mutateRulesets } from "./rulesets/mutate.mjs";
-
-export async function handleRulesets({
+import readRulesets from "./rulesets/read.mjs";
+import mutateRulesets from "./rulesets/mutate.mjs";
+export default async function handleRulesets({
   cf,
   action,
   opts,

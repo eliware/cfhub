@@ -1,4 +1,4 @@
-import { bindPickerEvents } from "../../../src/oauth-web/picker/events.mjs";
+import bindPickerEvents from "../../../src/oauth-web/picker/events.mjs";
 
 const control = (dataset = {}) => ({
   dataset,

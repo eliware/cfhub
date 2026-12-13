@@ -1,4 +1,4 @@
-export function createPickerModuleState(modules, state) {
+export default function createPickerModuleState(modules, state) {
   const byId = new Map(modules.map((module) => [module.id, module]));
   const enableModule = (id) => {
     const module = byId.get(id);

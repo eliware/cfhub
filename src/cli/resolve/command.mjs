@@ -1,11 +1,10 @@
 import { discoverExtensions } from "../../extensions.mjs";
-import { expandCommandAlias } from "../alias-expansion.mjs";
-import { resolveExtensionCommand } from "../resolve-extension-command.mjs";
-import { resolveCommandHelp } from "./command-help.mjs";
-import { validateCommandAction } from "../validate-command/action.mjs";
-import { validateCommandResource } from "../validate-command/resource.mjs";
-
-export async function resolveCommand({
+import expandCommandAlias from "../alias-expansion.mjs";
+import resolveExtensionCommand from "../resolve-extension-command.mjs";
+import resolveCommandHelp from "./command-help.mjs";
+import validateCommandAction from "../validate-command/action.mjs";
+import validateCommandResource from "../validate-command/resource.mjs";
+export default async function resolveCommand({
   args,
   opts,
   printer,

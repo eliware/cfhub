@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { logoutAuthProfile } from "../../../../src/handlers/auth/profile/logout.mjs";
+import logoutAuthProfile from "../../../../src/handlers/auth/profile/logout.mjs";
 
 const options = () => ({
   name: "old",

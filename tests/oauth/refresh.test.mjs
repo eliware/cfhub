@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { refreshOAuth } from "../../src/oauth/refresh.mjs";
+import refreshOAuth from "../../src/oauth/refresh.mjs";
 
 test("OAuth refresh parses tokens and keeps the old refresh token when needed", async () => {
   const fetchImpl = jest

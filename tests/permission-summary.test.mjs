@@ -1,4 +1,4 @@
-import { permissionNames, summarizePermissions } from "../src/permission-summary.mjs";
+import permissionNames, { summarizePermissions } from "../src/permission-summary.mjs";
 
 test("filters, sorts, and deduplicates permission groups", () => {
   expect(

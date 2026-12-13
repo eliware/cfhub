@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { serveOAuthPickerVersionRoute } from "../../../src/oauth/picker/version-route.mjs";
+import serveOAuthPickerVersionRoute from "../../../src/oauth/picker/version-route.mjs";
 
 test("serves the project version and rejects unknown projects", () => {
   const response = { writeHead: jest.fn(), end: jest.fn() };

@@ -2,7 +2,7 @@ import moduleCatalog from "../../data/cloudflare-oauth-modules.json" with { type
 
 export { moduleCatalog };
 
-export function selectOAuthModules(modules, scopes) {
+export default function selectOAuthModules(modules, scopes) {
   return modules.filter((module) => {
     const readScopes = module.scopes.filter((scope) => scope.endsWith(".read"));
     const required = readScopes.length ? readScopes : module.scopes;

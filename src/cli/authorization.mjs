@@ -1,13 +1,11 @@
-import { applyActiveProfile } from "../profiles.mjs";
+import applyActiveProfile from "../profiles.mjs";
 import { missingScopes } from "../scopes.mjs";
 import { missingApiPermissions } from "../api-permissions.mjs";
-import {
-  managesCredentials,
+import managesCredentials, {
   missingApiPermissionMessage,
   missingScopeMessage,
 } from "./authorization-rules.mjs";
-
-export async function authorizeCommand({
+export default async function authorizeCommand({
   resource,
   action,
   opts = {},

@@ -1,4 +1,4 @@
-import { renderSuccessPage } from "../../../src/oauth/success/render.mjs";
+import renderSuccessPage from "../../../src/oauth/success/render.mjs";
 
 test("renders escaped account data, counts, module cards, and examples", () => {
   const page = renderSuccessPage({

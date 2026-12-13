@@ -1,4 +1,4 @@
-export function bindPickerCategoryEvents({ categories, required, selected, render }) {
+export default function bindPickerCategoryEvents({ categories, required, selected, render }) {
   document.querySelectorAll("[data-category-enable]").forEach((button) =>
     button.addEventListener("click", () => {
       categories[button.dataset.categoryEnable].forEach((feature) =>

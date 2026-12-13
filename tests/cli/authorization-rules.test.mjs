@@ -1,5 +1,4 @@
-import {
-  managesCredentials,
+import managesCredentials, {
   missingApiPermissionMessage,
   missingScopeMessage,
 } from "../../src/cli/authorization-rules.mjs";

@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { readRulesets } from "../../../src/handlers/rulesets/read.mjs";
+import readRulesets from "../../../src/handlers/rulesets/read.mjs";
 
 const input = (overrides = {}) => ({
   action: "list",

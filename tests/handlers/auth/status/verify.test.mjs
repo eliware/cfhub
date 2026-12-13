@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { verifyAuthStatus } from "../../../../src/handlers/auth/status/verify.mjs";
+import verifyAuthStatus from "../../../../src/handlers/auth/status/verify.mjs";
 
 test("token verification uses the matching endpoint", async () => {
   const previous = process.env.CLOUDFLARE_API_TOKEN;

@@ -2,7 +2,8 @@ import { beforeEach, jest } from "@jest/globals";
 
 const readFileSync = jest.fn();
 jest.unstable_mockModule("node:fs", () => ({ readFileSync }));
-const { loadOAuthPickerAsset } = await import("../../../../src/oauth/picker/asset/loader.mjs");
+const loadOAuthPickerAsset = (await import("../../../../src/oauth/picker/asset/loader.mjs"))
+  .default;
 
 beforeEach(() => readFileSync.mockReset());
 

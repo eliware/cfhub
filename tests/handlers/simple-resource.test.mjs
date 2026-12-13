@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { makeSimpleResource } from "../../src/handlers/simple-resource.mjs";
+import makeSimpleResource from "../../src/handlers/simple-resource.mjs";
 
 const base = () => ({
   cf: {

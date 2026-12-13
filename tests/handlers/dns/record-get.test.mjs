@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { getDnsRecord } from "../../../src/handlers/dns/record-get.mjs";
+import getDnsRecord from "../../../src/handlers/dns/record-get.mjs";
 
 test("gets a DNS record through generic and SDK clients", async () => {
   const generic = jest.fn().mockResolvedValue({ id: "generic" });

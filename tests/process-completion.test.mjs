@@ -1,5 +1,5 @@
 import { EventEmitter } from "node:events";
-import { waitForProcess } from "../src/process-completion.mjs";
+import waitForProcess from "../src/process-completion.mjs";
 
 test("returns the child exit code when it closes", async () => {
   const child = new EventEmitter();

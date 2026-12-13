@@ -12,8 +12,7 @@ function renderTable(headers, rows) {
     ...rows.map(renderRow),
   ];
 }
-
-export function renderCommandReference() {
+export default function renderCommandReference() {
   const commandRows = COMMAND_GROUPS.flatMap(({ title, commands }) =>
     commands.map(([name, description]) => [
       title.replace(" COMMANDS", ""),

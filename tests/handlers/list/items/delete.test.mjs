@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { deleteListItems } from "../../../../src/handlers/list/items/delete.mjs";
+import deleteListItems from "../../../../src/handlers/list/items/delete.mjs";
 
 const base = (overrides = {}) => ({
   cf: { delete: jest.fn().mockResolvedValue({ ok: true }) },

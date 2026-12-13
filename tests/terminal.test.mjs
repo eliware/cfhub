@@ -1,6 +1,6 @@
 import { jest } from "@jest/globals";
 import { EventEmitter } from "node:events";
-import { createTerminalOutput } from "../src/terminal.mjs";
+import createTerminalOutput from "../src/terminal.mjs";
 
 const childProcess = (closeCode = 0, inputError) => {
   const child = new EventEmitter();

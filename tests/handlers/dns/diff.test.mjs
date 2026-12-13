@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { handleDnsDiff } from "../../../src/handlers/dns/diff.mjs";
+import handleDnsDiff from "../../../src/handlers/dns/diff.mjs";
 
 const context = (overrides = {}) => ({
   action: "diff",

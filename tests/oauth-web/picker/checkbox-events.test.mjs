@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { bindPickerCheckboxEvents } from "../../../src/oauth-web/picker/checkbox-events.mjs";
+import bindPickerCheckboxEvents from "../../../src/oauth-web/picker/checkbox-events.mjs";
 
 const control = (value, checked) => ({
   value,

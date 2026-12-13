@@ -1,4 +1,4 @@
-import { escapeOAuthHtml } from "../html.mjs";
+import escapeOAuthHtml from "../html.mjs";
 import { moduleCatalog } from "../module-catalog.mjs";
 
 function moduleCard(module, enabled) {
@@ -7,8 +7,7 @@ function moduleCard(module, enabled) {
     : `Requires: ${escapeOAuthHtml(module.scopes.join(", "))}`;
   return `<div class="module"><strong>${escapeOAuthHtml(module.name)}</strong><small>${status}</small></div>`;
 }
-
-export function successModuleCards(enabled) {
+export default function successModuleCards(enabled) {
   const disabled = moduleCatalog.modules.filter((module) => !enabled.includes(module));
   return {
     enabled: enabled.map((module) => moduleCard(module, true)).join(""),

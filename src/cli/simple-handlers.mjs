@@ -1,4 +1,4 @@
-import { makeSimpleResource } from "../handlers/simple-resource.mjs";
+import makeSimpleResource from "../handlers/simple-resource.mjs";
 
 export const simpleHandlers = {
   loadBalancer: makeSimpleResource({

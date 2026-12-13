@@ -1,7 +1,6 @@
 import { jest } from "@jest/globals";
-import {
+import profilesPath, {
   activeProfile,
-  profilesPath,
   readProfiles,
   writeProfiles,
 } from "../../src/profile/store.mjs";
@@ -76,5 +75,5 @@ test("profile application uses its default environment and filesystem", async ()
   const profileApi = await import("../../src/profiles.mjs");
   expect(profileApi.profilesPath()).toContain("profiles.json");
   expect(profileApi.activeProfile()).toBeNull();
-  await expect(profileApi.applyActiveProfile()).resolves.toBeNull();
+  await expect(profileApi.default()).resolves.toBeNull();
 });

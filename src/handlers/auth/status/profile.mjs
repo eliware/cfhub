@@ -1,8 +1,7 @@
-import { showAccountTokenStatus } from "./account/token.mjs";
-import { showUserTokenStatus } from "./user.mjs";
-import { selectAuthStatusIdentity } from "./selection.mjs";
-
-export async function showAuthStatus(context) {
+import showAccountTokenStatus from "./account/token.mjs";
+import showUserTokenStatus from "./user.mjs";
+import selectAuthStatusIdentity from "./selection.mjs";
+export default async function showAuthStatus(context) {
   const {
     resource,
     opts,

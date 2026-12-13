@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { validateApiRequest } from "../../../src/handlers/api/request-validation.mjs";
+import validateApiRequest from "../../../src/handlers/api/request-validation.mjs";
 
 test("normalizes relative paths and methods", () => {
   expect(

@@ -1,4 +1,4 @@
-import { resourceCommandHelp } from "../../src/help/resource-commands.mjs";
+import resourceCommandHelp from "../../src/help/resource-commands.mjs";
 test("resource command help describes DNS creation requirements", () => {
   const help = resourceCommandHelp("dns-records create");
   expect(help).toContain("Create DNS record.");

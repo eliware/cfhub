@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { openBrowser } from "../../src/oauth/browser.mjs";
+import openBrowser from "../../src/oauth/browser.mjs";
 
 test("browser launcher selects the native command for each platform", () => {
   for (const platform of ["darwin", "win32", "linux"]) {

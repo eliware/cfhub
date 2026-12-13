@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { getAllPages, withPage } from "../src/pagination.mjs";
+import withPage, { getAllPages } from "../src/pagination.mjs";
 
 test("adds page parameters while preserving query strings", () => {
   expect(withPage("/zones", 2)).toBe("/zones?page=2&per_page=100");

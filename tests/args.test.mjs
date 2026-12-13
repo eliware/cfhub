@@ -1,4 +1,4 @@
-import { parseArgs } from "../src/args.mjs";
+import parseArgs from "../src/args.mjs";
 
 test("splits positional args from flags", () => {
   expect(parseArgs(["zones", "list", "--json"])).toEqual({

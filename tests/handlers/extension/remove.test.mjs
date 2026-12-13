@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { removeExtension } from "../../../src/handlers/extension/remove.mjs";
+import removeExtension from "../../../src/handlers/extension/remove.mjs";
 
 test("requires a name and force before removal", () => {
   const fail = jest.fn();

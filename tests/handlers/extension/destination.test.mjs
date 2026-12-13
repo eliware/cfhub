@@ -1,5 +1,5 @@
 import path from "node:path";
-import { extensionDestination } from "../../../src/handlers/extension/destination.mjs";
+import extensionDestination from "../../../src/handlers/extension/destination.mjs";
 
 test("builds a path inside the extension root", () => {
   const root = "extensions-root";

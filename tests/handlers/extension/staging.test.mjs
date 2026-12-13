@@ -1,8 +1,7 @@
 import { jest } from "@jest/globals";
 import path from "node:path";
-import {
+import createExtensionStagingRoot, {
   copyExtensionToStage,
-  createExtensionStagingRoot,
 } from "../../../src/handlers/extension/staging.mjs";
 
 test("creates a staging directory", () => {

@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { loadEnvFile } from "../../src/env/file-loader.mjs";
+import loadEnvFile from "../../src/env/file-loader.mjs";
 import { createMemoryFs } from "../../test-fixtures/unit/memory-fs.mjs";
 import { mockNodeFs } from "../../test-fixtures/unit/mock-node-fs.mjs";
 
@@ -16,7 +16,7 @@ test("returns false for missing files with injected and default values", async (
   expect(loadEnvFile("/missing", {}, { existsSync: jest.fn(() => false) })).toBe(false);
   await jest.resetModules();
   const fsImpl = mockNodeFs(jest);
-  const { loadEnvFile: loadEnvFileWithDefaults } = await import("../../src/env/file-loader.mjs");
+  const loadEnvFileWithDefaults = (await import("../../src/env/file-loader.mjs")).default;
   expect(loadEnvFileWithDefaults("/mock/.env")).toBe(false);
   expect(fsImpl.existsSync).toHaveBeenCalledWith("/mock/.env");
 });

@@ -1,4 +1,4 @@
-import { successPageCounts } from "../../../src/oauth/success/counts.mjs";
+import successPageCounts from "../../../src/oauth/success/counts.mjs";
 
 test("projects OAuth success collection counts to template values", () => {
   expect(

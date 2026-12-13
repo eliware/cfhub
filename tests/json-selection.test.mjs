@@ -1,4 +1,4 @@
-import { selectJson } from "../src/json-selection.mjs";
+import selectJson from "../src/json-selection.mjs";
 
 test("selects nested values and array properties", () => {
   const value = { result: [{ name: "a" }, { name: "b" }], meta: { count: 2 } };

@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { writeDnsRecord } from "../../../../src/handlers/dns/mutation/write.mjs";
+import writeDnsRecord from "../../../../src/handlers/dns/mutation/write.mjs";
 
 const context = (overrides = {}) => ({
   action: "create",

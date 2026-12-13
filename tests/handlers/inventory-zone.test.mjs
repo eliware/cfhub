@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { collectZoneInventory } from "../../src/handlers/inventory-zone.mjs";
+import collectZoneInventory from "../../src/handlers/inventory-zone.mjs";
 
 test("collects records and SSL through direct API calls", async () => {
   const cf = { get: jest.fn().mockResolvedValue({ result: [{ id: "record" }] }) };

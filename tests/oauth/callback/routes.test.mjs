@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { routeOAuthCallback } from "../../../src/oauth/callback/routes.mjs";
+import routeOAuthCallback from "../../../src/oauth/callback/routes.mjs";
 
 const response = () => ({ writeHead: jest.fn(), end: jest.fn() });
 const url = (value) => new URL(value, "http://localhost");

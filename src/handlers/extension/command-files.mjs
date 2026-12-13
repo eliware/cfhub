@@ -1,6 +1,5 @@
 import path from "node:path";
-
-export function hasExtensionCommandFiles(source, commands, fsImpl) {
+export default function hasExtensionCommandFiles(source, commands, fsImpl) {
   return Object.values(commands).every((commandPath) => {
     try {
       const segments = commandPath.replaceAll("\\", "/").split("/");

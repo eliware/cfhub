@@ -1,8 +1,7 @@
-import { exchangeOAuthToken } from "./token-exchange.mjs";
-import { loadOAuthAccountSummary } from "./account/summary.mjs";
-import { writeOAuthTokenFailure, writeOAuthTokenSuccess } from "./callback/token-response.mjs";
-
-export async function exchangeOAuthCode({
+import exchangeOAuthToken from "./token-exchange.mjs";
+import loadOAuthAccountSummary from "./account/summary.mjs";
+import writeOAuthTokenSuccess, { writeOAuthTokenFailure } from "./callback/token-response.mjs";
+export default async function exchangeOAuthCode({
   clientId,
   code,
   redirectUri,

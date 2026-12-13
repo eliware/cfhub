@@ -1,6 +1,6 @@
 import { jest } from "@jest/globals";
 import path from "node:path";
-import { handleExtension } from "../../src/handlers/extension.mjs";
+import handleExtension from "../../src/handlers/extension.mjs";
 import { createMemoryFs } from "../../test-fixtures/unit/memory-fs.mjs";
 
 function setup() {

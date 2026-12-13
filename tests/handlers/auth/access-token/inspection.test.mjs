@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { inspectLoginToken } from "../../../../src/handlers/auth/access-token/inspection.mjs";
+import inspectLoginToken from "../../../../src/handlers/auth/access-token/inspection.mjs";
 
 test("inspects an API token for its account", async () => {
   const tokenInfo = { permissions: ["zone:read"] };

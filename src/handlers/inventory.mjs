@@ -1,8 +1,7 @@
-import { getAccountId } from "./identifiers.mjs";
-import { requireValue } from "./argument-validation.mjs";
-import { collectZonesInBatches } from "./inventory/collect-zones.mjs";
-
-export async function handleInventory({
+import getAccountId from "./identifiers.mjs";
+import requireValue from "./argument-validation.mjs";
+import collectZonesInBatches from "./inventory/collect-zones.mjs";
+export default async function handleInventory({
   cf,
   action,
   opts,

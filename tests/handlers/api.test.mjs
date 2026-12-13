@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { handleApi } from "../../src/handlers/api.mjs";
+import handleApi from "../../src/handlers/api.mjs";
 
 function context(overrides = {}) {
   return {

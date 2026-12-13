@@ -1,4 +1,4 @@
-import { successExamples } from "../../../src/oauth/success/examples.mjs";
+import successExamples from "../../../src/oauth/success/examples.mjs";
 
 test("builds examples for enabled modules and escapes the zone name", () => {
   const examples = successExamples(

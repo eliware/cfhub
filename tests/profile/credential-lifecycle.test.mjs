@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { resolveCredentialLifecycle } from "../../src/profile/credential-lifecycle.mjs";
+import resolveCredentialLifecycle from "../../src/profile/credential-lifecycle.mjs";
 import { createMemoryFs } from "../../test-fixtures/unit/memory-fs.mjs";
 
 const lifecycle = (overrides = {}) => ({

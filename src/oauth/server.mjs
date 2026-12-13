@@ -1,7 +1,6 @@
 import Fastify from "fastify";
-import { selectOAuthServerPort } from "./server/port-selection.mjs";
 
-export function createOAuthServer() {
+export default function createOAuthServer() {
   const server = Fastify({ logger: false, bodyLimit: 16 * 1024 });
   let handleRequest = () => {};
   server.addContentTypeParser(
@@ -22,6 +21,4 @@ export function createOAuthServer() {
   return server;
 }
 
-export function startOAuthServer({ ports, serverFactory = createOAuthServer, bindHost }) {
-  return selectOAuthServerPort({ ports, serverFactory, bindHost });
-}
+export { default as startOAuthServer } from "./server/start.mjs";

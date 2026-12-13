@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { interruptProcess } from "../../../../src/handlers/auth/access-token/interrupt-process.mjs";
+import interruptProcess from "../../../../src/handlers/auth/access-token/interrupt-process.mjs";
 
 test("sends the process interrupt signal through the supplied process adapter", () => {
   const kill = jest.fn();

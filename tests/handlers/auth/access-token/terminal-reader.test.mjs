@@ -1,6 +1,6 @@
 import { jest } from "@jest/globals";
 import { EventEmitter } from "node:events";
-import { readHiddenTerminalInput } from "../../../../src/handlers/auth/access-token/terminal-reader.mjs";
+import readHiddenTerminalInput from "../../../../src/handlers/auth/access-token/terminal-reader.mjs";
 
 function terminalInput() {
   const input = new EventEmitter();

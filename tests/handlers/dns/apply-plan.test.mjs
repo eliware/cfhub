@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { applyDnsPlan } from "../../../src/handlers/dns/apply-plan.mjs";
+import applyDnsPlan from "../../../src/handlers/dns/apply-plan.mjs";
 
 test("DNS plan uses direct API writes in plan order", async () => {
   const cf = { post: jest.fn(), delete: jest.fn() };

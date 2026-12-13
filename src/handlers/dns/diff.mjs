@@ -1,7 +1,6 @@
-import { buildDnsPlan } from "./plan.mjs";
-import { applyDnsPlan } from "./apply-plan.mjs";
-
-export async function handleDnsDiff({
+import buildDnsPlan from "./plan.mjs";
+import applyDnsPlan from "./apply-plan.mjs";
+export default async function handleDnsDiff({
   action,
   zoneId,
   opts,

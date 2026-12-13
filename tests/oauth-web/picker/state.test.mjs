@@ -1,4 +1,4 @@
-import { createPickerState } from "../../../src/oauth-web/picker/state.mjs";
+import createPickerState from "../../../src/oauth-web/picker/state.mjs";
 
 test("picker state builds selected, required, enabled, and owner sets", () => {
   const state = createPickerState(
@@ -6,6 +6,7 @@ test("picker state builds selected, required, enabled, and owner sets", () => {
       { id: "one", scopes: ["shared", "one"] },
       { id: "two", scopes: ["shared", "two"] },
     ],
+
     ["required", "shared"],
   );
   expect(state.required).toEqual(new Set(["required", "shared"]));

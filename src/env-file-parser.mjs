@@ -1,4 +1,4 @@
-export function parseEnvFile(content, env) {
+export default function parseEnvFile(content, env) {
   const lines = content.split(/\r?\n/);
   for (const line of lines) {
     const trimmed = line.trim();

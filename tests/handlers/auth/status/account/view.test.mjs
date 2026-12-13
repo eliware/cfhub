@@ -1,4 +1,4 @@
-import { createAccountTokenStatus } from "../../../../../src/handlers/auth/status/account/view.mjs";
+import createAccountTokenStatus from "../../../../../src/handlers/auth/status/account/view.mjs";
 
 test("builds a status with account details", () => {
   expect(

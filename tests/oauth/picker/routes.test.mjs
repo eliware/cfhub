@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { serveOAuthPickerRoute } from "../../../src/oauth/picker/routes.mjs";
+import serveOAuthPickerRoute from "../../../src/oauth/picker/routes.mjs";
 test("OAuth picker route dispatches its landing page", async () => {
   const response = { writeHead: jest.fn(), end: jest.fn() };
   const handled = await serveOAuthPickerRoute({

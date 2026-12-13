@@ -1,6 +1,5 @@
-import { requireValue } from "../../argument-validation.mjs";
-
-export async function createListItems({
+import requireValue from "../../argument-validation.mjs";
+export default async function createListItems({
   cf,
   accountId,
   id,

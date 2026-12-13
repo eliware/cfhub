@@ -1,5 +1,5 @@
 import { access } from "node:fs/promises";
-import { browserCandidates } from "./browser-candidates.mjs";
+import browserCandidates from "./browser-candidates.mjs";
 
 async function exists(path) {
   try {
@@ -9,8 +9,7 @@ async function exists(path) {
     return false;
   }
 }
-
-export async function findBrowser({
+export default async function findBrowser({
   env = process.env,
   platform = process.platform,
   accessImpl = exists,

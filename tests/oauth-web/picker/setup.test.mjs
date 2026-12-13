@@ -1,4 +1,4 @@
-import { createPickerSetup } from "../../../src/oauth-web/picker/setup.mjs";
+import createPickerSetup from "../../../src/oauth-web/picker/setup.mjs";
 
 test("collects picker elements and closes quick setup on a small screen", () => {
   const elements = new Map([

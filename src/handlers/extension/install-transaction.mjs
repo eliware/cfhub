@@ -1,7 +1,6 @@
-import { cleanupExtension } from "./cleanup.mjs";
-import { copyExtensionToStage, createExtensionStagingRoot } from "./staging.mjs";
-
-export function installExtensionTransaction({ source, destination, root, name, fsImpl }) {
+import cleanupExtension from "./cleanup.mjs";
+import createExtensionStagingRoot, { copyExtensionToStage } from "./staging.mjs";
+export default function installExtensionTransaction({ source, destination, root, name, fsImpl }) {
   let stagingRoot;
   let installedSuccessfully = false;
   let cleanupErrors;

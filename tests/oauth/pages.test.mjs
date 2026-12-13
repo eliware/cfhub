@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { collectOAuthSummary } from "../../src/oauth/pages.mjs";
+import collectOAuthSummary from "../../src/oauth/pages.mjs";
 
 test("OAuth summary assembles selected modules, account data, and errors", async () => {
   const account = { name: "account" };

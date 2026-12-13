@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { cleanupExtension } from "../../../src/handlers/extension/cleanup.mjs";
+import cleanupExtension from "../../../src/handlers/extension/cleanup.mjs";
 
 test("cleans staging and backup paths after a successful install", () => {
   const fsImpl = { rmSync: jest.fn() };

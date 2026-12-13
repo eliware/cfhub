@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { resolveAuthStatusVerifyContext } from "../../../../../src/handlers/auth/status/verify/context.mjs";
+import resolveAuthStatusVerifyContext from "../../../../../src/handlers/auth/status/verify/context.mjs";
 
 const data = { active: "saved", profiles: { saved: { accountId: "profile-account" } } };
 

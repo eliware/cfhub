@@ -1,9 +1,8 @@
 import process from "node:process";
-import { interruptProcess } from "./interrupt-process.mjs";
-import { readHiddenTerminalInput } from "./terminal-reader.mjs";
-import { readHiddenStreamInput } from "./stream-reader.mjs";
-
-export async function promptHidden(
+import interruptProcess from "./interrupt-process.mjs";
+import readHiddenTerminalInput from "./terminal-reader.mjs";
+import readHiddenStreamInput from "./stream-reader.mjs";
+export default async function promptHidden(
   input = process.stdin,
   output = process.stderr,
   interrupt = interruptProcess.bind(null, process.kill.bind(process), process.pid),

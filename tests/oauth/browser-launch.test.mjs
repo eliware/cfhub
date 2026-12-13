@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { launchOAuthBrowser } from "../../src/oauth/browser-launch.mjs";
+import launchOAuthBrowser from "../../src/oauth/browser-launch.mjs";
 
 test("reports browser launch failures", () => {
   const print = jest.fn();

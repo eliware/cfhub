@@ -1,6 +1,6 @@
 import { jest } from "@jest/globals";
 import { join, resolve } from "node:path";
-import { loadProjectEnv, loadUserEnv, requireEnv } from "../src/env.mjs";
+import loadUserEnv, { loadProjectEnv, requireEnv } from "../src/env.mjs";
 import { createMemoryFs } from "../test-fixtures/unit/memory-fs.mjs";
 import { mockNodeFs } from "../test-fixtures/unit/mock-node-fs.mjs";
 
@@ -35,8 +35,9 @@ test("environment loaders return false when user and project files are missing",
   expect(loadUserEnv(undefined, {}, { existsSync: () => false })).toBe(false);
   await jest.resetModules();
   mockNodeFs(jest);
-  const { loadProjectEnv: loadProjectEnvWithDefaults, loadUserEnv: loadUserEnvWithDefaults } =
-    await import("../src/env.mjs");
+  const envModule = await import("../src/env.mjs");
+  const loadProjectEnvWithDefaults = envModule.loadProjectEnv;
+  const loadUserEnvWithDefaults = envModule.default;
   expect(loadUserEnvWithDefaults("/mock-home")).toBe(false);
   expect(loadProjectEnvWithDefaults("/mock-project")).toBe(false);
 });

@@ -1,4 +1,4 @@
-export function bindPickerModuleEvents({
+export default function bindPickerModuleEvents({
   enabledModules,
   moduleTier,
   enableModule,

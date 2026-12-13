@@ -1,7 +1,6 @@
 import { jest } from "@jest/globals";
-import {
+import loadKeychain, {
   deleteKeychainCredential,
-  loadKeychain,
   readKeychainCredential,
   writeKeychainCredential,
 } from "../../src/identity/keychain.mjs";

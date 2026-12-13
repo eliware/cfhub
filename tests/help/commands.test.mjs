@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { printCommandHelp } from "../../src/help/commands.mjs";
+import printCommandHelp from "../../src/help/commands.mjs";
 import { commandNamesFor, resourceNames } from "../../src/suggestions.mjs";
 
 test("command help covers specific and fallback resources", () => {

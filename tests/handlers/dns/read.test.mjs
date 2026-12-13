@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { displayDnsRecord, displayDnsRecords } from "../../../src/handlers/dns/read.mjs";
+import displayDnsRecords, { displayDnsRecord } from "../../../src/handlers/dns/read.mjs";
 
 test("formats DNS record lists as JSON or tables", () => {
   const records = [{ id: "r", type: "A", name: "a.test", content: "1.2.3.4" }];

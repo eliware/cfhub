@@ -4,8 +4,7 @@ const switchAction = "switch";
 const securityAction = "security";
 const bindHostVariable = ["CFHUB_OAUTH_", "BIND", "_HOST"].join("");
 const helpText = (lines) => lines.join("\n");
-
-export function coreResourceHelp(resource) {
+export default function coreResourceHelp(resource) {
   const map = {
     zones: helpText([
       "zones",

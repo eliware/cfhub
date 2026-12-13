@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { createOutputContext } from "../../src/cli/output-context.mjs";
+import createOutputContext from "../../src/cli/output-context.mjs";
 test("output context is exported", () => {
   expect(createOutputContext).toEqual(expect.any(Function));
 });

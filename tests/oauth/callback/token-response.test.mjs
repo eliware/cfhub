@@ -1,7 +1,6 @@
 import { jest } from "@jest/globals";
-import {
+import writeOAuthTokenSuccess, {
   writeOAuthTokenFailure,
-  writeOAuthTokenSuccess,
 } from "../../../src/oauth/callback/token-response.mjs";
 
 test("writes the OAuth success page with an HTML content type", () => {

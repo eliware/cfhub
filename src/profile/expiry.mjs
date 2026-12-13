@@ -1,6 +1,5 @@
 import { readProfiles, writeProfiles } from "./store.mjs";
-
-export async function removeExpiredProfile(name, homeDir, fsImpl, deleteCredential) {
+export default async function removeExpiredProfile(name, homeDir, fsImpl, deleteCredential) {
   await deleteCredential(name);
   const data = readProfiles(homeDir, fsImpl);
   delete data.profiles[name];

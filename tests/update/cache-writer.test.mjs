@@ -1,4 +1,4 @@
-import { writeUpdateCache } from "../../src/update/cache-writer.mjs";
+import writeUpdateCache from "../../src/update/cache-writer.mjs";
 
 test("writes private cache data and applies file permissions", () => {
   const calls = [];
@@ -19,6 +19,7 @@ test("writes private cache data and applies file permissions", () => {
       '{"checkedAt":10,"latestVersion":"2.0.0"}\n',
       { mode: 0o600 },
     ],
+
     ["chmod", "/tmp/cfhub-user/.config/cfhub/update-check.json", 0o600],
   ]);
 });

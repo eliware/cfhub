@@ -1,4 +1,4 @@
-export async function inspectLoginToken({ token, accountId, inspectApiTokenImpl, fail }) {
+export default async function inspectLoginToken({ token, accountId, inspectApiTokenImpl, fail }) {
   try {
     return await inspectApiTokenImpl({ token, accountId });
   } catch {

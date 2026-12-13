@@ -1,4 +1,4 @@
-import { registerOAuthPickerPreview } from "../../src/oauth/preview-server.mjs";
+import registerOAuthPickerPreview from "../../src/oauth/preview-server.mjs";
 
 function createServer() {
   return {
@@ -41,7 +41,7 @@ test("updates preview scopes and redirects to the OAuth authorization page", asy
     {
       method: "POST",
       url: "/oauth/start",
-      headers: { origin: "http://127.0.0.1:1120" },
+      headers: { origin: "http://127.0.0.1:2040" },
       body: "scope=dns.read",
     },
     response,

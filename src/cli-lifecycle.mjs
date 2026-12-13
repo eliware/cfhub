@@ -1,4 +1,4 @@
-export function runCliLifecycle(run, processImpl = process, consoleImpl = console) {
+export default function runCliLifecycle(run, processImpl = process, consoleImpl = console) {
   processImpl.noDeprecation = true;
   const onError = (error) => {
     consoleImpl.error(error?.message || error);

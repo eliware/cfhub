@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { showCertificateCoverage } from "../../../src/handlers/ssl/certificate-coverage.mjs";
+import showCertificateCoverage from "../../../src/handlers/ssl/certificate-coverage.mjs";
 
 const base = (result, overrides = {}) => ({
   cf: { get: jest.fn().mockResolvedValue(result) },

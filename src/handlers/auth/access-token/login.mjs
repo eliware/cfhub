@@ -1,10 +1,9 @@
-import { readLoginToken } from "./input.mjs";
-import { resolveTokenAccount } from "./account.mjs";
-import { reportTokenLogin } from "./login-result.mjs";
-import { inspectLoginToken } from "./inspection.mjs";
-import { persistApiTokenLogin } from "./persist-login.mjs";
-
-export async function saveApiTokenLogin({
+import readLoginToken from "./input.mjs";
+import resolveTokenAccount from "./account.mjs";
+import reportTokenLogin from "./login-result.mjs";
+import inspectLoginToken from "./inspection.mjs";
+import persistApiTokenLogin from "./persist-login.mjs";
+export default async function saveApiTokenLogin({
   data,
   opts,
   name,

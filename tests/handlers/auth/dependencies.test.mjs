@@ -1,5 +1,5 @@
 import { PassThrough } from "node:stream";
-import { createAuthDependencies } from "../../../src/handlers/auth/dependencies.mjs";
+import createAuthDependencies from "../../../src/handlers/auth/dependencies.mjs";
 
 test("auth dependencies provide the default workflow functions", () => {
   const dependencies = createAuthDependencies();

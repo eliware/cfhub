@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { revokeOAuth } from "../../src/oauth/tokens.mjs";
+import revokeOAuth from "../../src/oauth/tokens.mjs";
 
 test("OAuth revocation uses its endpoint and returns the provider result", async () => {
   const fetchImpl = jest

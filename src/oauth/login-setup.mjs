@@ -1,9 +1,8 @@
 import { REQUIRED_OAUTH_SCOPES } from "./scope/required.mjs";
-import { createOAuthAuthorization } from "./authorization.mjs";
-import { createOAuthCallback } from "./callback.mjs";
-import { launchOAuthBrowser } from "./browser-launch.mjs";
-
-export function prepareOAuthLogin(
+import createOAuthAuthorization from "./authorization.mjs";
+import createOAuthCallback from "./callback.mjs";
+import launchOAuthBrowser from "./browser-launch.mjs";
+export default function prepareOAuthLogin(
   { clientId, redirectHost, port, scopePicker, scopes, pickerScopes = [], server, open, print },
   {
     createAuthorization = createOAuthAuthorization,

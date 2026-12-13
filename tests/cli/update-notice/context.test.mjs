@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { scheduleUpdateNotice } from "../../../src/cli/update-notice/context.mjs";
+import scheduleUpdateNotice from "../../../src/cli/update-notice/context.mjs";
 
 const context = (overrides = {}) => ({
   outputJson: false,

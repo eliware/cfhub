@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { readExtensionManifest } from "../../../src/handlers/extension/manifest-reader.mjs";
+import readExtensionManifest from "../../../src/handlers/extension/manifest-reader.mjs";
 
 const validManifest = { name: "demo", version: "1.0.0", commands: {} };
 

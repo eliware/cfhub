@@ -1,4 +1,4 @@
-import { missingApiPermissions, requiredApiPermissions } from "../src/api-permissions.mjs";
+import requiredApiPermissions, { missingApiPermissions } from "../src/api-permissions.mjs";
 
 test("maps OAuth scopes to API token permission names", () => {
   expect(requiredApiPermissions("dns-records", "create")).toEqual(["DNS Write"]);

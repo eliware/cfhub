@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { handleAlias } from "../../src/handlers/alias.mjs";
+import handleAlias from "../../src/handlers/alias.mjs";
 
 test("alias handler lists, stores, and deletes aliases", () => {
   let content = '{"work":"zones list"}';

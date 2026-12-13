@@ -1,7 +1,6 @@
-import { saveOAuthLogin } from "./oauth/login.mjs";
-import { saveApiTokenLogin } from "./access-token/login.mjs";
-
-export function handleAuthLogin(context) {
+import saveOAuthLogin from "./oauth/login.mjs";
+import saveApiTokenLogin from "./access-token/login.mjs";
+export default function handleAuthLogin(context) {
   const { resource = "oauth", data, opts, name, oauthLogin, ...dependencies } = context;
   return resource === "oauth"
     ? saveOAuthLogin({ data, opts, name, oauthLogin, ...dependencies })

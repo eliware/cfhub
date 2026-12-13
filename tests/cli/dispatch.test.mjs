@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { dispatchCommand } from "../../src/cli/dispatch.mjs";
+import dispatchCommand from "../../src/cli/dispatch.mjs";
 
 const context = (overrides = {}) => ({
   resource: "zones",

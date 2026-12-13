@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { loadOAuthAccountData } from "../../../src/oauth/account/data.mjs";
+import loadOAuthAccountData from "../../../src/oauth/account/data.mjs";
 const enabled = [{ id: "zones" }, { id: "dns" }];
 
 test.each([
@@ -99,6 +99,7 @@ test("uses page metadata when an intermediate page contains fewer than 50 result
     { result: [{ id: "middle" }], result_info: { total_pages: 3 } },
     { result: [], result_info: { total_pages: 3 } },
   ];
+
   const fetchImpl = jest.fn().mockImplementation(async () => ({
     ok: true,
     json: async () => pages.shift(),

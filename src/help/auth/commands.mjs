@@ -3,8 +3,7 @@ import { API_TOKEN_TUTORIAL } from "./token-tutorial.mjs";
 const switchAction = "switch";
 const bindHostVariable = ["CFHUB_OAUTH_", "BIND", "_HOST"].join("");
 const helpText = (lines) => lines.join("\n");
-
-export function authCommandHelp(key) {
+export default function authCommandHelp(key) {
   const map = {
     "auth login": helpText([
       "Save a Cloudflare API token profile.",

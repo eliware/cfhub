@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { executeApiRequest } from "../../../src/handlers/api/execution.mjs";
+import executeApiRequest from "../../../src/handlers/api/execution.mjs";
 
 const requestOptions = { path: "/zones", method: "GET" };
 

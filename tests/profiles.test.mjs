@@ -1,12 +1,11 @@
 import { jest } from "@jest/globals";
-import {
+import applyProfile, {
   activeProfile as selectActiveProfile,
-  applyActiveProfile as applyProfile,
   profilesPath,
   readProfiles as loadProfiles,
   writeProfiles as saveProfiles,
 } from "../src/profiles.mjs";
-import { deleteCredential, readCredential, writeCredential } from "../src/identity/store.mjs";
+import readCredential, { deleteCredential, writeCredential } from "../src/identity/store.mjs";
 import { createMemoryFs } from "../test-fixtures/unit/memory-fs.mjs";
 
 const fs = createMemoryFs();

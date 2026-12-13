@@ -1,8 +1,7 @@
-import { syncPickerModuleState } from "./module/sync.mjs";
-import { renderPickerScopeState } from "./render/scope-state.mjs";
-import { renderPickerModuleState } from "./render/module-state.mjs";
-
-export function renderPickerState({
+import syncPickerModuleState from "./module/sync.mjs";
+import renderPickerScopeState from "./render/scope-state.mjs";
+import renderPickerModuleState from "./render/module-state.mjs";
+export default function renderPickerState({
   categories,
   modules,
   state,

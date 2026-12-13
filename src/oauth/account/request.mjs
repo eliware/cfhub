@@ -1,4 +1,4 @@
-export async function requestOAuthAccountData({
+export default async function requestOAuthAccountData({
   url,
   accessToken,
   fetchImpl,

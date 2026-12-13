@@ -1,4 +1,4 @@
-import { applyProfileEnvironment } from "../../src/profile/environment.mjs";
+import applyProfileEnvironment from "../../src/profile/environment.mjs";
 
 test("maps profile credentials and permissions into missing environment values", () => {
   const env = { CLOUDFLARE_ZONE_ID: "existing-zone" };

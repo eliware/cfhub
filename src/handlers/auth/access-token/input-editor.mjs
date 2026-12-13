@@ -1,8 +1,7 @@
 import { StringDecoder } from "node:string_decoder";
 
 const maxTokenBytes = 4096;
-
-export function createHiddenInputEditor() {
+export default function createHiddenInputEditor() {
   let value = "";
   let byteLength = 0;
   const decoder = new StringDecoder("utf8");

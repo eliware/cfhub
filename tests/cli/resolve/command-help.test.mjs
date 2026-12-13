@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { resolveCommandHelp } from "../../../src/cli/resolve/command-help.mjs";
+import resolveCommandHelp from "../../../src/cli/resolve/command-help.mjs";
 
 test("resolves resource help and command help", () => {
   const printer = { log: jest.fn(), error: jest.fn() };

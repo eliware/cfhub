@@ -1,11 +1,10 @@
 import { VERSION } from "../../version.mjs";
-import { copyrightYear } from "../page-metadata.mjs";
-import { createOAuthScopeModel } from "../scope/model.mjs";
-import { serializeOAuthScopeModel } from "../scope/model-serialization.mjs";
-import { renderOAuthTemplate } from "../template.mjs";
-import { pickerAsset } from "./asset/selection.mjs";
-
-export function pickerHtml() {
+import copyrightYear from "../page-metadata.mjs";
+import createOAuthScopeModel from "../scope/model.mjs";
+import serializeOAuthScopeModel from "../scope/model-serialization.mjs";
+import renderOAuthTemplate from "../template.mjs";
+import pickerAsset from "./asset/selection.mjs";
+export default function pickerHtml() {
   const model = serializeOAuthScopeModel(createOAuthScopeModel());
   return renderOAuthTemplate(pickerAsset("oauth-web/oauth-picker.html"), {
     'href="/oauth-web/cf-logo.svg"': `href="/oauth-web/cf-logo.svg?v=${VERSION}"`,

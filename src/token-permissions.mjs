@@ -1,8 +1,7 @@
 const API_ROOT = "https://api.cloudflare.com/client/v4";
-import { permissionNames, summarizePermissions } from "./permission-summary.mjs";
+import permissionNames, { summarizePermissions } from "./permission-summary.mjs";
 export { summarizePermissions } from "./permission-summary.mjs";
-
-export async function inspectApiToken({ token, accountId, fetchImpl = fetch } = {}) {
+export default async function inspectApiToken({ token, accountId, fetchImpl = fetch } = {}) {
   const accountToken = token?.startsWith("cfat_");
   if (accountToken && accountId && !/^[A-Za-z0-9_-]+$/.test(accountId))
     throw new Error("Account ID contains invalid path characters");

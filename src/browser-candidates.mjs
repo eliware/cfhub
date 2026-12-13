@@ -19,8 +19,7 @@ const unixCandidates = [
   "/usr/bin/microsoft-edge",
   "/usr/bin/microsoft-edge-stable",
 ];
-
-export function browserCandidates(env, platform) {
+export default function browserCandidates(env, platform) {
   const standard =
     platform === "win32"
       ? windowsCandidates

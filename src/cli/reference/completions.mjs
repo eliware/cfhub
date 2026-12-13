@@ -3,8 +3,7 @@ import { COMMAND_NAMES, GLOBAL_FLAG_NAMES } from "../command/catalog.mjs";
 const commands = COMMAND_NAMES.join(" ");
 const flags = GLOBAL_FLAG_NAMES.join(" ");
 const allWords = `${commands} ${flags}`;
-
-export function renderShellCompletions() {
+export default function renderShellCompletions() {
   return {
     "completions/cfhub.bash": [
       "_cfhub_complete() {",

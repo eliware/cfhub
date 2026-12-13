@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { loadBody } from "../../src/cli/body-loader.mjs";
+import loadBody from "../../src/cli/body-loader.mjs";
 
 test("loads inline JSON, file JSON, and an empty body", () => {
   expect(loadBody({ data: JSON.stringify({ inline: true }) })).toEqual({ inline: true });

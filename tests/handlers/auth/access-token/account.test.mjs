@@ -1,4 +1,4 @@
-import { resolveTokenAccount } from "../../../../src/handlers/auth/access-token/account.mjs";
+import resolveTokenAccount from "../../../../src/handlers/auth/access-token/account.mjs";
 
 test("resolves option, environment, and prompted account IDs", async () => {
   const prior = process.env.CLOUDFLARE_ACCOUNT_ID;

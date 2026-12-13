@@ -1,8 +1,7 @@
-import { requestTokenVerification } from "./verify/request.mjs";
-import { outputTokenVerification } from "./verify/output.mjs";
-import { resolveAuthStatusVerifyContext } from "./verify/context.mjs";
-
-export async function verifyAuthStatus({
+import requestTokenVerification from "./verify/request.mjs";
+import outputTokenVerification from "./verify/output.mjs";
+import resolveAuthStatusVerifyContext from "./verify/context.mjs";
+export default async function verifyAuthStatus({
   opts,
   cf,
   data,

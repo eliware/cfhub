@@ -1,6 +1,5 @@
 const USER_URL = "https://api.cloudflare.com/client/v4/user";
-
-export async function loadOAuthAccountIdentity({ accessToken, fetchImpl }) {
+export default async function loadOAuthAccountIdentity({ accessToken, fetchImpl }) {
   try {
     const response = await fetchImpl(USER_URL, {
       headers: { authorization: `Bearer ${accessToken}` },

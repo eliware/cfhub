@@ -1,6 +1,6 @@
 import { jest } from "@jest/globals";
 import { log } from "../../src/output/printers.mjs";
-import { printTable, renderTable } from "../../src/output/table.mjs";
+import renderTable, { printTable } from "../../src/output/table.mjs";
 
 test("aligns table columns and prints the result", () => {
   const printer = jest.fn();

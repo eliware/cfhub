@@ -1,6 +1,6 @@
 const command = (...parts) => parts.join(" ");
 
-export const detailedExamples = () =>
+const detailedExamples = () =>
   [
     "Examples:",
     command("cfhub", "zones", "list"),
@@ -93,3 +93,4 @@ export const detailedExamples = () =>
   ]
     .map((example, index) => (index === 0 ? example : `  ${example}`))
     .join("\n");
+export default detailedExamples;

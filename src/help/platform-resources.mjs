@@ -1,6 +1,5 @@
 const readAction = "get";
-
-export function platformResourceHelp(resource) {
+export default function platformResourceHelp(resource) {
   const map = {
     workers: `workers
   list                  List Workers scripts.

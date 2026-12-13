@@ -1,6 +1,6 @@
 import { jest } from "@jest/globals";
-import { saveApiTokenLogin } from "../../../../src/handlers/auth/access-token/login.mjs";
-import { inspectApiToken } from "../../../../src/token-permissions.mjs";
+import saveApiTokenLogin from "../../../../src/handlers/auth/access-token/login.mjs";
+import inspectApiToken from "../../../../src/token-permissions.mjs";
 
 const savedEnv = {
   account: process.env.CLOUDFLARE_ACCOUNT_ID,

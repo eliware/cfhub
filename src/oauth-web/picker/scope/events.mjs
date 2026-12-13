@@ -1,8 +1,7 @@
-import { bindPickerCategoryEvents } from "../category-events.mjs";
-import { bindPickerBulkEvents } from "../bulk-events.mjs";
-import { bindPickerCheckboxEvents } from "../checkbox-events.mjs";
-
-export function bindPickerScopeEvents({
+import bindPickerCategoryEvents from "../category-events.mjs";
+import bindPickerBulkEvents from "../bulk-events.mjs";
+import bindPickerCheckboxEvents from "../checkbox-events.mjs";
+export default function bindPickerScopeEvents({
   categories,
   required,
   selected,

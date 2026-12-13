@@ -1,4 +1,4 @@
-export async function captureScreenshot({ puppeteer, url, prepareTarget }) {
+export default async function captureScreenshot({ puppeteer, url, prepareTarget }) {
   const browser = await puppeteer.launch({ headless: true });
   try {
     const page = await browser.newPage();

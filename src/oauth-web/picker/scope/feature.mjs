@@ -1,8 +1,7 @@
-import { escapePickerMarkup } from "../../escape-picker-markup.mjs";
+import escapePickerMarkup from "../../escape-picker-markup.mjs";
 
 const featureClass = "feature";
-
-export function renderPickerScopeFeature(feature) {
+export default function renderPickerScopeFeature(feature) {
   return `<div class="${featureClass}"><span class="feature-name">${escapePickerMarkup(feature.name)}</span><span class="variants">${feature.scopes
     .map(
       (scope) =>

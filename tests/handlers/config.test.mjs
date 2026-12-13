@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { handleConfigCommand } from "../../src/handlers/config.mjs";
+import handleConfigCommand from "../../src/handlers/config.mjs";
 
 test("config handler reads and updates local settings", () => {
   const fsImpl = {

@@ -1,4 +1,4 @@
-import { createHiddenInputEditor } from "../../../../src/handlers/auth/access-token/input-editor.mjs";
+import createHiddenInputEditor from "../../../../src/handlers/auth/access-token/input-editor.mjs";
 
 test("edits input and returns it when the user presses enter", () => {
   const editor = createHiddenInputEditor();

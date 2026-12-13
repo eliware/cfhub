@@ -1,8 +1,7 @@
-import { toJsonOutput } from "../../output/printers.mjs";
-import { selectJson } from "../../json-selection.mjs";
-import { renderTemplate } from "../../template-rendering.mjs";
-
-export function createCommandContext({
+import toJsonOutput from "../../output/printers.mjs";
+import selectJson from "../../json-selection.mjs";
+import renderTemplate from "../../template-rendering.mjs";
+export default function createCommandContext({
   resource,
   action,
   opts,

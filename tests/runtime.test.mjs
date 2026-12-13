@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-import { loadEnvFile, projectRootFromMeta } from "../src/runtime.mjs";
+import projectRootFromMeta, { loadEnvFile } from "../src/runtime.mjs";
 import { loadEnvFile as sharedLoadEnvFile } from "../src/env.mjs";
 
 test("runtime reuses the shared environment parser", () => {

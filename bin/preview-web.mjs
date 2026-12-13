@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { createOAuthServer } from "../src/oauth/server.mjs";
-import { registerOAuthPickerPreview } from "../src/oauth/preview-server.mjs";
+import registerOAuthPickerPreview from "../src/oauth/preview-server.mjs";
 import { DEFAULT_WEB_PORT } from "../src/web/port.mjs";
 
 const host = process.env.WEB_HOST ?? "127.0.0.1";

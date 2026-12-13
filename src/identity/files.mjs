@@ -1,12 +1,8 @@
-import os from "node:os";
-import { configRoot } from "../config.mjs";
-import { replaceJsonFile } from "../atomic-json-file.mjs";
-import { ensurePrivateDirectory, parentDirectory } from "../filesystem-paths.mjs";
+import credentialsPath from "./files/path.mjs";
 
-export const credentialsPath = (homeDir = os.homedir()) =>
-  `${configRoot(homeDir)}/credentials.json`;
+export { default as credentialsPath } from "./files/path.mjs";
 
-export function readCredentialFile(profile, fsImpl, homeDir) {
+export default function readCredentialFile(profile, fsImpl, homeDir) {
   try {
     const path = credentialsPath(homeDir);
     if (!fsImpl.existsSync(path)) return null;
@@ -16,31 +12,5 @@ export function readCredentialFile(profile, fsImpl, homeDir) {
     return null;
   }
 }
-
-export function writeCredentialFile(profile, value, fsImpl, homeDir) {
-  try {
-    const path = credentialsPath(homeDir);
-    ensurePrivateDirectory(parentDirectory(path), fsImpl);
-    let data = {};
-    if (fsImpl.existsSync(path)) data = JSON.parse(fsImpl.readFileSync(path, "utf8"));
-    data[profile] = value;
-    replaceJsonFile(path, data, fsImpl);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-export function deleteCredentialFile(profile, fsImpl, homeDir) {
-  try {
-    const path = credentialsPath(homeDir);
-    if (!fsImpl.existsSync(path)) return false;
-    const data = JSON.parse(fsImpl.readFileSync(path, "utf8"));
-    if (!data || !Object.hasOwn(data, profile)) return false;
-    delete data[profile];
-    replaceJsonFile(path, data, fsImpl);
-    return true;
-  } catch {
-    return false;
-  }
-}
+export { default as writeCredentialFile } from "./files/write.mjs";
+export { default as deleteCredentialFile } from "./files/delete.mjs";

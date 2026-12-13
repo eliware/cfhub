@@ -1,4 +1,4 @@
-import { pickerHtml } from "../../../src/oauth/picker/page.mjs";
+import pickerHtml from "../../../src/oauth/picker/page.mjs";
 
 test("renders picker assets and embedded scope data", () => {
   const page = pickerHtml();

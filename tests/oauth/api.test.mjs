@@ -10,7 +10,7 @@ import {
 } from "../../src/oauth/api.mjs";
 
 test("OAuth API facade exposes defaults and focused operations", () => {
-  expect(DEFAULT_OAUTH_PORTS).toEqual([1120, 1121, 1122, 1123, 1124]);
+  expect(DEFAULT_OAUTH_PORTS).toEqual([2040, 2041, 2042, 2043, 2044]);
   expect(DEFAULT_OAUTH_SCOPES).toEqual(expect.any(Array));
   expect(REQUIRED_OAUTH_SCOPES).toEqual(expect.any(Array));
   expect(DEFAULT_OAUTH_CLIENT_ID).toEqual(expect.any(String));

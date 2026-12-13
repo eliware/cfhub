@@ -1,5 +1,5 @@
 import { PassThrough } from "node:stream";
-import { defaultPromptAccountId, promptLine } from "../../../src/handlers/auth/prompts.mjs";
+import promptLine, { defaultPromptAccountId } from "../../../src/handlers/auth/prompts.mjs";
 
 test("line prompt trims input", async () => {
   const input = new PassThrough();

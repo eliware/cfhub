@@ -1,4 +1,4 @@
-import { resolveAccountTokenId } from "../../../../../src/handlers/auth/status/account/id.mjs";
+import resolveAccountTokenId from "../../../../../src/handlers/auth/status/account/id.mjs";
 
 test.each([
   ["option", { "account-id": "option" }, { work: { accountId: "saved" } }, "environment", "option"],

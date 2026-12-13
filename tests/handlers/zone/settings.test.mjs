@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { handleZoneSettings } from "../../../src/handlers/zone/settings.mjs";
+import handleZoneSettings from "../../../src/handlers/zone/settings.mjs";
 
 let fail;
 let toJsonOutput;

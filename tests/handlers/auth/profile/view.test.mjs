@@ -1,7 +1,6 @@
 import { jest } from "@jest/globals";
-import {
+import projectAuthProfiles, {
   outputAuthProfiles,
-  projectAuthProfiles,
 } from "../../../../src/handlers/auth/profile/view.mjs";
 
 test("projects auth and OAuth profile labels", () => {

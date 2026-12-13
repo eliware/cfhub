@@ -1,4 +1,10 @@
-export async function showCertificateCoverage({ cf, zoneId, outputJson, toJsonOutput, printer }) {
+export default async function showCertificateCoverage({
+  cf,
+  zoneId,
+  outputJson,
+  toJsonOutput,
+  printer,
+}) {
   const result = await cf.get(`/zones/${zoneId}/ssl/certificate_packs`);
   const packs = Array.isArray(result?.result) ? result.result : [];
   const coverage = new Map(

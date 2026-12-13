@@ -1,6 +1,6 @@
 import { jest } from "@jest/globals";
 import { EventEmitter } from "node:events";
-import { flushTerminalPager } from "../../src/terminal/pager.mjs";
+import flushTerminalPager from "../../src/terminal/pager.mjs";
 
 function childProcess(code = 0, inputError) {
   const child = new EventEmitter();

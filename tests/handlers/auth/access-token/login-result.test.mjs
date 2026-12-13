@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { reportTokenLogin } from "../../../../src/handlers/auth/access-token/login-result.mjs";
+import reportTokenLogin from "../../../../src/handlers/auth/access-token/login-result.mjs";
 
 test("reports discovered token permissions", () => {
   const printer = { log: jest.fn() };

@@ -1,6 +1,6 @@
 import { printTable } from "../../output/table.mjs";
 
-export function displayDnsRecords(result, { outputJson, toJsonOutput, printer }) {
+export default function displayDnsRecords(result, { outputJson, toJsonOutput, printer }) {
   const items = Array.isArray(result?.result) ? result.result : result;
   return outputJson
     ? toJsonOutput(items)
@@ -11,6 +11,4 @@ export function displayDnsRecords(result, { outputJson, toJsonOutput, printer })
       );
 }
 
-export function displayDnsRecord(result, { outputJson, toJsonOutput, printer }) {
-  return outputJson ? toJsonOutput(result) : printer.log(JSON.stringify(result, null, 2));
-}
+export { default as displayDnsRecord } from "./read/record.mjs";

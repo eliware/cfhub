@@ -1,6 +1,5 @@
-import { requireValue } from "../argument-validation.mjs";
-
-export async function readRulesets({
+import requireValue from "../argument-validation.mjs";
+export default async function readRulesets({
   cf,
   action,
   zoneId,

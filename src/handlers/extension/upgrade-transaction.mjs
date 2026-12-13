@@ -1,10 +1,9 @@
-import { cleanupExtension } from "./cleanup.mjs";
-import { restorePreviousExtension } from "./restore.mjs";
-import { copyExtensionToStage, createExtensionStagingRoot } from "./staging.mjs";
-import { createExtensionBackup } from "./backup.mjs";
-import { extensionCleanupReport } from "./cleanup-report.mjs";
-
-export function replaceExtension({ source, destination, root, name, fsImpl }) {
+import cleanupExtension from "./cleanup.mjs";
+import restorePreviousExtension from "./restore.mjs";
+import createExtensionStagingRoot, { copyExtensionToStage } from "./staging.mjs";
+import createExtensionBackup from "./backup.mjs";
+import extensionCleanupReport from "./cleanup-report.mjs";
+export default function replaceExtension({ source, destination, root, name, fsImpl }) {
   let stagingRoot;
   let backupRoot;
   let backupDestination;

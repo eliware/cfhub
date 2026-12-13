@@ -1,6 +1,5 @@
-import { resolveAccountTokenId } from "../account/id.mjs";
-
-export function resolveAuthStatusVerifyContext({
+import resolveAccountTokenId from "../account/id.mjs";
+export default function resolveAuthStatusVerifyContext({
   token,
   activeProfile,
   data,

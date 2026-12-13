@@ -3,8 +3,8 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { launch } from "chrome-launcher";
 import lighthouse, { generateReport } from "lighthouse";
-import { loginOAuth } from "../../src/oauth.mjs";
-import { findBrowser } from "../../src/browser.mjs";
+import loginOAuth from "../../src/oauth.mjs";
+import findBrowser from "../../src/browser.mjs";
 
 const outputDir = resolve(process.env.CFHUB_LIGHTHOUSE_DIR ?? "artifacts/oauth-lighthouse");
 const executablePath = await findBrowser();
@@ -16,7 +16,7 @@ const fetchImpl = async () => ({
 const login = loginOAuth({
   clientId: "preview-client",
   scopePicker: true,
-  ports: [1120, 1121, 1122, 1123, 1124],
+  ports: [2040, 1121, 1122, 1123, 1124],
   open: () => {},
   print: (value) => printed.push(value),
   fetchImpl,

@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { replaceJsonFile } from "../src/atomic-json-file.mjs";
+import replaceJsonFile from "../src/atomic-json-file.mjs";
 
 test("atomic JSON replacement writes a private temp file and renames it", () => {
   const fsImpl = { writeFileSync: jest.fn(), chmodSync: jest.fn(), renameSync: jest.fn() };

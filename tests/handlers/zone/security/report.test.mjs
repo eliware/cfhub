@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { buildZoneSecurityReport } from "../../../../src/handlers/zone/security/report.mjs";
+import buildZoneSecurityReport from "../../../../src/handlers/zone/security/report.mjs";
 
 test("loads security settings and builds the baseline report", async () => {
   const cf = { get: jest.fn().mockResolvedValue({ result: [{ id: "ssl" }] }) };

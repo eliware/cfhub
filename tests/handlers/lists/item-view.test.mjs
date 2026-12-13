@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { showList } from "../../../src/handlers/lists/item-view.mjs";
+import showList from "../../../src/handlers/lists/item-view.mjs";
 
 const base = (overrides = {}) => ({
   cf: { get: jest.fn() },

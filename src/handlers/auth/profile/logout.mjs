@@ -1,4 +1,4 @@
-export async function logoutAuthProfile({
+export default async function logoutAuthProfile({
   name,
   data,
   readCredentialImpl,

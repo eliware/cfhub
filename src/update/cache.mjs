@@ -1,12 +1,6 @@
-import { configRoot } from "../config.mjs";
+import configRoot from "../config.mjs";
 
-export function updateCachePath(homeDir) {
+export default function updateCachePath(homeDir) {
   return `${configRoot(homeDir)}/update-check.json`;
 }
-
-export function readUpdateCache(path, fsImpl) {
-  try {
-    if (fsImpl.existsSync(path)) return JSON.parse(fsImpl.readFileSync(path, "utf8"));
-  } catch {}
-  return {};
-}
+export { default as readUpdateCache } from "./cache/read.mjs";

@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { loadOAuthAccountIdentity } from "../../../src/oauth/account/identity.mjs";
+import loadOAuthAccountIdentity from "../../../src/oauth/account/identity.mjs";
 
 test("loads the account identity with the OAuth access token", async () => {
   const fetchImpl = jest.fn().mockResolvedValue({

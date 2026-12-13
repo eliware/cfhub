@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { handleCache } from "../../src/handlers/cache.mjs";
+import handleCache from "../../src/handlers/cache.mjs";
 
 const base = () => ({
   cf: {

@@ -1,4 +1,10 @@
-export function bindPickerCheckboxEvents({ selected, enabledModules, owners, boxes, render }) {
+export default function bindPickerCheckboxEvents({
+  selected,
+  enabledModules,
+  owners,
+  boxes,
+  render,
+}) {
   boxes.forEach((box) =>
     box.addEventListener("change", () => {
       if (box.checked) selected.add(box.value);

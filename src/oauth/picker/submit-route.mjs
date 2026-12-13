@@ -1,9 +1,8 @@
-import { parseOAuthForm } from "../form.mjs";
-import { selectOAuthPickerScopes } from "./scope-selection.mjs";
+import parseOAuthForm from "../form.mjs";
+import selectOAuthPickerScopes from "./scope-selection.mjs";
 
 const plainTextContentType = `text/plain${String.fromCharCode(59)} charset=utf-8`;
-
-export function serveOAuthPickerSubmitRoute({
+export default function serveOAuthPickerSubmitRoute({
   request,
   response,
   url,

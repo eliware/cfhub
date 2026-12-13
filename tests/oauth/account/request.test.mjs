@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { requestOAuthAccountData } from "../../../src/oauth/account/request.mjs";
+import requestOAuthAccountData from "../../../src/oauth/account/request.mjs";
 
 test("requests account data with a bearer token and returns the result", async () => {
   const fetchImpl = jest.fn().mockResolvedValue({ ok: true, json: async () => ({ result: [1] }) });

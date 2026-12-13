@@ -1,4 +1,4 @@
-import { getAccountId, getId, getZoneId } from "../../src/handlers/identifiers.mjs";
+import getAccountId, { getId, getZoneId } from "../../src/handlers/identifiers.mjs";
 
 test("reads identifiers from options and environment values", () => {
   expect(getId({ id: "item" })).toBe("item");

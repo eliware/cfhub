@@ -1,7 +1,6 @@
-import { getAccountId, getId, getZoneId } from "./identifiers.mjs";
-import { requireValue } from "./argument-validation.mjs";
-
-export function makeSimpleResource({ name, scope, path }) {
+import getAccountId, { getId, getZoneId } from "./identifiers.mjs";
+import requireValue from "./argument-validation.mjs";
+export default function makeSimpleResource({ name, scope, path }) {
   return async function handleSimpleResource({
     cf,
     action,

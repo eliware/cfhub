@@ -11,18 +11,42 @@ const createOutputContext = jest.fn();
 const createCliDependencies = jest.fn();
 const dispatchCommand = jest.fn();
 
-jest.unstable_mockModule("../src/args.mjs", () => ({ parseArgs }));
-jest.unstable_mockModule("../src/cli/body-loader.mjs", () => ({ loadBody }));
-jest.unstable_mockModule("../src/cli/resolve/command.mjs", () => ({ resolveCommand }));
-jest.unstable_mockModule("../src/cli/command/context.mjs", () => ({ createCommandContext }));
-jest.unstable_mockModule("../src/cli/extension-command.mjs", () => ({ runExtensionCommand }));
-jest.unstable_mockModule("../src/cli/local-commands.mjs", () => ({ handleLocalCommand }));
-jest.unstable_mockModule("../src/cli/authorization.mjs", () => ({ authorizeCommand }));
-jest.unstable_mockModule("../src/cli/output-context.mjs", () => ({ createOutputContext }));
-jest.unstable_mockModule("../src/cli/dependencies.mjs", () => ({ createCliDependencies }));
-jest.unstable_mockModule("../src/cli/dispatch.mjs", () => ({ dispatchCommand }));
+jest.unstable_mockModule("../src/args.mjs", () => ({ default: parseArgs, parseArgs }));
+jest.unstable_mockModule("../src/cli/body-loader.mjs", () => ({ default: loadBody, loadBody }));
+jest.unstable_mockModule("../src/cli/resolve/command.mjs", () => ({
+  default: resolveCommand,
+  resolveCommand,
+}));
+jest.unstable_mockModule("../src/cli/command/context.mjs", () => ({
+  default: createCommandContext,
+  createCommandContext,
+}));
+jest.unstable_mockModule("../src/cli/extension-command.mjs", () => ({
+  default: runExtensionCommand,
+  runExtensionCommand,
+}));
+jest.unstable_mockModule("../src/cli/local-commands.mjs", () => ({
+  default: handleLocalCommand,
+  handleLocalCommand,
+}));
+jest.unstable_mockModule("../src/cli/authorization.mjs", () => ({
+  default: authorizeCommand,
+  authorizeCommand,
+}));
+jest.unstable_mockModule("../src/cli/output-context.mjs", () => ({
+  default: createOutputContext,
+  createOutputContext,
+}));
+jest.unstable_mockModule("../src/cli/dependencies.mjs", () => ({
+  default: createCliDependencies,
+  createCliDependencies,
+}));
+jest.unstable_mockModule("../src/cli/dispatch.mjs", () => ({
+  default: dispatchCommand,
+  dispatchCommand,
+}));
 
-const { run } = await import("../src/cli.mjs");
+const run = (await import("../src/cli.mjs")).default;
 
 function configure({ argv = ["zones", "list"], local = false, resolution, authorization, output }) {
   const printer = { log: jest.fn(), error: jest.fn() };

@@ -1,4 +1,4 @@
-import { expandCommandAlias } from "../../src/cli/alias-expansion.mjs";
+import expandCommandAlias from "../../src/cli/alias-expansion.mjs";
 import { createMemoryFs } from "../../test-fixtures/unit/memory-fs.mjs";
 
 test("expands aliases and merges caller options over alias options", () => {

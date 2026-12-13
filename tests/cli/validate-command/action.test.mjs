@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { validateCommandAction } from "../../../src/cli/validate-command/action.mjs";
+import validateCommandAction from "../../../src/cli/validate-command/action.mjs";
 
 test("accepts API actions and valid actions", () => {
   const printer = { error: jest.fn() };

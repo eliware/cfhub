@@ -1,7 +1,6 @@
-import { getAllPages, withPage } from "../../pagination.mjs";
-import { requestWithBackoff } from "../../request-backoff.mjs";
-
-export async function executeApiRequest({ cf, requestOptions, body, opts, printer, fail }) {
+import withPage, { getAllPages } from "../../pagination.mjs";
+import requestWithBackoff from "../../request-backoff.mjs";
+export default async function executeApiRequest({ cf, requestOptions, body, opts, printer, fail }) {
   const { path, method } = requestOptions;
   if ((opts["dry-run"] === true || opts["dry-run"] === "true") && method !== "GET") {
     printer.log(JSON.stringify({ dryRun: true, method, path, body }, null, 2));

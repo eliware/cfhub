@@ -1,4 +1,4 @@
-export function bindPickerBulkEvents({ required, selected, boxes, render }) {
+export default function bindPickerBulkEvents({ required, selected, boxes, render }) {
   document.querySelector("[data-all-enable]").addEventListener("click", () => {
     boxes.forEach((box) => selected.add(box.value));
     render();

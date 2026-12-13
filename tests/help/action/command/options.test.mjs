@@ -1,4 +1,4 @@
-import { optionLines, requiredOptions } from "../../../../src/help/action/command/options.mjs";
+import requiredOptions, { optionLines } from "../../../../src/help/action/command/options.mjs";
 
 test("formats scope and body requirements", () => {
   expect(requiredOptions("dns-records", "create")).toContain("--zone-id <zone_id>");

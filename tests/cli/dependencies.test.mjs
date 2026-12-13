@@ -6,10 +6,16 @@ const createCloudflareClient = jest.fn();
 const loadProjectEnv = jest.fn();
 const checkForUpdate = jest.fn();
 jest.unstable_mockModule("node:fs", () => fsMock);
-jest.unstable_mockModule("../../src/cloudflare.mjs", () => ({ createCloudflareClient }));
+jest.unstable_mockModule("../../src/cloudflare.mjs", () => ({
+  default: createCloudflareClient,
+  createCloudflareClient,
+}));
 jest.unstable_mockModule("../../src/env.mjs", () => ({ loadProjectEnv }));
-jest.unstable_mockModule("../../src/update/check.mjs", () => ({ checkForUpdate }));
-const { createCliDependencies } = await import("../../src/cli/dependencies.mjs");
+jest.unstable_mockModule("../../src/update/check.mjs", () => ({
+  default: checkForUpdate,
+  checkForUpdate,
+}));
+const createCliDependencies = (await import("../../src/cli/dependencies.mjs")).default;
 
 test("selects default CLI dependencies", () => {
   const dependencies = createCliDependencies();

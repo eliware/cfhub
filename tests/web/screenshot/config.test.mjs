@@ -1,15 +1,15 @@
-import { resolveScreenshotConfig } from "../../../src/web/screenshot/config.mjs";
+import resolveScreenshotConfig from "../../../src/web/screenshot/config.mjs";
 
 test("uses default browser check values", () => {
   expect(resolveScreenshotConfig({ environment: {} })).toEqual({
-    url: "http://127.0.0.1:1120/",
+    url: "http://127.0.0.1:2040/",
     output: "artifacts/cfhub-oauth-picker.png",
   });
 });
 
 test("uses process environment when no options are passed", () => {
   expect(resolveScreenshotConfig()).toEqual({
-    url: process.env.WEB_URL ?? "http://127.0.0.1:1120/",
+    url: process.env.WEB_URL ?? "http://127.0.0.1:2040/",
     output: process.env.SCREENSHOT_PATH ?? "artifacts/cfhub-oauth-picker.png",
   });
 });

@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { handleAudit } from "../../src/handlers/audit.mjs";
+import handleAudit from "../../src/handlers/audit.mjs";
 
 test("audit lists account logs as JSON or text and rejects unknown actions", async () => {
   const printer = { log: jest.fn() };

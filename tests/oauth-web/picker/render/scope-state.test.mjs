@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { renderPickerScopeState } from "../../../../src/oauth-web/picker/render/scope-state.mjs";
+import renderPickerScopeState from "../../../../src/oauth-web/picker/render/scope-state.mjs";
 
 const control = () => ({ setAttribute: jest.fn() });
 

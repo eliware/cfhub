@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { readListItems } from "../../../../src/handlers/list/items/read.mjs";
+import readListItems from "../../../../src/handlers/list/items/read.mjs";
 
 test("follows cursor pages with the requested page size", async () => {
   const get = jest

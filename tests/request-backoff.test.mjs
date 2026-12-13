@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { requestWithBackoff } from "../src/request-backoff.mjs";
+import requestWithBackoff from "../src/request-backoff.mjs";
 
 test("retries rate limits and propagates other errors", async () => {
   expect(await requestWithBackoff(async () => "default")).toBe("default");

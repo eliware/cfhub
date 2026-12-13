@@ -1,8 +1,7 @@
 import { getZoneId } from "./identifiers.mjs";
-import { requireValue } from "./argument-validation.mjs";
-import { showCertificateCoverage } from "./ssl/certificate-coverage.mjs";
-
-export async function handleSsl({
+import requireValue from "./argument-validation.mjs";
+import showCertificateCoverage from "./ssl/certificate-coverage.mjs";
+export default async function handleSsl({
   cf,
   action,
   opts,

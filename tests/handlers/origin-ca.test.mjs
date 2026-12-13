@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { handleOriginCa } from "../../src/handlers/origin-ca.mjs";
+import handleOriginCa from "../../src/handlers/origin-ca.mjs";
 
 const base = () => ({
   cf: {

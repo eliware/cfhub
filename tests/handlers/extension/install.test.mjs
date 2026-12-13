@@ -1,6 +1,6 @@
 import { jest } from "@jest/globals";
 import path from "node:path";
-import { installExtension } from "../../../src/handlers/extension/install.mjs";
+import installExtension from "../../../src/handlers/extension/install.mjs";
 
 function runInstall(options) {
   const source = options.opts?.path ? path.resolve(options.opts.path) : null;

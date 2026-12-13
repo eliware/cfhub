@@ -1,4 +1,4 @@
-import { copyrightYear } from "../../src/oauth/page-metadata.mjs";
+import copyrightYear from "../../src/oauth/page-metadata.mjs";
 
 test("keeps the copyright year current and adds a range for later years", () => {
   expect(copyrightYear(2025)).toBe("2026");

@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { handleRulesets } from "../../src/handlers/rulesets.mjs";
+import handleRulesets from "../../src/handlers/rulesets.mjs";
 
 const context = (action, opts, overrides = {}) => ({
   action,

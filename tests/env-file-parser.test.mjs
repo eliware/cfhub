@@ -1,4 +1,4 @@
-import { parseEnvFile } from "../src/env-file-parser.mjs";
+import parseEnvFile from "../src/env-file-parser.mjs";
 
 test("parses dotenv values and preserves existing environment values", () => {
   const env = { EXISTING: "from-env" };

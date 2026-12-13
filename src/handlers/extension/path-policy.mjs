@@ -1,6 +1,5 @@
 import path from "node:path";
-
-export function extensionPathsOverlap(source, destination, fsImpl) {
+export default function extensionPathsOverlap(source, destination, fsImpl) {
   const sourcePath = resolveExtensionPath(source, fsImpl);
   const destinationPath = resolveExtensionPath(destination, fsImpl);
   return isWithin(sourcePath, destinationPath) || isWithin(destinationPath, sourcePath);

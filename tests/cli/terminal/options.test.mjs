@@ -1,4 +1,4 @@
-import { terminalOptions } from "../../../src/cli/terminal/options.mjs";
+import terminalOptions from "../../../src/cli/terminal/options.mjs";
 
 test("resolves JSON, color, width, and pager settings", () => {
   expect(

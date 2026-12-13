@@ -1,4 +1,4 @@
-export function localCommandHelp(key) {
+export default function localCommandHelp(key) {
   const map = {
     "extension remove": `Remove an installed extension.
 

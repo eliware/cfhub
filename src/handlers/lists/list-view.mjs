@@ -1,6 +1,5 @@
 import { printTable } from "../../output/table.mjs";
-
-export async function showLists({ cf, accountId, outputJson, toJsonOutput, printer }) {
+export default async function showLists({ cf, accountId, outputJson, toJsonOutput, printer }) {
   const response =
     typeof cf.get === "function"
       ? await cf.get(`/accounts/${accountId}/rules/lists`, undefined)

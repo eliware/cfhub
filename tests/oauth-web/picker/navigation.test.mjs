@@ -1,4 +1,4 @@
-import { bindPickerNavigation } from "../../../src/oauth-web/picker/navigation.mjs";
+import bindPickerNavigation from "../../../src/oauth-web/picker/navigation.mjs";
 
 test("picker navigation expands, collapses, and filters categories", () => {
   const listeners = {};
@@ -9,6 +9,7 @@ test("picker navigation expands, collapses, and filters categories", () => {
     { textContent: "Zone settings", open: false },
     { textContent: "DNS records", open: false },
   ];
+
   globalThis.document = {
     querySelector: (selector) =>
       ({ "[data-expand]": expand, "[data-collapse]": collapse, "#scope-search": search })[selector],

@@ -1,6 +1,5 @@
 import { gzipSync } from "node:zlib";
-
-export function encodeAsset(request, body) {
+export default function encodeAsset(request, body) {
   const header = request.headers["accept-encoding"];
   const entries = (Array.isArray(header) ? header : [header])
     .filter(Boolean)

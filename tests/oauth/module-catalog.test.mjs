@@ -1,4 +1,4 @@
-import { moduleCatalog, selectOAuthModules } from "../../src/oauth/module-catalog.mjs";
+import selectOAuthModules, { moduleCatalog } from "../../src/oauth/module-catalog.mjs";
 
 test("selects catalog modules when their read scopes are granted", () => {
   const selected = selectOAuthModules(moduleCatalog.modules, ["zone.read", "dns.read"]);

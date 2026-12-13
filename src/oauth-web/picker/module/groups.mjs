@@ -1,7 +1,6 @@
-import { createPickerModuleCard } from "./card.mjs";
-import { createPickerModuleTier } from "./tier-groups.mjs";
-
-export function renderPickerModuleGroups(modules, moduleGroups) {
+import createPickerModuleCard from "./card.mjs";
+import createPickerModuleTier from "./tier-groups.mjs";
+export default function renderPickerModuleGroups(modules, moduleGroups) {
   for (const [tier, title] of [
     ["basic", "Basic modules"],
     ["advanced", "Advanced modules"],

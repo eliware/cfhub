@@ -1,4 +1,4 @@
-import { updateNotice } from "../../src/update/notice.mjs";
+import updateNotice from "../../src/update/notice.mjs";
 
 test("formats an update notice with the scoped install command", () => {
   expect(updateNotice("2.0.0", "1.1.3")).toBe(

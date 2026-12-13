@@ -7,8 +7,7 @@ const builtAssets = new Map([
   ["oauth-web/bundled/oauth-success.css", "oauth-success.css"],
   ["oauth-web/oauth/picker-app.mjs", "oauth-picker.js"],
 ]);
-
-export function readBuiltPickerAsset(name) {
+export default function readBuiltPickerAsset(name) {
   const builtName = builtAssets.get(name);
   if (!builtName) return null;
   try {

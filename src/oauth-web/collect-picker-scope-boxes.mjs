@@ -1,3 +1,3 @@
-export function collectPickerScopeBoxes(category) {
+export default function collectPickerScopeBoxes(category) {
   return [...category.querySelectorAll("[data-scope]")];
 }

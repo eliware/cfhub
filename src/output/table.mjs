@@ -1,6 +1,4 @@
-import { log } from "./printers.mjs";
-
-export function renderTable(headers, rows) {
+export default function renderTable(headers, rows) {
   const values = [headers, ...rows].map((row) => row.map((value) => String(value ?? "")));
   const widths = headers.map((_, index) => Math.max(...values.map((row) => row[index].length)));
   const format = (row) =>
@@ -15,6 +13,4 @@ export function renderTable(headers, rows) {
   ].join("\n");
 }
 
-export function printTable(headers, rows, printer = log.info.bind(log)) {
-  printer(renderTable(headers, rows));
-}
+export { default as printTable } from "./table/print.mjs";

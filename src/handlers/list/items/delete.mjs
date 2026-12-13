@@ -1,4 +1,4 @@
-export async function deleteListItems({
+export default async function deleteListItems({
   cf,
   accountId,
   id,

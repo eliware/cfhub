@@ -1,10 +1,9 @@
-import { handleAuthProfile } from "./auth/profile.mjs";
-import { handleAuthStatus } from "./auth/status.mjs";
-import { handleAuthLogin } from "./auth/login.mjs";
-import { authActionRoute } from "./auth/action-route.mjs";
-import { createAuthContext } from "./auth/context.mjs";
-
-export async function handleAuth(context = {}) {
+import handleAuthProfile from "./auth/profile.mjs";
+import handleAuthStatus from "./auth/status.mjs";
+import handleAuthLogin from "./auth/login.mjs";
+import authActionRoute from "./auth/action-route.mjs";
+import createAuthContext from "./auth/context.mjs";
+export default async function handleAuth(context = {}) {
   const {
     resource,
     cf,

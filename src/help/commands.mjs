@@ -1,8 +1,7 @@
-import { authCommandHelp } from "./auth/commands.mjs";
-import { resourceCommandHelp } from "./resource-commands.mjs";
-import { localCommandHelp } from "./local-commands.mjs";
-
-export function printCommandHelp(resource, action, printer = console) {
+import authCommandHelp from "./auth/commands.mjs";
+import resourceCommandHelp from "./resource-commands.mjs";
+import localCommandHelp from "./local-commands.mjs";
+export default function printCommandHelp(resource, action, printer = console) {
   const key = `${resource} ${action || ""}`.trim();
   const authHelp = authCommandHelp(key);
   const help =

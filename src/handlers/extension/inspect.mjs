@@ -1,7 +1,6 @@
 import { discoverExtensions } from "../../extensions.mjs";
-import { outputExtensionInfo, outputExtensionList } from "./inspect-view.mjs";
-
-export function inspectExtension({
+import outputExtensionList, { outputExtensionInfo } from "./inspect-view.mjs";
+export default function inspectExtension({
   action,
   opts,
   outputJson,

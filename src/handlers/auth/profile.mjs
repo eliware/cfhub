@@ -1,8 +1,7 @@
 import { outputAuthProfiles } from "./profile/view.mjs";
-import { logoutAuthProfile } from "./profile/logout.mjs";
-import { switchAuthProfile } from "./profile/switch.mjs";
-
-export async function handleAuthProfile({
+import logoutAuthProfile from "./profile/logout.mjs";
+import switchAuthProfile from "./profile/switch.mjs";
+export default async function handleAuthProfile({
   action,
   resource,
   opts,

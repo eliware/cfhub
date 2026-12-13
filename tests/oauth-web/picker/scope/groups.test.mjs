@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { renderPickerScopeGroups } from "../../../../src/oauth-web/picker/scope/groups.mjs";
+import renderPickerScopeGroups from "../../../../src/oauth-web/picker/scope/groups.mjs";
 
 test("renders scope categories", () => {
   const category = { querySelectorAll: () => [] };

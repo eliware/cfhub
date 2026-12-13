@@ -1,5 +1,5 @@
 import os from "node:os";
-import { configRoot } from "../src/config.mjs";
+import configRoot from "../src/config.mjs";
 
 test("config root follows gh-style override precedence", () => {
   const home = os.homedir();

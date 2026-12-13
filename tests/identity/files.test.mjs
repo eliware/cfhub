@@ -1,6 +1,5 @@
-import {
+import readCredentialFile, {
   credentialsPath,
-  readCredentialFile,
   writeCredentialFile,
   deleteCredentialFile,
 } from "../../src/identity/files.mjs";

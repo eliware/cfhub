@@ -1,7 +1,6 @@
 import { getId } from "./identifiers.mjs";
-import { requireValue } from "./argument-validation.mjs";
-
-export async function handleOriginCa({
+import requireValue from "./argument-validation.mjs";
+export default async function handleOriginCa({
   cf,
   action,
   opts,

@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { createOAuthCallback } from "../../src/oauth/callback.mjs";
+import createOAuthCallback from "../../src/oauth/callback.mjs";
 import {
   getOAuthResponse,
   makeOAuthCallbackUrl,

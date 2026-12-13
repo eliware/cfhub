@@ -1,10 +1,9 @@
-import { renderPickerGroups } from "../picker/groups.mjs";
-import { bindPickerEvents } from "../picker/events.mjs";
-import { createPickerState } from "../picker/state.mjs";
-import { renderPickerState } from "../picker/render.mjs";
-import { createPickerSetup } from "../picker/setup.mjs";
-
-export function initializePicker(documentRef = document, windowRef = window) {
+import renderPickerGroups from "../picker/groups.mjs";
+import bindPickerEvents from "../picker/events.mjs";
+import createPickerState from "../picker/state.mjs";
+import renderPickerState from "../picker/render.mjs";
+import createPickerSetup from "../picker/setup.mjs";
+export default function initializePicker(documentRef = document, windowRef = window) {
   const {
     categories,
     modules,

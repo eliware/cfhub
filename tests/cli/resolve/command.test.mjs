@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { resolveCommand } from "../../../src/cli/resolve/command.mjs";
+import resolveCommand from "../../../src/cli/resolve/command.mjs";
 import { createMemoryFs } from "../../../test-fixtures/unit/memory-fs.mjs";
 
 const setup = () => {

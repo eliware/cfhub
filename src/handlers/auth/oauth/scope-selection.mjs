@@ -1,4 +1,4 @@
-export function selectOAuthScopes(opts = {}, env = {}, defaultScopes = []) {
+export default function selectOAuthScopes(opts = {}, env = {}, defaultScopes = []) {
   const configuredScopes = (env.CFHUB_OAUTH_SCOPES || "")
     .split(",")
     .map((scope) => scope.trim())

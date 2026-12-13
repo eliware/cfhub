@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { renderPickerState } from "../../../src/oauth-web/picker/render.mjs";
+import renderPickerState from "../../../src/oauth-web/picker/render.mjs";
 
 test("renders scope, module, login, and category state", () => {
   const scopeCount = {};

@@ -1,4 +1,4 @@
-export function bindPickerSessionEvents(sessionOptions) {
+export default function bindPickerSessionEvents(sessionOptions) {
   sessionOptions.forEach((option) =>
     option.addEventListener("change", () => {
       sessionOptions.forEach((other) => {

@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { readSettings, writeSettings } from "../src/settings.mjs";
+import readSettings, { writeSettings } from "../src/settings.mjs";
 import { createMemoryFs } from "../test-fixtures/unit/memory-fs.mjs";
 import { mockNodeFs } from "../test-fixtures/unit/mock-node-fs.mjs";
 
@@ -47,7 +47,9 @@ test("settings reads rethrow filesystem errors", () => {
 test("settings helpers use the default filesystem adapter", async () => {
   await jest.resetModules();
   const fsImpl = mockNodeFs(jest);
-  const { readSettings, writeSettings } = await import("../src/settings.mjs");
+  const settingsModule = await import("../src/settings.mjs");
+  const readSettings = settingsModule.default;
+  const { writeSettings } = settingsModule;
   expect(readSettings("/mock-home")).toEqual({});
   writeSettings({ pager: "less" }, "/mock-home");
   expect(fsImpl.existsSync).toHaveBeenCalled();

@@ -1,4 +1,4 @@
-export async function flushTerminalPager(lines, pager, spawnImpl) {
+export default async function flushTerminalPager(lines, pager, spawnImpl) {
   if (!pager || lines.length === 0) return;
   await new Promise((resolve, reject) => {
     const child = spawnImpl(pager, [], { stdio: ["pipe", "inherit", "inherit"] });

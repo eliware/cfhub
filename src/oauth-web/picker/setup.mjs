@@ -1,4 +1,4 @@
-export function createPickerSetup(documentRef, windowRef) {
+export default function createPickerSetup(documentRef, windowRef) {
   const { categories, modules, requiredScopes = [] } = windowRef.CFHUB_SCOPE_MODEL;
   const quickSetup = documentRef.querySelector(".quick-setup");
   if (windowRef.matchMedia("(max-width: 600px)").matches) quickSetup.open = false;

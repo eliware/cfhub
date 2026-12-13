@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { saveOAuthLogin } from "../../../../src/handlers/auth/oauth/login.mjs";
+import saveOAuthLogin from "../../../../src/handlers/auth/oauth/login.mjs";
 
 const originalEnv = {
   scopes: process.env.CFHUB_OAUTH_SCOPES,

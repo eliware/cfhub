@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { mutateRulesets } from "../../../src/handlers/rulesets/mutate.mjs";
+import mutateRulesets from "../../../src/handlers/rulesets/mutate.mjs";
 
 const input = (overrides = {}) => ({
   action: "create",
