@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { renderShellCompletions } from "../src/cli/reference/completions.mjs";
-import { renderCommandReference } from "../src/cli/reference/markdown.mjs";
+import renderShellCompletions from "../src/cli/reference/completions.mjs";
+import renderCommandReference from "../src/cli/reference/markdown.mjs";
 
 const checkOnly = process.argv.includes("--check");
 const outputs = {
