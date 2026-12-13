@@ -4,12 +4,10 @@
 
 ### Changed
 
-- Updated package metadata to the approved description and keywords, and matched the README description.
-- Removed obsolete Operations guidance from the README and repository instructions.
-- Migrated implementation modules to one default export and added matching focused tests.
-- Updated package dependencies and development metadata for Eliware Test 19.
-- Aligned the repository ID and OAuth preview port with 2040 across code, tests, and documentation.
-- Kept `.env.example` files trackable while ignoring other environment files.
+- Updated the package description and keywords to the approved metadata.
+- Changed the OAuth callback port range from 1120 through 1124 to 2040 through 2044 and set the preview port to 2040.
+- Set custom OAuth clients to accept callback ports 2040 through 2044.
+- Removed the obsolete Operations section from the README.
 
 ## 15.1.0 — 2026-11-05
 

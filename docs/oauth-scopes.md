@@ -8,10 +8,10 @@ If you use your own OAuth client, add these callback addresses to it:
 
 ```text
 http://127.0.0.1:2040/oauth/callback
-http://127.0.0.1:1121/oauth/callback
-http://127.0.0.1:1122/oauth/callback
-http://127.0.0.1:1123/oauth/callback
-http://127.0.0.1:1124/oauth/callback
+http://127.0.0.1:2041/oauth/callback
+http://127.0.0.1:2042/oauth/callback
+http://127.0.0.1:2043/oauth/callback
+http://127.0.0.1:2044/oauth/callback
 ```
 
 cfhub tries these TCP ports in order. The callback path is `/oauth/callback`.

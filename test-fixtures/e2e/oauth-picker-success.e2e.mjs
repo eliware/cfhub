@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { outputDir, startOAuthSession } from "./oauth-session.mjs";
 
 const { browser, login, previewUrl, page } = await startOAuthSession([
-  2040, 1121, 1122, 1123, 1124,
+  2040, 2041, 2042, 2043, 2044,
 ]);
 try {
   for (const [name, viewport] of [

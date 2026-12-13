@@ -16,7 +16,7 @@ const fetchImpl = async () => ({
 const login = loginOAuth({
   clientId: "preview-client",
   scopePicker: true,
-  ports: [2040, 1121, 1122, 1123, 1124],
+  ports: [2040, 2041, 2042, 2043, 2044],
   open: () => {},
   print: (value) => printed.push(value),
   fetchImpl,
