@@ -66,10 +66,15 @@ Compare the current DNS records with a JSON file:
 cfhub dns-records diff --zone-id <zone_id> --file dns-records.json
 ```
 
+The diff reads every DNS page. It compares the record type, name, content, TTL, proxy status, MX preference, and structured data.
+Records missing from the file appear in the removal list.
+
 Inspect the diff before you apply it:
 
 ```sh
 cfhub dns-records apply --zone-id <zone_id> --file dns-records.json --force
 ```
+
+The command creates records before it removes records. If a request fails, inspect the zone before you retry.
 
 The `--force` flag confirms destructive actions. Use `--dry-run` when the action supports a preview.

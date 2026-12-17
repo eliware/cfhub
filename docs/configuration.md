@@ -43,6 +43,9 @@ Set `CLOUDFLARE_PROFILE` to select a profile for one shell session. Without that
 
 Run `cfhub oauth login --profile work` to save OAuth access to a profile. Run `cfhub oauth status` to check OAuth access.
 
+If an OAuth refresh fails, cfhub keeps the saved profile and reports the error. Retry after checking the connection.
+If cfhub cannot save refreshed credentials, sign in again.
+
 ## Storage paths
 
 Set `CFHUB_CONFIG_DIR` to change the configuration folder. If it is unset, cfhub uses `$XDG_CONFIG_HOME/cfhub` when `XDG_CONFIG_HOME` is set. If both values are unset, cfhub uses `~/.config/cfhub`.

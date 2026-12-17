@@ -4,11 +4,13 @@
 
 ### Changed
 
-- Updated shared dependencies and scoped the test harness dependency overrides.
-- Reject invalid force and dry-run values. Require a true force value for confirmation.
-- Preserve saved OAuth profiles when token refresh fails and report credential storage failures.
-- Read all DNS record pages before calculating or applying a DNS diff.
-- Include MX preference and structured DNS data in DNS diffs.
+- Require true values for explicit force confirmation and reject invalid force or dry-run values.
+
+### Fixed
+
+- Preserve saved OAuth profiles when refresh fails and report failures to save refreshed credentials.
+- Read every DNS page before calculating a diff.
+- Compare MX preference and structured DNS data when calculating a diff.
 
 ## 19.0.0 — 2026-12-13
 
