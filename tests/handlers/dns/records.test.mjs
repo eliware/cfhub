@@ -78,9 +78,12 @@ test("routes get actions to the DNS record getter", async () => {
 test("delegates diff and apply actions", async () => {
   const list = jest.fn().mockResolvedValue({ result: [] });
   const toJsonOutput = jest.fn();
-  const cf = { get: jest.fn(), post: jest.fn() };
+  const cf = {
+    get: jest.fn().mockResolvedValue({ result: [], result_info: { total_pages: 1 } }),
+    post: jest.fn(),
+  };
   await handleDnsRecords(context({ action: "diff", body: [], cf, toJsonOutput }));
-  expect(cf.get).toHaveBeenCalledWith("/zones/zone-1/dns_records", undefined);
+  expect(cf.get).toHaveBeenCalledWith("/zones/zone-1/dns_records?page=1&per_page=100", undefined);
   await handleDnsRecords(
     context({
       action: "apply",

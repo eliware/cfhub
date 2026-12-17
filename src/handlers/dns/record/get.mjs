@@ -1,5 +1,5 @@
-import requireValue from "../argument-validation.mjs";
-import { displayDnsRecord } from "./read.mjs";
+import requireValue from "../../argument-validation.mjs";
+import { displayDnsRecord } from "../read.mjs";
 export default async function getDnsRecord({
   cf,
   zoneId,

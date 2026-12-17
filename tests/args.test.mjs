@@ -27,3 +27,10 @@ test("captures flag values and bare flags", () => {
     opts: { "account-id": "acct1", force: true },
   });
 });
+
+test("does not treat explicit false as force confirmation", () => {
+  expect(parseArgs(["zones", "delete", "--force=false"]).opts.force).toBe(false);
+  expect(parseArgs(["zones", "delete", "--force", "true"]).opts.force).toBe(true);
+  expect(() => parseArgs(["zones", "delete", "--force=invalid"])).toThrow();
+  expect(() => parseArgs(["zones", "delete", "--dry-run=invalid"])).toThrow();
+});

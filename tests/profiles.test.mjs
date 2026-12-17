@@ -75,12 +75,12 @@ test("profile application preserves explicit environment values", async () => {
   });
 });
 
-test("profile application removes profiles when OAuth refresh fails", async () => {
+test("profile application preserves profiles when OAuth refresh fails", async () => {
   const home = "/tmp/cfhub-home/profile-oauth";
   writeProfiles({ active: "work", profiles: { work: {} } }, home);
   const credential = { oauthRefreshToken: "refresh", oauthAccessToken: "old", expiresAt: 100 };
   const readCredential = jest.fn().mockResolvedValue(credential);
-  const writeCredential = jest.fn();
+  const writeCredential = jest.fn().mockResolvedValue(true);
   const refreshOAuth = jest
     .fn()
     .mockResolvedValue({ accessToken: "new", refreshToken: "next", expiresAt: 9999 });
@@ -95,19 +95,26 @@ test("profile application removes profiles when OAuth refresh fails", async () =
   expect(writeCredential).toHaveBeenCalled();
   const failing = { ...credential };
   const fallbackEnv = {};
-  await applyActiveProfile(fallbackEnv, home, fs, {
-    readCredential: jest.fn().mockResolvedValue(failing),
-    refreshOAuth: jest.fn().mockRejectedValue(new Error("expired")),
-    now: () => 0,
-  });
+  await expect(
+    applyActiveProfile(fallbackEnv, home, fs, {
+      readCredential: jest.fn().mockResolvedValue(failing),
+      refreshOAuth: jest.fn().mockRejectedValue(new Error("offline")),
+      now: () => 0,
+    }),
+  ).rejects.toThrow("Could not refresh OAuth credentials");
   expect(fallbackEnv.CLOUDFLARE_API_TOKEN).toBeUndefined();
   writeProfiles({ active: "other", profiles: { work: {}, other: {} } }, home);
-  await applyActiveProfile({ CLOUDFLARE_PROFILE: "work" }, home, fs, {
-    readCredential: jest.fn().mockResolvedValue(failing),
-    deleteCredential: jest.fn(),
-    refreshOAuth: jest.fn().mockRejectedValue(new Error("expired")),
-    now: () => 0,
-  });
+  const deleteCredential = jest.fn();
+  await expect(
+    applyActiveProfile({ CLOUDFLARE_PROFILE: "work" }, home, fs, {
+      readCredential: jest.fn().mockResolvedValue(failing),
+      deleteCredential,
+      refreshOAuth: jest.fn().mockRejectedValue(new Error("offline")),
+      now: () => 0,
+    }),
+  ).rejects.toThrow("Could not refresh OAuth credentials");
+  expect(deleteCredential).not.toHaveBeenCalled();
+  expect(readProfiles(home).profiles.work).toEqual({});
   expect(readProfiles(home).active).toBe("other");
 });
 

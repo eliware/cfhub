@@ -34,6 +34,8 @@ Add `--dry-run` to preview a supported write. A preview does not apply the chang
 
 Add `--force` to confirm a destructive action. Commands refuse supported destructive actions without this flag. Inspect the target and request before you confirm. The flag does not grant missing Cloudflare permissions.
 
+Use `--force=false` to withhold confirmation. The `--force` and `--dry-run` options accept only `true` or `false` as explicit values.
+
 ## Use the API command
 
 `cfhub api` accepts relative Cloudflare API paths. It uses `GET` by default. Set `--method` to `GET`, `POST`, `PUT`, `PATCH`, or `DELETE`.

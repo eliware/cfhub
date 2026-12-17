@@ -24,18 +24,19 @@ export default async function resolveCredentialLifecycle({
 
   let activeCredential = credential;
   if (credential?.oauthRefreshToken && expired) {
+    let refreshed;
     try {
-      const refreshed = await refreshOAuth({ refreshToken: credential.oauthRefreshToken });
-      activeCredential = {
-        ...refreshed,
-        oauthAccessToken: refreshed.accessToken,
-        oauthRefreshToken: refreshed.refreshToken,
-      };
-      await writeCredential(profileName, { ...credential, ...activeCredential });
+      refreshed = await refreshOAuth({ refreshToken: credential.oauthRefreshToken });
     } catch {
-      await removeExpired(profileName, homeDir, fsImpl, deleteCredential);
-      return null;
+      throw new Error("Could not refresh OAuth credentials. The saved profile remains available.");
     }
+    activeCredential = {
+      ...refreshed,
+      oauthAccessToken: refreshed.accessToken,
+      oauthRefreshToken: refreshed.refreshToken,
+    };
+    if (!(await writeCredential(profileName, { ...credential, ...activeCredential })))
+      throw new Error("Could not save refreshed OAuth credentials. Sign in again.");
   }
 
   return { credential, activeCredential };

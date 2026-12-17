@@ -1,10 +1,11 @@
 import { getZoneId, getId } from "../identifiers.mjs";
 import requireValue from "../argument-validation.mjs";
 import displayDnsRecords from "./read.mjs";
-import getDnsRecord from "./record-get.mjs";
+import getDnsRecord from "./record/get.mjs";
 import handleDnsDiff from "./diff.mjs";
 import writeDnsRecord from "./mutation/write.mjs";
 import deleteDnsRecord from "./mutation/delete.mjs";
+import readAllDnsRecords from "./read-all.mjs";
 export default async function handleDnsRecords({
   cf,
   action,
@@ -41,7 +42,7 @@ export default async function handleDnsRecords({
       toJsonOutput,
       fail,
       cf,
-      listRecords,
+      listRecords: () => readAllDnsRecords(cf, zoneId),
     });
 
   if (action === "get")

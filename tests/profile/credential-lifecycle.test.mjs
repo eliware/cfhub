@@ -7,7 +7,7 @@ const lifecycle = (overrides = {}) => ({
   credential: { oauthAccessToken: "access", expiresAt: 200_000 },
   homeDir: "/home",
   fsImpl: {},
-  writeCredential: jest.fn(),
+  writeCredential: jest.fn().mockResolvedValue(true),
   deleteCredential: jest.fn(),
   refreshOAuth: jest.fn(),
   now: () => 100_000,
@@ -95,16 +95,26 @@ test("refreshes credentials inside the expiry buffer and persists the replacemen
   expect(options.removeExpired).not.toHaveBeenCalled();
 });
 
-test("removes an expired OAuth profile when refresh fails", async () => {
+test("preserves the saved profile when refresh fails", async () => {
   const options = lifecycle({
     credential: { oauthAccessToken: "old", oauthRefreshToken: "expired", expiresAt: 160_000 },
     refreshOAuth: jest.fn().mockRejectedValue(new Error("expired")),
   });
-  await expect(resolveCredentialLifecycle(options)).resolves.toBeNull();
-  expect(options.removeExpired).toHaveBeenCalledWith(
-    "work",
-    "/home",
-    options.fsImpl,
-    options.deleteCredential,
+  await expect(resolveCredentialLifecycle(options)).rejects.toThrow(
+    "Could not refresh OAuth credentials",
   );
+  expect(options.removeExpired).not.toHaveBeenCalled();
+  expect(options.writeCredential).not.toHaveBeenCalled();
+});
+
+test("reports when refreshed credentials cannot be saved", async () => {
+  const options = lifecycle({
+    credential: { oauthAccessToken: "old", oauthRefreshToken: "refresh", expiresAt: 160_000 },
+    refreshOAuth: jest.fn().mockResolvedValue({ accessToken: "new", refreshToken: "next" }),
+    writeCredential: jest.fn().mockResolvedValue(false),
+  });
+  await expect(resolveCredentialLifecycle(options)).rejects.toThrow(
+    "Could not save refreshed OAuth credentials",
+  );
+  expect(options.removeExpired).not.toHaveBeenCalled();
 });

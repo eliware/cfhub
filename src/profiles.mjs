@@ -44,5 +44,5 @@ export default async function applyActiveProfile(
   if (!credentials) return null;
   const values = { ...profile, ...credentials.activeCredential };
   applyProfileEnvironment(values, env);
-  return { ...profile, ...credentials.credential };
+  return { ...profile, ...credentials.activeCredential };
 }

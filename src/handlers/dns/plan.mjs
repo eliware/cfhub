@@ -1,11 +1,4 @@
-const recordKey = (record) =>
-  JSON.stringify({
-    type: record.type,
-    name: record.name,
-    content: record.content,
-    ttl: record.ttl,
-    proxied: record.proxied,
-  });
+import recordKey from "./record/key.mjs";
 export default function buildDnsPlan(zoneId, desired, current) {
   const desiredCounts = new Map();
   for (const record of desired) {
