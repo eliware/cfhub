@@ -3,14 +3,8 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import extensionRoot from "../extensions.mjs";
 import importExtensionModule from "./import-module.mjs";
-function isSafeExtensionName(name) {
-  return typeof name === "string" && ![".", ".."].includes(name) && !/[\\/]/.test(name);
-}
-function isSafeExtensionCommandPath(commandPath) {
-  if (typeof commandPath !== "string" || !commandPath.trim() || path.isAbsolute(commandPath))
-    return false;
-  return !commandPath.replaceAll("\\", "/").split("/").includes("..");
-}
+import isSafeExtensionName from "./path-policy/name.mjs";
+import isSafeExtensionCommandPath from "./path-policy/command.mjs";
 export default async function loadExtensionCommand(
   manifest,
   command,

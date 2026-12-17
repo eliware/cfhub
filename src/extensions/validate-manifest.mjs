@@ -1,12 +1,5 @@
-import path from "node:path";
-function isSafeExtensionName(name) {
-  return typeof name === "string" && ![".", ".."].includes(name) && !/[\\/]/.test(name);
-}
-function isSafeExtensionCommandPath(commandPath) {
-  if (typeof commandPath !== "string" || !commandPath.trim() || path.isAbsolute(commandPath))
-    return false;
-  return !commandPath.replaceAll("\\", "/").split("/").includes("..");
-}
+import isSafeExtensionName from "./path-policy/name.mjs";
+import isSafeExtensionCommandPath from "./path-policy/command.mjs";
 export default function validateExtensionManifest(manifest, name) {
   return Boolean(
     manifest?.name &&
