@@ -26,6 +26,8 @@ Set the `pager` option to a command or to `never`. Pass `--no-pager` to disable 
 
 Set `width` to a number of columns. Pass `--width` to override this option. Add `--quiet` to suppress standard output. Add `--verbose` to include diagnostic details.
 
+The `--quiet` option also suppresses JSON and template output. Errors appear on the error stream.
+
 ## Preview writes
 
 Add `--dry-run` to preview a supported write. A preview does not apply the change. Check the output before you run the command without `--dry-run`.
