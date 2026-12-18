@@ -1,9 +1,5 @@
 import * as fs from "node:fs";
-import configRoot from "./config.mjs";
-
-function settingsPath(homeDir) {
-  return `${configRoot(homeDir)}/config.json`;
-}
+import settingsPath from "./settings/path.mjs";
 export default function readSettings(homeDir, fsImpl = fs) {
   const path = settingsPath(homeDir);
   if (typeof fsImpl.existsSync !== "function" || !fsImpl.existsSync(path)) return {};
