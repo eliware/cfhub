@@ -1,6 +1,6 @@
 {
   "name": "@eliware/cfhub",
-  "version": "19.2.0",
+  "version": "20.1.0",
   "type": "module",
   "description": "Command-line tool for managing Cloudflare resources with profiles, OAuth, and guarded writes.",
   "keywords": [
@@ -62,14 +62,14 @@
     "node": ">=26"
   },
   "dependencies": {
-    "@eliware/common": "^19.2.0",
+    "@eliware/common": "^20.1.0",
     "cloudflare": "^7.5.0",
     "fastify": "^5.12.10",
     "lighthouse": "^13.9.0",
     "puppeteer": "^26.2.0"
   },
   "devDependencies": {
-    "@eliware/test": "^19.2.0",
+    "@eliware/test": "^20.1.0",
     "chrome-launcher": "^1.2.3",
     "css-loader": "^7.1.5",
     "css-minimizer-webpack-plugin": "^8.0.0",
