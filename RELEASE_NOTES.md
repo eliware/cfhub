@@ -6,6 +6,10 @@
 
 - Updated the shared runtime dependency to 20.1.0.
 
+### Fixed
+
+- Respect `--quiet` for JSON and template output.
+
 ## 19.2.0 — 2026-12-16
 
 ### Changed

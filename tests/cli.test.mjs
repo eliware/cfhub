@@ -48,6 +48,15 @@ jest.unstable_mockModule("../src/cli/dispatch.mjs", () => ({
 
 const run = (await import("../src/cli.mjs")).default;
 
+test("routes JSON and template output through the command printer", async () => {
+  const commandPrinter = { log: jest.fn(), error: jest.fn() };
+  configure({ output: { handled: false, outputJson: true, terminal: {}, commandPrinter } });
+  await run();
+  expect(createCommandContext).toHaveBeenCalledWith(
+    expect.objectContaining({ log: commandPrinter.log }),
+  );
+});
+
 function configure({ argv = ["zones", "list"], local = false, resolution, authorization, output }) {
   const printer = { log: jest.fn(), error: jest.fn() };
   const dependencies = {

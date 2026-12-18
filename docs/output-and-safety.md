@@ -7,7 +7,7 @@ cfhub prints readable text by default. Add `--json` or `--output json` to print 
 Add `--json` or `--output json` to print JSON. Use `--jq` to select JSON fields:
 
 ```sh
-cfhub zones list --json --jq '.result[].name'
+cfhub zones list --json --jq '.name'
 ```
 
 Use `--template` to format JSON data with field placeholders:

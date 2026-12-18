@@ -8,3 +8,7 @@ test("selects nested values and array properties", () => {
   expect(selectJson(value, ".missing[]")).toEqual([]);
   expect(selectJson(value, ".")).toBe(value);
 });
+
+test("selects names from the zone list array", () => {
+  expect(selectJson([{ name: "example.test" }], ".name")).toEqual(["example.test"]);
+});

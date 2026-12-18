@@ -72,7 +72,7 @@ export default async function run(options = {}) {
     outputJson,
     printer: commandPrinter,
     env,
-    log: printer.log,
+    log: commandPrinter.log,
     exit,
   });
   return dispatchCommand({
