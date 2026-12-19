@@ -17,6 +17,27 @@ function runUpgrade(options) {
   return upgradeExtension({ ...options, fsImpl });
 }
 
+test.each([
+  "{}",
+  JSON.stringify({ name: "other", version: "1", commands: {} }),
+  JSON.stringify({ name: "demo", version: "1", commands: { run: "missing.mjs" } }),
+])("preserves an invalid installed extension", (installed) => {
+  const fail = jest.fn();
+  const fsImpl = {
+    readFileSync: (file) =>
+      file.startsWith("/source/")
+        ? JSON.stringify({ name: "demo", version: "2", commands: {} })
+        : installed,
+    lstatSync: () => ({ isSymbolicLink: () => false }),
+    mkdirSync: jest.fn(),
+    existsSync: () => true,
+    renameSync: jest.fn(),
+  };
+  runUpgrade({ opts: { path: "/source" }, printer: {}, fail, fsImpl, homeDir: "/home" });
+  expect(fail).toHaveBeenCalled();
+  expect(fsImpl.renameSync).not.toHaveBeenCalled();
+});
+
 test("upgrade replaces an existing extension", () => {
   let tempNumber = 0;
   const fsImpl = {

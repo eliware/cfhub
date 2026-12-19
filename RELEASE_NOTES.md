@@ -7,6 +7,14 @@
 - Updated shared dependencies to 21.0.0.
 - Updated CSS tooling dependencies to address audit findings.
 
+### Fixed
+
+- Check OAuth scopes for API requests and read every inventory and audit page.
+- Preserve distinct certificate pack statuses for each host.
+- Reject unsafe API paths, account IDs, and extension links.
+- Respect quiet mode for version output.
+- Open the OAuth browser without a shell on Windows.
+
 ## 20.1.0 — 2026-12-17
 
 ### Changed

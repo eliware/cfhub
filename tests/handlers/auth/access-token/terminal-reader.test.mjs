@@ -10,6 +10,18 @@ function terminalInput() {
   return input;
 }
 
+test("removes the listener if raw mode cannot start", async () => {
+  const input = terminalInput();
+  input.setRawMode.mockImplementation(() => {
+    throw new Error("raw mode failed");
+  });
+  await expect(readHiddenTerminalInput(input, { write: jest.fn() })).rejects.toThrow(
+    "raw mode failed",
+  );
+  expect(input.listenerCount("data")).toBe(0);
+  expect(input.pause).toHaveBeenCalled();
+});
+
 test("sets up and cleans up terminal mode after input", async () => {
   const input = terminalInput();
   const output = { write: jest.fn() };

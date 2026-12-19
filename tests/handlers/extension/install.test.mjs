@@ -42,9 +42,10 @@ test("validates and installs an extension directory", () => {
   expect(fsImpl.cpSync).toHaveBeenCalledWith("/source", expect.stringContaining("demo"), {
     recursive: true,
   });
-  expect(fsImpl.renameSync).toHaveBeenCalledWith(
+  expect(fsImpl.cpSync).toHaveBeenCalledWith(
     expect.stringContaining("demo"),
     expect.stringContaining("demo"),
+    { recursive: true, force: false, errorOnExist: true },
   );
   expect(printer.log).toHaveBeenCalledWith("Installed extension demo");
   expect(printer.error).toHaveBeenCalledWith(

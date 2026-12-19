@@ -2,12 +2,17 @@ import { jest } from "@jest/globals";
 import path from "node:path";
 import extensionRoot, {
   discoverExtensions,
-  loadExtensionCommand,
+  loadExtensionCommand as loadExtensionCommandImpl,
   readExtensionManifest,
   validateExtensionManifest,
 } from "../src/extensions.mjs";
 import { createMemoryFs } from "../test-fixtures/unit/memory-fs.mjs";
 import { mockNodeFs } from "../test-fixtures/unit/mock-node-fs.mjs";
+
+function loadExtensionCommand(manifest, command, home, loader) {
+  const fsImpl = { lstatSync: () => ({ isSymbolicLink: () => false, isDirectory: () => false }) };
+  return loadExtensionCommandImpl(manifest, command, home, loader, fsImpl);
+}
 
 test("validates extension manifest fields and optional name", () => {
   const manifest = { name: "hello", version: "1.0.0", commands: {} };

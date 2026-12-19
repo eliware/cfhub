@@ -1,6 +1,18 @@
 import { jest } from "@jest/globals";
 import showAccountTokenStatus from "../../../../../src/handlers/auth/status/account/token.mjs";
 
+test("rejects account IDs with path characters", async () => {
+  const cf = { get: jest.fn() };
+  await expect(
+    showAccountTokenStatus({
+      opts: { "account-id": "../user" },
+      data: { profiles: {} },
+      cf,
+    }),
+  ).rejects.toThrow("Account ID contains invalid path characters");
+  expect(cf.get).not.toHaveBeenCalled();
+});
+
 test("account token status returns account details", async () => {
   const cf = { get: jest.fn().mockResolvedValue({ result: [{ id: "a" }] }) };
   const toJsonOutput = jest.fn();

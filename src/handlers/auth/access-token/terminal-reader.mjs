@@ -22,7 +22,13 @@ export default function readHiddenTerminalInput(input, output, interrupt) {
       }
     };
     input.on("data", onData);
-    input.setRawMode(true);
+    try {
+      input.setRawMode(true);
+    } catch (error) {
+      input.removeListener("data", onData);
+      input.pause();
+      throw error;
+    }
     input.resume();
   });
 }

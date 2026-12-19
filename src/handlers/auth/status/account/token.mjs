@@ -16,6 +16,8 @@ export default async function showAccountTokenStatus({
     profile: statusProfile,
     environmentAccountId,
   });
+  if (accountId && !/^[A-Za-z0-9_-]+$/.test(accountId))
+    throw new Error("Account ID contains invalid path characters");
   const accounts = await cf.get(accountId ? `/accounts/${accountId}` : "/accounts");
   const status = createAccountTokenStatus({ statusProfile, accountId, accounts });
   return outputJson

@@ -83,6 +83,15 @@ npm test
 
 Run `npm run test:e2e:web` for OAuth browser checks. Read [Web preview](docs/web-preview.md) for browser setup, ports, and output files.
 
+Run `npm run lint`, `npm run audit`, and `npm run format:check` for individual checks.
+
+Run `npm run format` to format files. Run `npm run build` to build the web assets.
+
+Run `npm run pack` to check the package. Run `npm run test:live` for a dry live check.
+
+The `test:live:wet` script makes live requests that can change Cloudflare resources.
+Read the web preview guide for screenshots and Lighthouse checks.
+
 ## Troubleshooting
 
 Read [Setup and first use](docs/getting-started.md) when login fails. Check that the token has the required Cloudflare permissions when a request fails.

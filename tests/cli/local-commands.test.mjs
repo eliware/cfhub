@@ -16,6 +16,14 @@ test("handles version and help commands", () => {
   expect(printer.log).toHaveBeenCalled();
 });
 
+test("suppresses version output in quiet mode", () => {
+  const printer = { log: jest.fn() };
+  expect(handleLocalCommand(context([], { version: true, quiet: true }, printer)).handled).toBe(
+    true,
+  );
+  expect(printer.log).not.toHaveBeenCalled();
+});
+
 test("routes alias and config commands", () => {
   const printer = { log: jest.fn(), error: jest.fn() };
   const fsImpl = { existsSync: () => true, readFileSync: () => JSON.stringify({ foo: "bar" }) };
