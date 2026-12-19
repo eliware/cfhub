@@ -12,9 +12,12 @@ test("inventory export combines account zones, DNS, and SSL", async () => {
       dns: { records: { list: jest.fn().mockResolvedValue({ result: [{ name: "www" }] }) } },
       get: jest.fn((path) =>
         path.startsWith("/zones?")
-          ? { result: [{ id: "z1", name: "example.com", status: "active" }] }
+          ? {
+              result: [{ id: "z1", name: "example.com", status: "active" }],
+              result_info: { total_pages: 1 },
+            }
           : path.includes("dns_records")
-            ? { result: [{ name: "www" }] }
+            ? { result: [{ name: "www" }], result_info: { total_pages: 1 } }
             : { value: "full" },
       ),
     },
@@ -48,7 +51,7 @@ test("inventory export combines account zones, DNS, and SSL", async () => {
     cf: {
       ...ctx.cf,
       get: jest.fn((path) =>
-        path.startsWith("/zones?") ? {} : path.includes("dns_records") ? {} : { value: "full" },
+        path.startsWith("/zones?") ? { result: [], result_info: { total_pages: 1 } } : {},
       ),
       zones: { list: jest.fn().mockResolvedValue({}) },
     },
@@ -65,16 +68,15 @@ test("inventory export combines account zones, DNS, and SSL", async () => {
     cf: {
       ...ctx.cf,
       get: jest.fn((path) =>
-        path.startsWith("/zones?") ? { result: [{ id: "z1", name: "example.com" }] } : {},
+        path.startsWith("/zones?")
+          ? { result: [{ id: "z1", name: "example.com" }], result_info: { total_pages: 1 } }
+          : {},
       ),
       zones: { list: jest.fn().mockResolvedValue({ result: [{ id: "z1", name: "example.com" }] }) },
       dns: { records: { list: jest.fn().mockResolvedValue({}) } },
     },
   };
-  await handleInventory(scalar);
-  expect(scalar.toJsonOutput).toHaveBeenCalledWith(
-    expect.objectContaining({ zones: [expect.objectContaining({ records: [] })] }),
-  );
+  await expect(handleInventory(scalar)).rejects.toThrow("does not support pagination");
 });
 
 test("inventory export uses generic zone and DNS clients", async () => {
@@ -101,4 +103,17 @@ test("inventory export uses generic zone and DNS clients", async () => {
     accountId: "account-2",
     zones: [{ id: "z2", name: "site.test", status: undefined, records: [], ssl: { value: "ssl" } }],
   });
+});
+
+test("handles an empty SDK zone response", async () => {
+  const toJsonOutput = jest.fn();
+  await handleInventory({
+    cf: { zones: { list: jest.fn().mockResolvedValue({}) } },
+    action: "export",
+    opts: { "account-id": "account" },
+    outputJson: true,
+    toJsonOutput,
+    fail: jest.fn(),
+  });
+  expect(toJsonOutput).toHaveBeenCalledWith({ accountId: "account", zones: [] });
 });

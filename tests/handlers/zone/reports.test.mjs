@@ -16,14 +16,20 @@ const context = (overrides = {}) => ({
 
 test("audits zone, SSL, and DNS data through direct endpoints", async () => {
   const toJsonOutput = jest.fn();
-  const cf = { get: jest.fn().mockResolvedValue({ result: [{ id: "r" }] }) };
+  const cf = {
+    get: jest.fn().mockResolvedValue({ result: [{ id: "r" }], result_info: { total_pages: 1 } }),
+  };
   await handleZoneReport(context({ cf, toJsonOutput }));
   expect(cf.get).toHaveBeenNthCalledWith(1, "/zones/zone", undefined);
   expect(cf.get).toHaveBeenNthCalledWith(2, "/zones/zone/settings/ssl", undefined);
-  expect(cf.get).toHaveBeenNthCalledWith(3, "/zones/zone/dns_records", undefined);
+  expect(cf.get).toHaveBeenNthCalledWith(
+    3,
+    "/zones/zone/dns_records?page=1&per_page=100",
+    undefined,
+  );
   expect(toJsonOutput).toHaveBeenCalledWith({
-    zone: { result: [{ id: "r" }] },
-    ssl: { result: [{ id: "r" }] },
+    zone: { result: [{ id: "r" }], result_info: { total_pages: 1 } },
+    ssl: { result: [{ id: "r" }], result_info: { total_pages: 1 } },
     dns: [{ id: "r" }],
   });
 });

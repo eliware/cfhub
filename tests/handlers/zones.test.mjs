@@ -76,7 +76,7 @@ test("zone reads use the injected profile environment", async () => {
 });
 
 test("zone report actions stay connected to their report handler", async () => {
-  const cf = { get: jest.fn().mockResolvedValue({ result: [] }) };
+  const cf = { get: jest.fn().mockResolvedValue({ result: [], result_info: { total_pages: 1 } }) };
   const fail = jest.fn();
   const toJsonOutput = jest.fn();
   for (const action of ["audit", "security"])

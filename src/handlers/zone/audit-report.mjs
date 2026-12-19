@@ -7,8 +7,9 @@ export default async function buildZoneAuditReport(cf, zoneId) {
       ? cf.get(`/zones/${zoneId}/settings/ssl`, undefined)
       : cf.zones.settings.get(zoneId, "ssl"),
     typeof cf.get === "function"
-      ? cf.get(`/zones/${zoneId}/dns_records`, undefined)
+      ? readAllDnsRecords(cf, zoneId)
       : cf.dns.records.list({ zone_id: zoneId }),
   ]);
   return { zone, ssl, dns: Array.isArray(dns?.result) ? dns.result : dns };
 }
+import readAllDnsRecords from "../dns/read-all.mjs";

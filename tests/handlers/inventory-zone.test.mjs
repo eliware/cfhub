@@ -2,7 +2,11 @@ import { jest } from "@jest/globals";
 import collectZoneInventory from "../../src/handlers/inventory-zone.mjs";
 
 test("collects records and SSL through direct API calls", async () => {
-  const cf = { get: jest.fn().mockResolvedValue({ result: [{ id: "record" }] }) };
+  const cf = {
+    get: jest
+      .fn()
+      .mockResolvedValue({ result: [{ id: "record" }], result_info: { total_pages: 1 } }),
+  };
   await expect(
     collectZoneInventory(cf, { id: "zone", name: "example.com", status: "active" }),
   ).resolves.toEqual({
@@ -10,14 +14,20 @@ test("collects records and SSL through direct API calls", async () => {
     name: "example.com",
     status: "active",
     records: [{ id: "record" }],
-    ssl: { result: [{ id: "record" }] },
+    ssl: { result: [{ id: "record" }], result_info: { total_pages: 1 } },
   });
   expect(cf.get).toHaveBeenCalledTimes(2);
 });
 
 test("collects records and SSL through SDK methods", async () => {
   const cf = {
-    dns: { records: { list: jest.fn().mockResolvedValue({ result: [{ id: "record" }] }) } },
+    dns: {
+      records: {
+        list: jest
+          .fn()
+          .mockResolvedValue({ result: [{ id: "record" }], result_info: { total_pages: 1 } }),
+      },
+    },
     zones: { settings: { get: jest.fn().mockResolvedValue({ value: "strict" }) } },
   };
   await expect(collectZoneInventory(cf, { id: "zone" })).resolves.toMatchObject({

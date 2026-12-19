@@ -11,6 +11,9 @@ test("rejects invalid paths, methods, bodies, and unsafe deletes", () => {
   for (const [action, opts, body] of [
     ["", {}, null],
     ["https://example.test", {}, null],
+    ["%2Fuser", {}, null],
+    ["/%2Fuser", {}, null],
+    ["/%5Cuser", {}, null],
     ["zones/../user/tokens", {}, null],
     ["zones/%2e%2e/user/tokens", {}, null],
     ["zones/%252e%252e/user/tokens", {}, null],

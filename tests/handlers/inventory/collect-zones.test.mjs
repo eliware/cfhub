@@ -15,7 +15,11 @@ test("limits concurrent zones and keeps inventory order", async () => {
       return new Promise((resolve) =>
         queueMicrotask(() => {
           active -= 1;
-          resolve(path.endsWith("dns_records") ? { result: [] } : { value: "strict" });
+          resolve(
+            path.includes("dns_records")
+              ? { result: [], result_info: { total_pages: 1 } }
+              : { value: "strict" },
+          );
         }),
       );
     }),

@@ -1,7 +1,7 @@
 export default async function collectZoneInventory(cf, zone) {
   const [records, ssl] = await Promise.all([
     typeof cf.get === "function"
-      ? cf.get(`/zones/${zone.id}/dns_records`, undefined)
+      ? readAllDnsRecords(cf, zone.id)
       : cf.dns.records.list({ zone_id: zone.id }),
     typeof cf.get === "function"
       ? cf.get(`/zones/${zone.id}/settings/ssl`, undefined)
@@ -15,3 +15,4 @@ export default async function collectZoneInventory(cf, zone) {
     ssl,
   };
 }
+import readAllDnsRecords from "./dns/read-all.mjs";

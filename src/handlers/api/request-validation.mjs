@@ -16,6 +16,14 @@ export default function validateApiRequest({ action, opts, body, fail }) {
     return null;
   }
   while (true) {
+    if (
+      decodedAction.startsWith("//") ||
+      (!action.startsWith("/") && decodedAction.startsWith("/")) ||
+      decodedAction.startsWith("/\\")
+    ) {
+      fail("cfhub api accepts only relative API paths");
+      return null;
+    }
     if (decodedAction.split(/[\\/]/).includes("..")) {
       fail("cfhub api path cannot traverse parent directories");
       return null;
