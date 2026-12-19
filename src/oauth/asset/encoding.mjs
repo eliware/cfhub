@@ -15,7 +15,7 @@ export default function encodeAsset(request, body) {
       if (qualities.length > 1) return false;
       if (!qualities.length) return true;
       const value = qualities[0].trim().replace(/^q\s*=\s*/i, "");
-      if (!/^(?:0(?:\.\d+)?|1(?:\.0+)?)$/.test(value)) return false;
+      if (!/^(?:0(?:\.\d{0,3})?|1(?:\.0{0,3})?)$/.test(value)) return false;
       return Number(value) > 0;
     });
   const payload = acceptsGzip ? gzipSync(body) : Buffer.from(body);

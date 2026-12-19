@@ -27,3 +27,13 @@ test("reports only scopes absent from the active OAuth profile", () => {
     [],
   );
 });
+
+test("checks OAuth scopes for recognized API requests", () => {
+  expect(requiredScopes("api", "/zones/id/dns_records", { method: "POST" })).toEqual(["dns.write"]);
+  expect(missingScopes("api", "/zones/id/dns_records", ["dns.read"], { method: "POST" })).toEqual([
+    "dns.write",
+  ]);
+  expect(requiredScopes("api", "/zones/id/purge_cache", { method: "POST", dryRun: true })).toEqual([
+    "cache.read",
+  ]);
+});

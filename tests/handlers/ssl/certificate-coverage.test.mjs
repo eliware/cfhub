@@ -14,14 +14,17 @@ test("projects active certificate pack coverage and removes duplicate hosts", as
   const ctx = base({
     result: [
       { hosts: ["example.com", "example.com"], status: "active", type: "universal" },
-      { hosts: ["example.com"], status: "active", type: "advanced" },
+      { hosts: ["example.com"], status: "pending", type: "advanced" },
     ],
   });
   await showCertificateCoverage(ctx);
   expect(ctx.cf.get).toHaveBeenCalledWith("/zones/z1/ssl/certificate_packs");
   expect(ctx.toJsonOutput).toHaveBeenCalledWith({
-    coverage: [{ host: "example.com", status: "active", type: "advanced" }],
-    complete: true,
+    coverage: [
+      { host: "example.com", status: "active", type: "universal" },
+      { host: "example.com", status: "pending", type: "advanced" },
+    ],
+    complete: false,
   });
 });
 

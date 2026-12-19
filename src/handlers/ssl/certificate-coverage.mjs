@@ -12,7 +12,7 @@ export default async function showCertificateCoverage({
       .flatMap((pack) =>
         (pack.hosts || []).map((host) => ({ host, status: pack.status, type: pack.type })),
       )
-      .map((item) => [item.host, item]),
+      .map((item) => [JSON.stringify([item.host, item.status, item.type]), item]),
   );
   const items = [...coverage.values()];
   const summary = {

@@ -89,7 +89,7 @@ test("blocks API writes when the known token permissions only allow reads", asyn
     action: "/zones/zone-1/dns_records",
     opts: { method: "POST" },
     env: {
-      CFHUB_OAUTH_SCOPES: "zone.read",
+      CFHUB_OAUTH_SCOPES: "dns.write",
       CFHUB_API_PERMISSIONS_KNOWN: "1",
       CFHUB_API_PERMISSIONS: "DNS Read",
     },

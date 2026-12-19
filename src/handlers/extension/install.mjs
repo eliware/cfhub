@@ -18,7 +18,7 @@ export default function installExtension({ opts, printer, fail, fsImpl, homeDir 
     fail("Extension source must not overlap its install destination");
     return;
   }
-  fsImpl.mkdirSync(root, { recursive: true });
+  fsImpl.mkdirSync(root, { recursive: true, mode: 0o700 });
   if (inspectInstalledExtension(destination, fsImpl) !== "missing") {
     fail(`Extension ${manifest.name} is installed. Run the upgrade command.`);
     return;

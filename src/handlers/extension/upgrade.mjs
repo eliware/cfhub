@@ -22,7 +22,7 @@ export default function upgradeExtension({ opts, printer, fail, fsImpl, homeDir 
     fail("Refusing to upgrade a symbolic link");
     return;
   }
-  fsImpl.mkdirSync(root, { recursive: true });
+  fsImpl.mkdirSync(root, { recursive: true, mode: 0o700 });
   if (typeof fsImpl.existsSync !== "function" || !fsImpl.existsSync(destination)) {
     fail(`Extension ${manifest.name} is not installed. Run the install command.`);
     return;

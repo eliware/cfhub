@@ -24,8 +24,8 @@ export default async function authorizeCommand({
   const grantedScopes = env.CFHUB_OAUTH_SCOPES?.split(",")
     .map((scope) => scope.trim())
     .filter(Boolean);
-  const dryRun = opts["dry-run"] === true || opts["dry-run"] === "true";
-  const permissionOptions = { dryRun };
+  const dryRun = opts["dry-run"] === true;
+  const permissionOptions = { dryRun, method: opts.method };
   const missing = managesCredentialAction
     ? []
     : missingScopes(resource, action, grantedScopes, permissionOptions);

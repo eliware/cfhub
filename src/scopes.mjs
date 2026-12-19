@@ -1,4 +1,5 @@
 import catalog from "../data/cloudflare-oauth-modules.json" with { type: "json" };
+import apiRequestScope from "./api-permissions/request-scope.mjs";
 
 const moduleByResource = {
   zones: "zones",
@@ -30,7 +31,11 @@ const moduleByResource = {
 const writeActions = new Set(["apply", "create", "delete", "purge", "revoke", "set", "update"]);
 const modules = new Map(catalog.modules.map((module) => [module.id, module]));
 
-export default function requiredScopes(resource, action, { dryRun = false } = {}) {
+export default function requiredScopes(resource, action, { dryRun = false, method = "GET" } = {}) {
+  if (resource === "api") {
+    const scope = apiRequestScope(action, method, dryRun);
+    return scope ? [scope] : [];
+  }
   const module = modules.get(moduleByResource[resource]);
   if (!module || resource === "api" || resource === "auth") return [];
   if (resource === "cache" && action === "purge") return ["cache.purge"];
