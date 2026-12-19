@@ -50,6 +50,13 @@ This guide lists the actions for each command group. Run `cfhub <command> --help
 
 Pass `--zone-id` for zone commands. Pass `--account-id` for account commands. Pass `--id` when an action needs a resource ID.
 
+The `zones audit` command reads all DNS pages for the selected zone.
+The `inventory export` command reads all zone and DNS pages for the selected account.
+Both commands require access to the Cloudflare resources they read.
+
+The `ssl coverage` command reports each distinct host, status, and certificate pack type.
+Coverage is complete when every reported status is `active`.
+
 Pass JSON with `--data` or load it from a file with `--file`. Read action help before you send a write request.
 
 For `api`, `GET` rejects `--data` and `--file`. `DELETE` requires `--force`, or use `--dry-run` to preview it.

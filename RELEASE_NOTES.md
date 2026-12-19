@@ -14,6 +14,8 @@
 - Reject unsafe API paths, account IDs, and extension links.
 - Respect quiet mode for version output.
 - Open the OAuth browser without a shell on Windows.
+- Preserve saved credentials when the profile file cannot be written.
+- Validate installed extension manifests before upgrades.
 
 ## 20.1.0 — 2026-12-17
 

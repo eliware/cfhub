@@ -38,4 +38,7 @@ Run an installed command by its name. Use command help to see its options. The e
 
 Run `cfhub extension upgrade --path <folder>` to replace an installed extension. Run `cfhub extension remove --name <name> --force` to remove an extension. The new manifest name must match the installed extension.
 
+Before an upgrade, cfhub checks the installed manifest and its command files.
+cfhub rejects symbolic links in extension folders when it loads commands.
+
 Install extensions only from sources that you trust. An extension runs as your user and can access files and credentials that your account can access.
