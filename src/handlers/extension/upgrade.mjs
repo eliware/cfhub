@@ -3,6 +3,7 @@ import extensionDestination from "./destination.mjs";
 import extensionPathsOverlap from "./path-policy.mjs";
 import loadExtensionSource from "./source.mjs";
 import replaceExtension from "./upgrade-transaction.mjs";
+import inspectInstalledExtension from "./installed-check.mjs";
 export default function upgradeExtension({ opts, printer, fail, fsImpl, homeDir }) {
   const loaded = loadExtensionSource({ sourcePath: opts.path, fsImpl, fail });
   if (!loaded) return;
@@ -17,13 +18,9 @@ export default function upgradeExtension({ opts, printer, fail, fsImpl, homeDir 
     fail("Extension source must not overlap its install destination");
     return;
   }
-  try {
-    if (fsImpl.lstatSync(destination).isSymbolicLink()) {
-      fail("Refusing to upgrade a symbolic link");
-      return;
-    }
-  } catch (error) {
-    if (error.code !== "ENOENT") throw error;
+  if (inspectInstalledExtension(destination, fsImpl) === "link") {
+    fail("Refusing to upgrade a symbolic link");
+    return;
   }
   fsImpl.mkdirSync(root, { recursive: true });
   if (typeof fsImpl.existsSync !== "function" || !fsImpl.existsSync(destination)) {

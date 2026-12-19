@@ -3,6 +3,7 @@ import extensionDestination from "./destination.mjs";
 import extensionPathsOverlap from "./path-policy.mjs";
 import loadExtensionSource from "./source.mjs";
 import installExtensionTransaction from "./install-transaction.mjs";
+import inspectInstalledExtension from "./installed-check.mjs";
 export default function installExtension({ opts, printer, fail, fsImpl, homeDir }) {
   const loaded = loadExtensionSource({ sourcePath: opts.path, fsImpl, fail });
   if (!loaded) return;
@@ -18,14 +19,7 @@ export default function installExtension({ opts, printer, fail, fsImpl, homeDir 
     return;
   }
   fsImpl.mkdirSync(root, { recursive: true });
-  let installed = false;
-  try {
-    fsImpl.lstatSync(destination);
-    installed = true;
-  } catch (error) {
-    if (error.code !== "ENOENT") throw error;
-  }
-  if (installed) {
+  if (inspectInstalledExtension(destination, fsImpl) !== "missing") {
     fail(`Extension ${manifest.name} is installed. Run the upgrade command.`);
     return;
   }

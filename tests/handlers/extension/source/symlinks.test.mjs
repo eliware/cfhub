@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import hasNoExtensionSymlinks from "../../../src/handlers/extension/source-symlinks.mjs";
+import hasNoExtensionSymlinks from "../../../../src/handlers/extension/source/symlinks.mjs";
 
 test("accepts regular extension source files and folders", () => {
   const fsImpl = {
