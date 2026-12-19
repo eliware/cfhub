@@ -16,6 +16,7 @@
 - Open the OAuth browser without a shell on Windows.
 - Preserve saved credentials when the profile file cannot be written.
 - Validate installed extension manifests before upgrades.
+- Restore startup for the OAuth web preview.
 
 ## 20.1.0 — 2026-12-17
 

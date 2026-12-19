@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { createOAuthServer } from "../src/oauth/server.mjs";
+import createOAuthServer from "../src/oauth/server.mjs";
 import registerOAuthPickerPreview from "../src/oauth/preview-server.mjs";
 import { DEFAULT_WEB_PORT } from "../src/web/port.mjs";
 
