@@ -53,7 +53,7 @@ test.each([
   expect(input.revokeOAuthImpl).not.toHaveBeenCalled();
   expect(input.data.active).toBe("old");
   expect(input.data.profiles.old).toBeDefined();
-  expect(input.write).not.toHaveBeenCalled();
+  expect(input.write).toHaveBeenLastCalledWith(input.data, "/home", {});
   expect(input.fail).toHaveBeenCalledWith(
     "Could not remove saved credentials. The profile remains saved.",
   );
@@ -94,10 +94,21 @@ test("keeps a profile when credential reading and deletion fail", async () => {
   input.deleteCredentialImpl.mockRejectedValue(Error("keychain unavailable"));
   await logoutAuthProfile(input);
   expect(input.data.profiles.old).toBeDefined();
-  expect(input.write).not.toHaveBeenCalled();
+  expect(input.write).toHaveBeenLastCalledWith(input.data, "/home", {});
   expect(input.fail).toHaveBeenCalledWith(
     "Could not remove saved credentials. The profile remains saved.",
   );
+});
+
+test("keeps credentials when the profile file cannot be written", async () => {
+  const input = options();
+  input.write.mockImplementation(() => {
+    throw new Error("write failed");
+  });
+  await expect(logoutAuthProfile(input)).rejects.toThrow("write failed");
+  expect(input.deleteCredentialImpl).not.toHaveBeenCalled();
+  expect(input.revokeOAuthImpl).not.toHaveBeenCalled();
+  expect(input.data.profiles.old).toBeDefined();
 });
 
 test("clears the active profile when no profiles remain", async () => {
