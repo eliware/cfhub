@@ -1,4 +1,4 @@
-version: "20.1"
+version: "21.0"
 description: Defines operating rules for cfhub.
 directives:
   - id: E-2040.0

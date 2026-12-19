@@ -1,6 +1,6 @@
 {
   "name": "@eliware/cfhub",
-  "version": "20.1.0",
+  "version": "21.0.0",
   "type": "module",
   "description": "Command-line tool for managing Cloudflare resources with profiles, OAuth, and guarded writes.",
   "keywords": [
@@ -62,19 +62,19 @@
     "node": ">=26"
   },
   "dependencies": {
-    "@eliware/common": "^20.1.0",
+    "@eliware/common": "^21.0.0",
     "cloudflare": "^7.5.0",
     "fastify": "^5.12.10",
-    "lighthouse": "^13.9.0",
-    "puppeteer": "^26.2.0"
+    "lighthouse": "^13.9.1",
+    "puppeteer": "^26.3.0"
   },
   "devDependencies": {
-    "@eliware/test": "^20.1.0",
+    "@eliware/test": "^21.0.0",
     "chrome-launcher": "^1.2.3",
     "css-loader": "^7.1.5",
     "css-minimizer-webpack-plugin": "^8.0.0",
     "mini-css-extract-plugin": "^2.10.2",
-    "webpack": "^5.113.0",
+    "webpack": "^5.114.1",
     "webpack-cli": "^7.3.3"
   },
   "jest": {
@@ -144,6 +144,18 @@
     "@eliware/test": {
       "glob": "14.0.9",
       "minimatch": "^11.0.13"
+    },
+    "css-minimizer-webpack-plugin": {
+      "cssnano": {
+        "cssnano-preset-default": {
+          "postcss-svgo": {
+            "svgo": {
+              "css-select": "^7.0.0",
+              "css-what": "^8.1.0"
+            }
+          }
+        }
+      }
     }
   }
 }

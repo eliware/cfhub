@@ -1,5 +1,12 @@
 # Release Notes
 
+## 21.0.0 — 2026-12-18
+
+### Changed
+
+- Updated shared dependencies to 21.0.0.
+- Updated CSS tooling dependencies to address audit findings.
+
 ## 20.1.0 — 2026-12-17
 
 ### Changed
