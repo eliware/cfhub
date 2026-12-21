@@ -34,6 +34,6 @@ test("checks OAuth scopes for recognized API requests", () => {
     "dns.write",
   ]);
   expect(requiredScopes("api", "/zones/id/purge_cache", { method: "POST", dryRun: true })).toEqual([
-    "cache.read",
+    "cache.purge",
   ]);
 });

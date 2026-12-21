@@ -10,7 +10,9 @@ export default function installStagedExtension({ source, stagingRoot, destinatio
       errorOnExist: true,
     });
   } catch (error) {
-    fsImpl.rmSync(destination, { recursive: true, force: true });
-    throw error;
+    throw new Error(
+      `Could not copy the extension. Inspect ${destination} for partial files. ${error.message}`,
+      { cause: error },
+    );
   }
 }

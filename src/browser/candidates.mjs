@@ -27,7 +27,10 @@ export default function browserCandidates(env, platform) {
           .filter(Boolean)
       : unixCandidates;
   const delimiter = platform === "win32" ? ";" : ":";
-  const pathEntries = (env.PATH ?? "").split(delimiter).filter(Boolean);
+  const pathEntries = (env.PATH ?? "")
+    .split(delimiter)
+    .filter(Boolean)
+    .map((entry) => (platform === "win32" ? entry.replace(/^"(.*)"$/, "$1") : entry));
   const names =
     platform === "win32"
       ? ["chrome.exe", "msedge.exe"]

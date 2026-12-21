@@ -6,6 +6,13 @@
 
 - Updated shared dependencies to 24.0.0.
 
+### Fixed
+
+- Correct API permission checks for cache operations.
+- Stop OAuth inventory requests when an uncounted page repeats.
+- Preserve extension destinations after a failed copy.
+- Find browsers in quoted Windows PATH entries.
+
 ## 21.0.0 — 2026-12-18
 
 ### Changed

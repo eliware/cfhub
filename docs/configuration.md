@@ -28,6 +28,7 @@ Use this table to set environment values:
 | `WEB_URL`                     | `http://127.0.0.1:2040/`                                                        | No.                                                                  | Set the page URL for screenshots.                         |
 | `SCREENSHOT_PATH`             | `artifacts/cfhub-oauth-picker.png`                                              | No.                                                                  | Set the screenshot output path.                           |
 | `CHROME_PATH`                 | Browser auto-discovery                                                          | No.                                                                  | Set a browser executable path for screenshots.            |
+| `CFHUB_LIGHTHOUSE_DIR`        | `artifacts/oauth-lighthouse`                                                    | No.                                                                  | Set the Lighthouse output folder.                         |
 
 cfhub uses `CLOUDFLARE_API_TOKEN` when you do not save access in a profile. Use the account and zone values only when a command needs those IDs.
 

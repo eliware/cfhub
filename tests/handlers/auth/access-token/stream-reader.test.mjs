@@ -38,3 +38,11 @@ test("rejects piped token input above its byte limit", async () => {
   );
   expect(output.write).toHaveBeenCalledWith("\n");
 });
+
+test("counts token bytes across chunks", async () => {
+  const input = (async function* () {
+    yield Buffer.alloc(3000, 97);
+    yield Buffer.alloc(1097, 97);
+  })();
+  await expect(readHiddenStreamInput(input)).rejects.toThrow("API token input exceeds 4096 bytes");
+});

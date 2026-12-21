@@ -3,6 +3,7 @@ export default async function loadOAuthAccountData({ enabled, accessToken, fetch
   const data = { zones: [], dns: [], errors: [] };
   const getAll = async (path, errors = data.errors) => {
     const results = [];
+    const uncountedPages = new Set();
     for (let page = 1; ; page += 1) {
       let totalPages;
       const result = await requestOAuthAccountData({
@@ -15,6 +16,14 @@ export default async function loadOAuthAccountData({ enabled, accessToken, fetch
         },
       });
       if (!Array.isArray(result)) break;
+      if (totalPages === undefined && result.length >= 50) {
+        const signature = JSON.stringify(result);
+        if (uncountedPages.has(signature)) {
+          errors.push("Cloudflare returned a repeated page without pagination metadata");
+          break;
+        }
+        uncountedPages.add(signature);
+      }
       results.push(...result);
       if (totalPages ? page >= totalPages : result.length < 50) break;
     }

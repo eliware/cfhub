@@ -45,7 +45,8 @@ Use `--force=false` to withhold confirmation. The `--force` and `--dry-run` opti
 Read requests do not accept a body. Pass a JSON body with `--data` or `--file`. `DELETE` requires `--force` or a true `--dry-run` value. `--dry-run=false` does not authorize deletion. Pass `--paginate` to fetch all pages from supported GET requests.
 
 For recognized API paths, cfhub checks the OAuth scopes for the requested method.
-A write preview checks the corresponding read scope.
+A write preview checks the corresponding read scope when one exists.
+Previews of cache removal require `cache.purge`.
 Cloudflare checks the request permissions before it processes the request.
 
 ## Keep access private

@@ -40,5 +40,6 @@ Run `cfhub extension upgrade --path <folder>` to replace an installed extension.
 
 Before an upgrade, cfhub checks the installed manifest and its command files.
 cfhub rejects symbolic links in extension folders when it loads commands.
+If an install copy fails, inspect the destination for files left by the copy before you retry.
 
 Install extensions only from sources that you trust. An extension runs as your user and can access files and credentials that your account can access.

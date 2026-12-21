@@ -22,7 +22,7 @@ export default function apiRequestScope(path, method, dryRun) {
     if (["load_balancers", "pools", "monitors"].includes(section))
       return `load-balancing-monitors-and-pools.${mode}`;
     if (section === "healthchecks") return `healthcheck.${mode}`;
-    if (section === "purge_cache") return mode === "read" ? "cache.read" : "cache.purge";
+    if (section === "purge_cache") return requestMethod === "POST" ? "cache.purge" : null;
     return null;
   }
   if (root !== "accounts") return null;

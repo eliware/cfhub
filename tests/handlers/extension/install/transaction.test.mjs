@@ -80,7 +80,7 @@ test("preserves an existing destination when reservation fails", () => {
   expect(fsImpl.rmSync).toHaveBeenCalledWith("/extensions/.stage", expect.any(Object));
 });
 
-test("removes the reserved destination when the final copy fails", () => {
+test("preserves the destination for inspection when the final copy fails", () => {
   const fsImpl = {
     mkdtempSync: () => "/extensions/.stage",
     cpSync: jest
@@ -101,5 +101,9 @@ test("removes the reserved destination when the final copy fails", () => {
       fsImpl,
     }),
   ).toThrow("copy failed");
-  expect(fsImpl.rmSync).toHaveBeenCalledWith("/extensions/demo", { recursive: true, force: true });
+  expect(fsImpl.rmSync).toHaveBeenCalledTimes(1);
+  expect(fsImpl.rmSync).toHaveBeenCalledWith("/extensions/.stage", {
+    recursive: true,
+    force: true,
+  });
 });

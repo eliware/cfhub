@@ -2,6 +2,19 @@ import { jest } from "@jest/globals";
 import loadOAuthAccountData from "../../../src/oauth/account/data.mjs";
 const enabled = [{ id: "zones" }, { id: "dns" }];
 
+test("stops when a full page repeats without pagination metadata", async () => {
+  const result = Array.from({ length: 50 }, (_, index) => ({ id: String(index) }));
+  const fetchImpl = jest.fn().mockResolvedValue({ ok: true, json: async () => ({ result }) });
+  const data = await loadOAuthAccountData({
+    enabled: [{ id: "zones" }],
+    accessToken: "token",
+    fetchImpl,
+  });
+  expect(data.zones).toEqual(result);
+  expect(data.errors).toEqual(["Cloudflare returned a repeated page without pagination metadata"]);
+  expect(fetchImpl).toHaveBeenCalledTimes(2);
+});
+
 test.each([
   ["zone with DNS records", [{ id: "zone-1" }], [{ id: "record-1" }], 2],
   ["zone without an ID", [{}], [], 1],

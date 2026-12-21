@@ -71,13 +71,11 @@ test("fails closed when an API path or method cannot be mapped", () => {
   expect(requiredApiPermissions("api", "/zones", { method: "GET", dryRun: true })).toEqual([
     "Zone Read",
   ]);
-  expect(requiredApiPermissions("api", "/zones/zone/purge_cache", { method: "GET" })).toEqual([
-    "Cache Read",
-  ]);
+  expect(requiredApiPermissions("api", "/zones/zone/purge_cache", { method: "GET" })).toEqual([]);
   expect(requiredApiPermissions("api", "/zones/zone/unknown", { method: "GET" })).toEqual([]);
   expect(
     requiredApiPermissions("api", "/zones/zone/purge_cache", { method: "POST", dryRun: true }),
-  ).toEqual(["Cache Read"]);
+  ).toEqual(["Cache Purge"]);
   expect(requiredApiPermissions("api", "", { method: "GET" })).toEqual([]);
   expect(requiredApiPermissions("api", "/zones/zone/dns_records", { method: "post" })).toEqual([
     "DNS Write",

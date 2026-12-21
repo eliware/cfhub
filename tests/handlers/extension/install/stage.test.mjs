@@ -15,7 +15,7 @@ test("copies the staged extension into a reserved destination", () => {
   expect(fsImpl.rmSync).not.toHaveBeenCalled();
 });
 
-test("removes the reserved destination if the copy fails", () => {
+test("preserves the destination for inspection if the copy fails", () => {
   const fsImpl = {
     cpSync: jest
       .fn()
@@ -35,5 +35,5 @@ test("removes the reserved destination if the copy fails", () => {
       fsImpl,
     }),
   ).toThrow("copy");
-  expect(fsImpl.rmSync).toHaveBeenCalledWith("/dest", { recursive: true, force: true });
+  expect(fsImpl.rmSync).not.toHaveBeenCalled();
 });
