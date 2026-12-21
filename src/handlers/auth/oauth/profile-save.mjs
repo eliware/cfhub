@@ -1,3 +1,4 @@
+import rollbackProfileSave from "../profile-rollback.mjs";
 export default async function saveOAuthProfile({
   data,
   name,
@@ -45,28 +46,18 @@ export default async function saveOAuthProfile({
     data.active = name;
     write(data, profileHome, profileFs);
   } catch {
-    try {
-      if (
-        previousCredential
-          ? await writeCredentialImpl(name, previousCredential)
-          : await deleteCredentialImpl?.(name)
-      ) {
-        if (hadProfile) data.profiles[name] = previousProfile;
-        else delete data.profiles[name];
-        data.active = previousActive;
-        fail(
-          previousCredential
-            ? "Could not save the OAuth profile. The previous credentials were restored."
-            : "Could not save the OAuth profile. The saved credentials were removed.",
-        );
-        return false;
-      }
-    } catch {}
-    if (hadProfile) data.profiles[name] = previousProfile;
-    else delete data.profiles[name];
-    data.active = previousActive;
-    fail("Could not save the OAuth profile. The credentials may remain saved.");
-    return false;
+    return rollbackProfileSave({
+      data,
+      name,
+      hadProfile,
+      previousProfile,
+      previousActive,
+      previousCredential,
+      writeCredentialImpl,
+      deleteCredentialImpl,
+      fail,
+      profileType: "OAuth",
+    });
   }
   return true;
 }

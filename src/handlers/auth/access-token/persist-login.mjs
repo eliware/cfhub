@@ -1,3 +1,4 @@
+import rollbackProfileSave from "../profile-rollback.mjs";
 import saveTokenProfile from "./profile-save.mjs";
 export default async function persistApiTokenLogin({
   data,
@@ -47,23 +48,18 @@ export default async function persistApiTokenLogin({
       env,
     });
   } catch {
-    let credentialsRemoved = false;
-    try {
-      if (previousCredential)
-        credentialsRemoved = Boolean(await writeCredentialImpl(name, previousCredential));
-      else credentialsRemoved = Boolean(await deleteCredentialImpl?.(name));
-    } catch {}
-    if (hadProfile) data.profiles[name] = previousProfile;
-    else delete data.profiles[name];
-    data.active = previousActive;
-    fail(
-      credentialsRemoved
-        ? previousCredential
-          ? "Could not save the API token profile. The previous credentials were restored."
-          : "Could not save the API token profile. The saved credentials were removed."
-        : "Could not save the API token profile. The credentials may remain saved.",
-    );
-    return false;
+    return rollbackProfileSave({
+      data,
+      name,
+      hadProfile,
+      previousProfile,
+      previousActive,
+      previousCredential,
+      writeCredentialImpl,
+      deleteCredentialImpl,
+      fail,
+      profileType: "API token",
+    });
   }
   return true;
 }
