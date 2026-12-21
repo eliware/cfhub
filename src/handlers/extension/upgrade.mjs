@@ -3,9 +3,8 @@ import extensionDestination from "./destination.mjs";
 import extensionPathsOverlap from "./path-policy.mjs";
 import loadExtensionSource from "./source.mjs";
 import replaceExtension from "./upgrade-transaction.mjs";
-import inspectInstalledExtension from "./installed-check.mjs";
-import readExtensionManifest from "./manifest-reader.mjs";
-import hasExtensionCommandFiles from "./source/command-files.mjs";
+import inspectInstalledExtension from "./installed/check.mjs";
+import validateInstalledExtension from "./installed/validation.mjs";
 export default function upgradeExtension({ opts, printer, fail, fsImpl, homeDir }) {
   const loaded = loadExtensionSource({ sourcePath: opts.path, fsImpl, fail });
   if (!loaded) return;
@@ -29,15 +28,7 @@ export default function upgradeExtension({ opts, printer, fail, fsImpl, homeDir 
     fail(`Extension ${manifest.name} is not installed. Run the install command.`);
     return;
   }
-  const installed = readExtensionManifest(destination, fsImpl, fail);
-  if (!installed) return;
-  if (
-    installed.name !== manifest.name ||
-    !hasExtensionCommandFiles(destination, installed.commands, fsImpl)
-  ) {
-    fail("Invalid installed cfhub extension");
-    return;
-  }
+  if (!validateInstalledExtension({ destination, name: manifest.name, fsImpl, fail })) return;
   const result = replaceExtension({ source, destination, root, name: manifest.name, fsImpl });
   const message = printer.log(`Upgraded extension ${manifest.name}`);
   result?.cleanupErrors.forEach(({ path: cleanupPath, error }) => {

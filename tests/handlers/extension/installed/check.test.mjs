@@ -1,4 +1,4 @@
-import inspectInstalledExtension from "../../../src/handlers/extension/installed-check.mjs";
+import inspectInstalledExtension from "../../../../src/handlers/extension/installed/check.mjs";
 
 test.each([
   [true, "link"],

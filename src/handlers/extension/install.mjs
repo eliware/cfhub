@@ -2,8 +2,8 @@ import extensionRoot from "../../extensions.mjs";
 import extensionDestination from "./destination.mjs";
 import extensionPathsOverlap from "./path-policy.mjs";
 import loadExtensionSource from "./source.mjs";
-import installExtensionTransaction from "./install-transaction.mjs";
-import inspectInstalledExtension from "./installed-check.mjs";
+import installExtensionTransaction from "./install/transaction.mjs";
+import inspectInstalledExtension from "./installed/check.mjs";
 export default function installExtension({ opts, printer, fail, fsImpl, homeDir }) {
   const loaded = loadExtensionSource({ sourcePath: opts.path, fsImpl, fail });
   if (!loaded) return;

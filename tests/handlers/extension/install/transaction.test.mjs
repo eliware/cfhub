@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import installExtensionTransaction from "../../../src/handlers/extension/install-transaction.mjs";
+import installExtensionTransaction from "../../../../src/handlers/extension/install/transaction.mjs";
 
 test("copies an extension to staging and moves it into place", () => {
   const fsImpl = {

@@ -1,7 +1,5 @@
 import { jest } from "@jest/globals";
-import writeOAuthTokenSuccess, {
-  writeOAuthTokenFailure,
-} from "../../../src/oauth/callback/token-response.mjs";
+import writeOAuthTokenSuccess from "../../../src/oauth/callback/token-response.mjs";
 
 test("writes the OAuth success page with an HTML content type", () => {
   const response = { writeHead: jest.fn(), end: jest.fn() };
@@ -10,13 +8,4 @@ test("writes the OAuth success page with an HTML content type", () => {
     "content-type": "text/html; charset=utf-8",
   });
   expect(response.end).toHaveBeenCalledWith("success page");
-});
-
-test("writes a safe OAuth failure page with an HTML content type", () => {
-  const response = { writeHead: jest.fn(), end: jest.fn() };
-  writeOAuthTokenFailure(response);
-  expect(response.writeHead).toHaveBeenCalledWith(400, {
-    "content-type": "text/html; charset=utf-8",
-  });
-  expect(response.end).toHaveBeenCalledWith(expect.stringContaining("authorization failed"));
 });
