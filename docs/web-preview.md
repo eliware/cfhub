@@ -40,3 +40,6 @@ Set `WEB_HOST` or `WEB_PORT` before you start the preview server. These variable
 Run `npm run test:e2e:web` to test the complete OAuth picker and callback flow. The checks use temporary local servers and a mock token response.
 
 Set `CHROME_PATH` if Puppeteer cannot find Chrome. Keep ports `2040` through `2044` available for these checks.
+
+The browser checks write Lighthouse reports to `artifacts/oauth-lighthouse/` by default.
+Set `CFHUB_LIGHTHOUSE_DIR` to select a different output folder for those reports.
