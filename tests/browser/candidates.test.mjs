@@ -1,4 +1,4 @@
-import browserCandidates from "../src/browser-candidates.mjs";
+import browserCandidates from "../../src/browser/candidates.mjs";
 
 test("builds platform and PATH browser candidates", () => {
   const windows = browserCandidates(

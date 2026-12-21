@@ -1,5 +1,5 @@
 import { access } from "node:fs/promises";
-import browserCandidates from "./browser-candidates.mjs";
+import browserCandidates from "./browser/candidates.mjs";
 
 async function exists(path) {
   try {

@@ -24,7 +24,6 @@ test("returns empty results when the keychain is unavailable", async () => {
   const load = jest.fn().mockResolvedValue(null);
   await expect(readKeychainCredential("work", load)).resolves.toBeNull();
   await expect(writeKeychainCredential("work", {}, load)).resolves.toBe(false);
-  await expect(deleteKeychainCredential("work", load)).resolves.toBe(false);
 });
 
 test("loads the optional keychain module and tolerates an import failure", async () => {

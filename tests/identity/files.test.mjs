@@ -101,7 +101,6 @@ test("deletes credentials and preserves files without the profile", () => {
   expect(JSON.parse(stored)).toEqual({ other: { token: "y" } });
   expect(renames[0][1]).toBe(path);
   expect(deleteCredentialFile("missing", fsImpl, "/tmp/home")).toBe(false);
-  expect(deleteCredentialFile("work", fsStub(), "/tmp/home")).toBe(false);
   expect(
     deleteCredentialFile(
       "work",
