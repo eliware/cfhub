@@ -1,6 +1,6 @@
 const API_ROOT = "https://api.cloudflare.com/client/v4";
-import permissionNames, { summarizePermissions } from "./permission-summary.mjs";
-export { summarizePermissions } from "./permission-summary.mjs";
+import { summarizePermissions } from "./permission-summary.mjs";
+import tokenPermissionDetails from "./token-permissions/details.mjs";
 export default async function inspectApiToken({ token, accountId, fetchImpl = fetch } = {}) {
   const accountToken = token?.startsWith("cfat_");
   if (accountToken && accountId && !/^[A-Za-z0-9_-]+$/.test(accountId))
@@ -25,19 +25,13 @@ export default async function inspectApiToken({ token, accountId, fetchImpl = fe
     permissions: [],
   };
   if (!accountToken && result.tokenId) {
-    try {
-      const detailsResponse = await fetchImpl(`${API_ROOT}/user/tokens/${result.tokenId}`, {
-        headers: { authorization: `Bearer ${token}` },
-      });
-      if (detailsResponse.ok) {
-        const details = await detailsResponse.json();
-        result.permissions = permissionNames(details);
-        result.permissionsKnown = true;
-        result.permissionSummary = summarizePermissions(result.permissions);
-      }
-    } catch {
-      // Permission details are optional after token verification.
-    }
+    const details = await tokenPermissionDetails({
+      apiRoot: API_ROOT,
+      tokenId: result.tokenId,
+      token,
+      fetchImpl,
+    });
+    if (details) Object.assign(result, details);
   }
   if (!result.permissionSummary)
     result.permissionSummary = summarizePermissions(result.permissions);

@@ -8,10 +8,10 @@ const loadOAuthPickerAsset = (await import("../../../../src/oauth/picker/asset/l
 beforeEach(() => readFileSync.mockReset());
 
 test("loads a text asset and its content type", () => {
-  readFileSync.mockReturnValueOnce("built CSS");
-  expect(loadOAuthPickerAsset("/oauth-picker.css")).toMatchObject({
-    content: "built CSS",
-    contentType: expect.stringContaining("text/css"),
+  readFileSync.mockReturnValueOnce("picker module");
+  expect(loadOAuthPickerAsset("/oauth-picker.mjs")).toMatchObject({
+    content: "picker module",
+    contentType: expect.stringContaining("text/javascript"),
   });
 });
 
